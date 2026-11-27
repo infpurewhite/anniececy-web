@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title id="page-title">Plato Andino · prototipo</title>
+  <meta id="page-desc" name="description" content="Juego web para aprender a armar un plato equilibrado con ingredientes andinos. Prototipo con dos versiones." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --brand: #0d9488;
+      --brand-strong: #0f766e;
+      --brand-soft: #ccfbf1;
+      --brand-soft-text: #0f766e;
+      --pending-soft: #fef3c7;
+      --pending-text: #92400e;
+      --on-brand: #ffffff;
+      color-scheme: light;
+    }
+    :root.dark {
+      --bg: #020617;
+      --surface: #0f172a;
+      --border: #1e293b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --brand: #14b8a6;
+      --brand-strong: #2dd4bf;
+      --brand-soft: #134e4a;
+      --brand-soft-text: #99f6e4;
+      --pending-soft: #451a03;
+      --pending-text: #fcd34d;
+      --on-brand: #042f2e;
+      color-scheme: dark;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not(.light):not(.dark) {
+        --bg: #020617;
+        --surface: #0f172a;
+        --border: #1e293b;
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+        --brand: #14b8a6;
+        --brand-strong: #2dd4bf;
+        --brand-soft: #134e4a;
+        --brand-soft-text: #99f6e4;
+        --pending-soft: #451a03;
+        --pending-text: #fcd34d;
+        --on-brand: #042f2e;
+        color-scheme: dark;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+      line-height: 1.55;
+    }
+    .wrap { max-width: 56rem; margin: 0 auto; padding: 1rem 1rem 3rem; }
+    .top { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; }
+    a { color: var(--brand-strong); }
+    a:focus-visible, button:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+    .back { font-size: 0.9rem; text-decoration: none; font-weight: 500; }
+    .back:hover { text-decoration: underline; }
+    .lang {
+      font: 500 0.75rem 'JetBrains Mono', ui-monospace, monospace;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 0.6rem;
+      padding: 0.5rem 0.8rem;
+      min-height: 2.5rem;
+      cursor: pointer;
+    }
+    .kicker {
+      margin: 2.25rem 0 0.4rem;
+      font: 500 0.75rem 'JetBrains Mono', ui-monospace, monospace;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--brand);
+    }
+    h1, h2, h3 { font-family: 'Plus Jakarta Sans', Inter, sans-serif; line-height: 1.2; margin: 0; }
+    h1 { font-size: clamp(2rem, 6vw, 2.75rem); font-weight: 800; }
+    h2 { font-size: 1.35rem; font-weight: 700; margin-bottom: 0.5rem; }
+    h3 { font-size: 1.15rem; font-weight: 700; }
+    .lead { font-size: 1.05rem; color: var(--muted); max-width: 44rem; margin: 0.75rem 0 1.25rem; }
+    .notice {
+      border-left: 4px solid var(--brand);
+      background: var(--surface);
+      border-radius: 0 0.75rem 0.75rem 0;
+      padding: 0.75rem 1rem;
+      font-size: 0.92rem;
+      margin: 0 0 2.25rem;
+    }
+    .notice p { margin: 0; }
+    .notice p + p { margin-top: 0.25rem; }
+    section { margin-bottom: 2.25rem; }
+    .intro { color: var(--muted); margin: 0 0 1rem; }
+    .grid { display: grid; gap: 1rem; }
+    @media (min-width: 44rem) { .grid { grid-template-columns: 1fr 1fr; } }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+    .card p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+    .row { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; }
+    .pill {
+      font: 500 0.72rem 'JetBrains Mono', ui-monospace, monospace;
+      border-radius: 999px;
+      padding: 0.2rem 0.65rem;
+      background: var(--brand-soft);
+      color: var(--brand-soft-text);
+    }
+    .pill.pending { background: var(--pending-soft); color: var(--pending-text); }
+    .actions { margin-top: auto; display: flex; flex-direction: column; gap: 0.6rem; padding-top: 0.4rem; }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      align-self: flex-start;
+      min-height: 2.75rem;
+      padding: 0.6rem 1.1rem;
+      border-radius: 0.75rem;
+      background: var(--brand);
+      color: var(--on-brand);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .button:hover { background: var(--brand-strong); }
+    .source { font-size: 0.85rem; overflow-wrap: anywhere; }
+    .plain p { margin: 0 0 0.5rem; color: var(--muted); }
+    footer { border-top: 1px solid var(--border); padding-top: 1rem; font-size: 0.85rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <a class="back" href="../" data-i18n="back">← Volver a anniececy.com</a>
+      <button id="lang-toggle" class="lang" type="button" aria-label="Cambiar idioma / Change language">ES · EN</button>
+    </header>
+
+    <main>
+      <p class="kicker" data-i18n="kicker">Prototipo · Juego educativo</p>
+      <h1>Plato Andino</h1>
+      <p class="lead" data-i18n="lead">Juego web para aprender a armar un plato equilibrado con ingredientes andinos. Se combinan porciones de alimentos en un plato, y el plato se evalúa en energía, proteína, fibra, hierro y calcio frente a ingestas de referencia FAO/OMS para adultos.</p>
+
+      <div class="notice" role="note">
+        <p data-i18n="prototype">Prototipo: un nutricionista aún no ha revisado el contenido.</p>
+        <p data-i18n="disclaimer">Para investigación y enseñanza; no es un consejo dietético ni médico.</p>
+      </div>
+
+      <section aria-labelledby="versions-title">
+        <h2 id="versions-title" data-i18n="versions.title">Dos versiones de la misma especificación</h2>
+        <p class="intro" data-i18n="versions.intro">Se conservan dos implementaciones independientes del mismo diseño, cada una desarrollada con un asistente de programación con IA distinto.</p>
+        <div class="grid">
+          <article class="card" aria-labelledby="a-title">
+            <div class="row">
+              <h3 id="a-title" data-i18n="a.title">Versión A</h3>
+              <span class="pill" data-i18n="a.status">Jugable</span>
+            </div>
+            <p data-i18n="a.desc">Porciones tal como se comen, metas de un tercio de las ingestas diarias FAO/OMS de una mujer adulta (19–50 años), fotos de los cultivos y uso sin conexión después de la primera visita.</p>
+            <div class="actions">
+              <a class="button" href="version-a/" data-i18n="a.play">Jugar la versión A</a>
+              <a class="source" href="https://github.com/infpurewhite/NutritionGame/tree/f847454af1c98ec31bb151622907510254bab7fe" rel="noopener"><span data-i18n="source">Código fuente</span> · NutritionGame @ f847454</a>
+            </div>
+          </article>
+
+          <article class="card" aria-labelledby="b-title">
+            <div class="row">
+              <h3 id="b-title" data-i18n="b.title">Versión B</h3>
+              <span class="pill pending" data-i18n="b.status">En desarrollo · aún no jugable</span>
+            </div>
+            <p data-i18n="b.desc">El puntaje, el manejo de «sin datos» y la separación entre cultivos jugables y bloqueados están implementados y probados. Faltan fuentes para las metas de referencia y los tamaños de porción, y esta versión no se publica con valores sin fuente.</p>
+            <div class="actions">
+              <a class="source" href="https://github.com/infpurewhite/NutritionGame/tree/b26fd35988b940f6bb301767e94b505e28c7d4a4" rel="noopener"><span data-i18n="source">Código fuente</span> · NutritionGame @ b26fd35</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="plain" aria-labelledby="data-title">
+        <h2 id="data-title" data-i18n="data.title">Datos</h2>
+        <p data-i18n="data.body">Composición de alimentos: conjunto de datos de cultivos andinos, versión 0.3.0. Solo son jugables los cultivos con valores corroborados o verificados; los demás aparecen como «próximamente».</p>
+        <p><a href="../andean-crops/" data-i18n="data.link">Abrir el explorador de cultivos andinos</a></p>
+      </section>
+
+      <section class="plain" aria-labelledby="licence-title">
+        <h2 id="licence-title" data-i18n="licence.title">Licencias</h2>
+        <p data-i18n="licence.body">Código: MIT. Contenido y textos del juego: CC BY 4.0. Las fotos de Wikimedia Commons conservan su licencia y autoría originales (créditos dentro de la versión A).</p>
+      </section>
+    </main>
+
+    <footer>
+      <p data-i18n="disclaimer">Para investigación y enseñanza; no es un consejo dietético ni médico.</p>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var translations = {
+        es: {
+          metaTitle: 'Plato Andino · prototipo',
+          metaDesc: 'Juego web para aprender a armar un plato equilibrado con ingredientes andinos. Prototipo con dos versiones.',
+          back: '← Volver a anniececy.com',
+          kicker: 'Prototipo · Juego educativo',
+          lead: 'Juego web para aprender a armar un plato equilibrado con ingredientes andinos. Se combinan porciones de alimentos en un plato, y el plato se evalúa en energía, proteína, fibra, hierro y calcio frente a ingestas de referencia FAO/OMS para adultos.',
+          prototype: 'Prototipo: un nutricionista aún no ha revisado el contenido.',
+          disclaimer: 'Para investigación y enseñanza; no es un consejo dietético ni médico.',
+          'versions.title': 'Dos versiones de la misma especificación',
+          'versions.intro': 'Se conservan dos implementaciones independientes del mismo diseño, cada una desarrollada con un asistente de programación con IA distinto.',
+          'a.title': 'Versión A',
+          'a.status': 'Jugable',
+          'a.desc': 'Porciones tal como se comen, metas de un tercio de las ingestas diarias FAO/OMS de una mujer adulta (19–50 años), fotos de los cultivos y uso sin conexión después de la primera visita.',
+          'a.play': 'Jugar la versión A',
+          'b.title': 'Versión B',
+          'b.status': 'En desarrollo · aún no jugable',
+          'b.desc': 'El puntaje, el manejo de «sin datos» y la separación entre cultivos jugables y bloqueados están implementados y probados. Faltan fuentes para las metas de referencia y los tamaños de porción, y esta versión no se publica con valores sin fuente.',
+          source: 'Código fuente',
+          'data.title': 'Datos',
+          'data.body': 'Composición de alimentos: conjunto de datos de cultivos andinos, versión 0.3.0. Solo son jugables los cultivos con valores corroborados o verificados; los demás aparecen como «próximamente».',
+          'data.link': 'Abrir el explorador de cultivos andinos',
+          'licence.title': 'Licencias',
+          'licence.body': 'Código: MIT. Contenido y textos del juego: CC BY 4.0. Las fotos de Wikimedia Commons conservan su licencia y autoría originales (créditos dentro de la versión A).',
+          toggle: 'ES activo · EN'
+        },
+        en: {
+          metaTitle: 'Plato Andino · prototype',
+          metaDesc: 'A web game for learning to build a balanced plate from Andean ingredients. A prototype in two versions.',
+          back: '← Back to anniececy.com',
+          kicker: 'Prototype · Educational game',
+          lead: 'A web game for learning to build a balanced plate from Andean ingredients. Players combine food portions on a plate, and the plate is scored on energy, protein, fibre, iron and calcium against FAO/WHO adult reference intakes.',
+          prototype: 'Prototype: a nutritionist has not yet reviewed the content.',
+          disclaimer: 'For research and teaching, not dietary or medical advice.',
+          'versions.title': 'Two versions of the same specification',
+          'versions.intro': 'Two independent implementations of the same design are kept side by side, each developed with a different AI coding assistant.',
+          'a.title': 'Version A',
+          'a.status': 'Playable',
+          'a.desc': 'As-eaten portions, targets of one third of the FAO/WHO daily reference intakes for an adult woman (19–50 y), crop photographs, and offline use after the first visit.',
+          'a.play': 'Play version A',
+          'b.title': 'Version B',
+          'b.status': 'In development · not yet playable',
+          'b.desc': 'Scoring, "no data" handling and the playable/locked split are implemented and tested. The reference intakes and portion sizes still need sources, and this version is not published with unsourced values.',
+          source: 'Source code',
+          'data.title': 'Data',
+          'data.body': 'Food composition: Andean crops dataset, version 0.3.0. Only crops with corroborated or verified values are playable; the others appear as "coming soon".',
+          'data.link': 'Open the Andean crops explorer',
+          'licence.title': 'Licences',
+          'licence.body': 'Code: MIT. Game content and text: CC BY 4.0. Wikimedia Commons photographs keep their original licence and author (credited inside version A).',
+          toggle: 'EN active · ES'
+        }
+      };
+
+      function read(key) {
+        try { return window.localStorage.getItem(key); } catch (error) { return null; }
+      }
+      function write(key, value) {
+        try { window.localStorage.setItem(key, value); } catch (error) { /* storage unavailable */ }
+      }
+
+      // Same keys as the homepage, so the visitor's language and theme carry over.
+      var storedTheme = read('annie_theme');
+      if (storedTheme === 'dark') document.documentElement.classList.add('dark');
+      if (storedTheme === 'light') document.documentElement.classList.add('light');
+
+      var params = new URLSearchParams(window.location.search);
+      var lang = params.get('lang') || read('annie_lang') || 'es';
+      if (!translations[lang]) lang = 'es';
+
+      var toggle = document.getElementById('lang-toggle');
+
+      function apply(next) {
+        var table = translations[next];
+        document.documentElement.lang = next;
+        document.title = table.metaTitle;
+        document.getElementById('page-desc').setAttribute('content', table.metaDesc);
+        document.querySelectorAll('[data-i18n]').forEach(function (el) {
+          var value = table[el.getAttribute('data-i18n')];
+          if (value) el.textContent = value;
+        });
+        toggle.textContent = table.toggle;
+        write('annie_lang', next);
+      }
+
+      toggle.addEventListener('click', function () {
+        lang = lang === 'es' ? 'en' : 'es';
+        apply(lang);
+      });
+
+      apply(lang);
+    })();
+  </script>
+</body>
+</html>

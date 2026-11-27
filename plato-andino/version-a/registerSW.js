@@ -1,0 +1,1 @@
+if('serviceWorker' in navigator) {window.addEventListener('load', () => {navigator.serviceWorker.register('/plato-andino/version-a/sw.js', { scope: '/plato-andino/version-a/' })})}

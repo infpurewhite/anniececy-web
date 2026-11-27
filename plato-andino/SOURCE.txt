@@ -1,0 +1,17 @@
+Plato Andino (NutritionGame prototype): two versions of the same design spec.
+
+index.html (this project page) is maintained here.
+
+version-a/
+  Built from https://github.com/infpurewhite/NutritionGame at commit f847454
+  (branch main) on 2026-11-27 with:
+    npm ci && BASE_PATH=/plato-andino/version-a/ npm run build
+  then dist/ copied into version-a/.
+  Do not edit these files here: change the source repository, rebuild with
+  the same BASE_PATH, then copy dist/ again.
+
+Version B (not published as a game yet)
+  Source: https://github.com/infpurewhite/NutritionGame at commit b26fd35
+  (branch claude/funny-feynman-ei5l00). Its production build fails by design
+  until the reference intakes and portion sizes have sources. When it builds,
+  copy its dist/ into version-b/ (it uses relative paths, so no BASE_PATH).
