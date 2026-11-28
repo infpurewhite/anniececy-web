@@ -132,14 +132,15 @@ export function effectiveBasis(componentId, basis) {
  *
  * @param {string} unit Base unit ("g", "mg" or "kcal").
  * @param {string} basis One of {@link BASES}.
+ * @param {string} [dryMatter] Abbreviation for dry matter ("DM"; "MS" in Spanish).
  * @returns {string} For example "g/100 g DM".
  */
-export function unitLabel(unit, basis) {
+export function unitLabel(unit, basis, dryMatter = "DM") {
   switch (basis) {
     case BASES.AS_DESCRIBED:
       return `${unit}/100 g`;
     case BASES.DRY_MATTER:
-      return `${unit}/100 g DM`;
+      return `${unit}/100 g ${dryMatter}`;
     case BASES.PER_ENERGY:
       return `${unit}/100 kcal`;
     default:
@@ -324,15 +325,16 @@ export function verificationSummary(crop) {
 }
 
 /**
- * Format a number for display with fixed decimals (British English locale).
+ * Format a number for display with fixed decimals.
  *
  * @param {number|null} value Number to format.
  * @param {number} decimals Number of decimal places.
+ * @param {string} [locale] BCP 47 locale (default British English; "es" uses a decimal comma).
  * @returns {string} "–" (en dash) for null.
  */
-export function formatNumber(value, decimals) {
+export function formatNumber(value, decimals, locale = "en-GB") {
   if (value === null || value === undefined || !Number.isFinite(value)) return "–";
-  return value.toLocaleString("en-GB", {
+  return value.toLocaleString(locale, {
     minimumFractionDigits: decimals,
     maximumFractionDigits: decimals,
   });

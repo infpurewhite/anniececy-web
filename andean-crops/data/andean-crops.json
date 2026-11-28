@@ -2,10 +2,10 @@
   "$schema": "./andean-crops.schema.json",
   "metadata": {
     "title": "Andean crops nutrient composition dataset",
-    "version": "0.3.0",
-    "date": "2026-11-13",
-    "description": "Proximate composition, energy and selected minerals of eight Andean crops, with per-value provenance and verification status.",
-    "basis": "All values are per 100 g edible portion of the food in the state described for each crop (dry seed or kernel, dried hypocotyl or fresh tuber). Values are not comparable across these states without conversion.",
+    "version": "0.5.0",
+    "date": "2026-11-28",
+    "description": "Proximate composition, energy, selected minerals and vitamin C of Andean crops, with per-value provenance and verification status.",
+    "basis": "All values are per 100 g edible portion of the food in the state described for each crop (for example dry seed, dried hypocotyl, fresh tuber or fresh fruit). Values are not comparable across these states without conversion.",
     "verification_levels": {
       "verified": "Checked against the primary source record by a curator.",
       "corroborated": "Matches the named source record as reproduced by at least one independent secondary copy; the primary record was not accessed.",
@@ -122,6 +122,24 @@
       "group": "mineral",
       "decimals": 1,
       "description": "Total iron; bioavailability is not represented."
+    },
+    {
+      "id": "zinc",
+      "label": "Zinc",
+      "unit": "mg",
+      "infoods": "ZN",
+      "group": "mineral",
+      "decimals": 1,
+      "description": "Total zinc; bioavailability is not represented."
+    },
+    {
+      "id": "vitamin_c",
+      "label": "Vitamin C",
+      "unit": "mg",
+      "infoods": "VITC",
+      "group": "vitamin",
+      "decimals": 1,
+      "description": "Total ascorbic acid as reported by the source; losses during storage, processing and cooking are not represented."
     }
   ],
   "sources": [
@@ -520,6 +538,174 @@
       "pages": "1481–1488",
       "doi": "10.1002/jsfa.2529",
       "record_check": "crossref"
+    },
+    {
+      "id": "akter-2011",
+      "type": "article",
+      "authors": [
+        {
+          "family": "Akter",
+          "given": "M.S."
+        },
+        {
+          "family": "Oh",
+          "given": "S."
+        },
+        {
+          "family": "Eun",
+          "given": "J.-B."
+        },
+        {
+          "family": "Ahmed",
+          "given": "M."
+        }
+      ],
+      "year": 2011,
+      "title": "Nutritional compositions and health promoting phytochemicals of camu-camu (Myrciaria dubia) fruit: a review",
+      "container": "Food Research International",
+      "volume": "44",
+      "issue": "7",
+      "pages": "1728–1732",
+      "record_check": "crossref",
+      "doi": "10.1016/j.foodres.2011.03.045"
+    },
+    {
+      "id": "el-mostafa-2014",
+      "type": "article",
+      "authors": [
+        {
+          "family": "El-Mostafa",
+          "given": "K."
+        },
+        {
+          "family": "El Kharrassi",
+          "given": "Y."
+        },
+        {
+          "family": "Badreddine",
+          "given": "A."
+        },
+        {
+          "family": "Andreoletti",
+          "given": "P."
+        },
+        {
+          "family": "Vamecq",
+          "given": "J."
+        },
+        {
+          "family": "El Kebbaj",
+          "given": "M."
+        },
+        {
+          "family": "Latruffe",
+          "given": "N."
+        },
+        {
+          "family": "Lizard",
+          "given": "G."
+        },
+        {
+          "family": "Nasser",
+          "given": "B."
+        },
+        {
+          "family": "Cherkaoui-Malki",
+          "given": "M."
+        }
+      ],
+      "year": 2014,
+      "title": "Nopal cactus (Opuntia ficus-indica) as a source of bioactive compounds for nutrition, health and disease",
+      "container": "Molecules",
+      "volume": "19",
+      "issue": "9",
+      "pages": "14879–14901",
+      "record_check": "crossref",
+      "doi": "10.3390/molecules190914879"
+    },
+    {
+      "id": "gutierrez-2011",
+      "type": "article",
+      "authors": [
+        {
+          "family": "Gutiérrez",
+          "given": "L.F."
+        },
+        {
+          "family": "Rosada",
+          "given": "L.M."
+        },
+        {
+          "family": "Jiménez",
+          "given": "Á."
+        }
+      ],
+      "year": 2011,
+      "title": "Chemical composition of sacha inchi (Plukenetia volubilis L.) seeds and characteristics of their lipid fraction",
+      "container": "Grasas y Aceites",
+      "volume": "62",
+      "issue": "1",
+      "pages": "76–83",
+      "record_check": "crossref",
+      "doi": "10.3989/gya044510"
+    },
+    {
+      "id": "mendez-ancca-2023",
+      "type": "article",
+      "authors": [
+        {
+          "family": "Méndez-Ancca",
+          "given": "S."
+        },
+        {
+          "family": "Pepe-Victoriano",
+          "given": "R."
+        },
+        {
+          "family": "Gonzales",
+          "given": "H.H.S."
+        },
+        {
+          "family": "Zambrano-Cabanillas",
+          "given": "A.W."
+        },
+        {
+          "family": "Marín-Machuca",
+          "given": "O."
+        },
+        {
+          "family": "Rojas",
+          "given": "J.C.Z."
+        },
+        {
+          "family": "Maquera",
+          "given": "M.M."
+        },
+        {
+          "family": "Huanca",
+          "given": "R.F."
+        },
+        {
+          "family": "Aguilera",
+          "given": "J.G."
+        },
+        {
+          "family": "Zuffo",
+          "given": "A.M."
+        },
+        {
+          "family": "Ratke",
+          "given": "R.F."
+        }
+      ],
+      "year": 2023,
+      "title": "Physicochemical evaluation of cushuro (Nostoc sphaericum Vaucher ex Bornet & Flahault) in the region of Moquegua for food purposes",
+      "container": "Foods",
+      "volume": "12",
+      "issue": "10",
+      "pages": "1939",
+      "record_check": "crossref",
+      "doi": "10.3390/foods12101939"
     }
   ],
   "crops": [
@@ -527,6 +713,7 @@
       "id": "quinoa",
       "names": {
         "common": "Quinoa",
+        "es": "Quinua",
         "alternative": [
           "quinua"
         ]
@@ -550,41 +737,43 @@
         "values": {
           "energy": {
             "value": 368,
-            "verification": "corroborated"
+            "verification": "verified"
           },
           "water": {
             "value": 13.28,
-            "verification": "corroborated",
-            "note": "Corroborated by scaling a per-cup (170 g) listing of the source record to 100 g."
+            "verification": "verified"
           },
           "protein": {
             "value": 14.12,
-            "verification": "corroborated"
+            "verification": "verified"
           },
           "fat": {
             "value": 6.07,
-            "verification": "corroborated"
+            "verification": "verified"
           },
           "carbohydrate_total": {
             "value": 64.16,
-            "verification": "corroborated"
+            "verification": "verified"
           },
           "fibre": {
             "value": 7.0,
-            "verification": "corroborated"
+            "verification": "verified"
           },
           "ash": {
             "value": 2.38,
-            "verification": "corroborated",
-            "note": "Corroborated by scaling a per-cup (170 g) listing of the source record to 100 g."
+            "verification": "verified"
           },
           "calcium": {
             "value": 47,
-            "verification": "corroborated"
+            "verification": "verified"
           },
           "iron": {
             "value": 4.57,
-            "verification": "corroborated"
+            "verification": "verified"
+          },
+          "zinc": {
+            "value": 3.1,
+            "verification": "verified"
           }
         }
       },
@@ -633,9 +822,11 @@
       "id": "kiwicha",
       "names": {
         "common": "Kiwicha",
-        "alternative": [
+        "es": "Kiwicha",
+        "alternative_en": [
           "Andean amaranth"
-        ]
+        ],
+        "alternative": []
       },
       "taxon": {
         "genus": "Amaranthus",
@@ -647,8 +838,7 @@
       "edible_part": "seed",
       "food": {
         "description": "Amaranth grain, uncooked (species not specified by the source)",
-        "condition": "dry",
-        "note": "Water and ash were not added because they could not be corroborated for this source record; dry-matter values are therefore unavailable."
+        "condition": "dry"
       },
       "composition": {
         "source": "usda-sr-legacy-2018",
@@ -657,31 +847,47 @@
         "values": {
           "energy": {
             "value": 371,
-            "verification": "corroborated"
+            "verification": "verified"
+          },
+          "water": {
+            "value": 11.29,
+            "verification": "verified"
           },
           "protein": {
             "value": 13.56,
-            "verification": "corroborated"
+            "verification": "verified"
           },
           "fat": {
             "value": 7.02,
-            "verification": "corroborated"
+            "verification": "verified"
           },
           "carbohydrate_total": {
             "value": 65.25,
-            "verification": "corroborated"
+            "verification": "verified"
           },
           "fibre": {
             "value": 6.7,
-            "verification": "corroborated"
+            "verification": "verified"
+          },
+          "ash": {
+            "value": 2.88,
+            "verification": "verified"
           },
           "calcium": {
             "value": 159,
-            "verification": "corroborated"
+            "verification": "verified"
           },
           "iron": {
             "value": 7.61,
-            "verification": "corroborated"
+            "verification": "verified"
+          },
+          "zinc": {
+            "value": 2.87,
+            "verification": "verified"
+          },
+          "vitamin_c": {
+            "value": 4.2,
+            "verification": "verified"
           }
         }
       },
@@ -727,6 +933,7 @@
       "id": "canihua",
       "names": {
         "common": "Cañihua",
+        "es": "Cañihua",
         "alternative": [
           "kañiwa",
           "cañahua"
@@ -815,9 +1022,12 @@
       "id": "tarwi",
       "names": {
         "common": "Tarwi",
-        "alternative": [
-          "chocho",
+        "es": "Tarwi",
+        "alternative_en": [
           "Andean lupin"
+        ],
+        "alternative": [
+          "chocho"
         ]
       },
       "taxon": {
@@ -908,6 +1118,7 @@
       "id": "maca",
       "names": {
         "common": "Maca",
+        "es": "Maca",
         "alternative": []
       },
       "taxon": {
@@ -1015,6 +1226,7 @@
       "id": "purple-corn",
       "names": {
         "common": "Purple corn",
+        "es": "Maíz morado",
         "alternative": [
           "maíz morado"
         ]
@@ -1103,6 +1315,7 @@
       "id": "mashua",
       "names": {
         "common": "Mashua",
+        "es": "Mashua",
         "alternative": [
           "isaño"
         ]
@@ -1190,9 +1403,11 @@
       "id": "oca",
       "names": {
         "common": "Oca",
-        "alternative": [
+        "es": "Oca",
+        "alternative_en": [
           "New Zealand yam"
-        ]
+        ],
+        "alternative": []
       },
       "taxon": {
         "genus": "Oxalis",
@@ -1275,6 +1490,7 @@
       "id": "potato",
       "names": {
         "common": "Potato",
+        "es": "Papa",
         "alternative": [
           "papa"
         ]
@@ -1294,36 +1510,52 @@
       },
       "composition": {
         "source": "usda-sr-legacy-2018",
-        "source_record": "FDC ID 170026, 'Potatoes, flesh and skin, raw'",
+        "source_record": "FDC ID 170026 (SR Legacy NDB 11352), 'Potatoes, flesh and skin, raw'",
         "match": "direct",
         "values": {
           "energy": {
             "value": 77,
-            "verification": "corroborated"
+            "verification": "verified"
           },
           "water": {
             "value": 79.25,
-            "verification": "corroborated"
+            "verification": "verified"
           },
           "protein": {
             "value": 2.05,
-            "verification": "corroborated"
+            "verification": "verified"
           },
           "fat": {
             "value": 0.09,
-            "verification": "corroborated"
+            "verification": "verified"
           },
           "carbohydrate_total": {
             "value": 17.49,
-            "verification": "corroborated"
+            "verification": "verified"
           },
           "fibre": {
             "value": 2.1,
-            "verification": "corroborated"
+            "verification": "verified"
+          },
+          "ash": {
+            "value": 1.11,
+            "verification": "verified"
+          },
+          "calcium": {
+            "value": 12,
+            "verification": "verified"
           },
           "iron": {
             "value": 0.81,
-            "verification": "corroborated"
+            "verification": "verified"
+          },
+          "zinc": {
+            "value": 0.3,
+            "verification": "verified"
+          },
+          "vitamin_c": {
+            "value": 19.7,
+            "verification": "verified"
           }
         }
       },
@@ -1347,6 +1579,7 @@
       "id": "ulluco",
       "names": {
         "common": "Ulluco",
+        "es": "Olluco",
         "alternative": [
           "olluco",
           "melloco"
@@ -1389,6 +1622,7 @@
       "id": "yacon",
       "names": {
         "common": "Yacón",
+        "es": "Yacón",
         "alternative": [
           "yacon"
         ]
@@ -1430,9 +1664,12 @@
       "id": "arracacha",
       "names": {
         "common": "Arracacha",
-        "alternative": [
-          "racacha",
+        "es": "Arracacha",
+        "alternative_en": [
           "Peruvian parsnip"
+        ],
+        "alternative": [
+          "racacha"
         ]
       },
       "taxon": {
@@ -1472,9 +1709,11 @@
       "id": "achira",
       "names": {
         "common": "Achira",
-        "alternative": [
+        "es": "Achira",
+        "alternative_en": [
           "Queensland arrowroot"
-        ]
+        ],
+        "alternative": []
       },
       "taxon": {
         "genus": "Canna",
@@ -1513,6 +1752,7 @@
       "id": "chuno",
       "names": {
         "common": "Chuño",
+        "es": "Chuño",
         "alternative": [
           "tunta"
         ]
@@ -1555,6 +1795,7 @@
       "id": "lima-bean",
       "names": {
         "common": "Lima bean",
+        "es": "Pallar",
         "alternative": [
           "pallar"
         ]
@@ -1578,31 +1819,48 @@
         "values": {
           "energy": {
             "value": 338,
-            "verification": "corroborated"
+            "verification": "verified"
+          },
+          "water": {
+            "value": 10.17,
+            "verification": "verified"
           },
           "protein": {
             "value": 21.46,
-            "verification": "corroborated"
+            "verification": "verified"
           },
           "fat": {
             "value": 0.69,
-            "verification": "corroborated"
+            "verification": "verified"
           },
           "carbohydrate_total": {
             "value": 63.38,
-            "verification": "corroborated"
+            "verification": "verified"
           },
           "fibre": {
             "value": 19.0,
-            "verification": "corroborated"
+            "verification": "verified"
           },
           "ash": {
             "value": 4.3,
-            "verification": "corroborated"
+            "verification": "verified"
           },
           "calcium": {
             "value": 81,
-            "verification": "corroborated"
+            "verification": "verified"
+          },
+          "iron": {
+            "value": 7.51,
+            "verification": "verified"
+          },
+          "zinc": {
+            "value": 2.83,
+            "verification": "verified"
+          },
+          "vitamin_c": {
+            "value": 0.0,
+            "verification": "verified",
+            "note": "Recorded as zero by the source without analytical data points."
           }
         }
       },
@@ -1626,6 +1884,7 @@
       "id": "common-bean",
       "names": {
         "common": "Common bean",
+        "es": "Frijol",
         "alternative": [
           "frijol",
           "poroto"
@@ -1646,32 +1905,53 @@
       },
       "composition": {
         "source": "usda-sr-legacy-2018",
-        "source_record": "FDC ID 175189, 'Beans, cranberry (roman), mature seeds, raw'",
+        "source_record": "FDC ID 175189 (SR Legacy NDB 16019), 'Beans, cranberry (roman), mature seeds, raw'",
         "match": "direct",
         "values": {
           "energy": {
             "value": 335,
-            "verification": "corroborated"
+            "verification": "verified"
+          },
+          "water": {
+            "value": 12.39,
+            "verification": "verified"
           },
           "protein": {
-            "value": 23.0,
-            "verification": "corroborated"
+            "value": 23.03,
+            "verification": "verified"
           },
           "fat": {
-            "value": 1.2,
-            "verification": "corroborated"
+            "value": 1.23,
+            "verification": "verified"
           },
           "carbohydrate_total": {
             "value": 60.05,
-            "verification": "corroborated"
+            "verification": "verified"
           },
           "fibre": {
             "value": 24.7,
-            "verification": "corroborated"
+            "verification": "verified"
+          },
+          "ash": {
+            "value": 3.31,
+            "verification": "verified"
           },
           "calcium": {
             "value": 127,
-            "verification": "corroborated"
+            "verification": "verified"
+          },
+          "iron": {
+            "value": 5.0,
+            "verification": "verified"
+          },
+          "zinc": {
+            "value": 3.63,
+            "verification": "verified"
+          },
+          "vitamin_c": {
+            "value": 0.0,
+            "verification": "verified",
+            "note": "Recorded as zero by the source without analytical data points."
           }
         }
       },
@@ -1692,9 +1972,43 @@
       }
     },
     {
+      "id": "nuna",
+      "names": {
+        "common": "Ñuña",
+        "es": "Ñuña",
+        "alternative_en": [
+          "popping bean"
+        ],
+        "alternative": [
+          "nuña"
+        ]
+      },
+      "taxon": {
+        "genus": "Phaseolus",
+        "species": "vulgaris",
+        "authority": "L.",
+        "family": "Fabaceae",
+        "note": "Ñuñas are popping-bean landraces of the common bean; no infraspecific name is used."
+      },
+      "crop_group": "grain_legume",
+      "edible_part": "seed",
+      "food": {
+        "description": "Seed, dry",
+        "condition": "dry"
+      },
+      "composition": {
+        "status": "pending",
+        "note": "No documented source has been added yet. The values in the dataset merged from pull request 2 could not be traced to a source record, so they were not carried over (see the data audit). The source cited there for ñuña could not be identified.",
+        "values": {}
+      },
+      "notes": [],
+      "flags": []
+    },
+    {
       "id": "peanut",
       "names": {
         "common": "Peanut",
+        "es": "Maní",
         "alternative": [
           "maní"
         ]
@@ -1718,39 +2032,48 @@
         "values": {
           "energy": {
             "value": 567,
-            "verification": "corroborated"
+            "verification": "verified"
           },
           "water": {
             "value": 6.5,
-            "verification": "corroborated"
+            "verification": "verified"
           },
           "protein": {
             "value": 25.8,
-            "verification": "corroborated"
+            "verification": "verified"
           },
           "fat": {
             "value": 49.24,
-            "verification": "corroborated"
+            "verification": "verified"
           },
           "carbohydrate_total": {
             "value": 16.13,
-            "verification": "corroborated"
+            "verification": "verified"
           },
           "fibre": {
             "value": 8.5,
-            "verification": "corroborated"
+            "verification": "verified"
           },
           "ash": {
             "value": 2.33,
-            "verification": "corroborated"
+            "verification": "verified"
           },
           "calcium": {
             "value": 92,
-            "verification": "corroborated"
+            "verification": "verified"
           },
           "iron": {
             "value": 4.58,
-            "verification": "corroborated"
+            "verification": "verified"
+          },
+          "zinc": {
+            "value": 3.27,
+            "verification": "verified"
+          },
+          "vitamin_c": {
+            "value": 0.0,
+            "verification": "verified",
+            "note": "Assumed zero by the source (insignificant amount)."
           }
         }
       },
@@ -1771,13 +2094,66 @@
       }
     },
     {
+      "id": "sacha-inchi",
+      "names": {
+        "common": "Sacha inchi",
+        "es": "Sacha inchi",
+        "alternative_en": [
+          "Inca peanut",
+          "sacha peanut"
+        ],
+        "alternative": [
+          "maní del Inca"
+        ]
+      },
+      "taxon": {
+        "genus": "Plukenetia",
+        "species": "volubilis",
+        "authority": "L.",
+        "family": "Euphorbiaceae"
+      },
+      "crop_group": "oilseed",
+      "edible_part": "seed",
+      "food": {
+        "description": "Seed, dry",
+        "condition": "dry"
+      },
+      "composition": {
+        "status": "pending",
+        "note": "No composition values have been entered yet. Candidate source: Gutiérrez, Rosada and Jiménez (2011), whose abstract reports oil, protein and mineral contents of seeds from Colombia; their full composition table has not yet been checked.",
+        "values": {}
+      },
+      "notes": [
+        {
+          "kind": "context",
+          "text": "Seeds from Colombia were reported to contain 41.4 % oil and 24.7 % protein, with potassium, magnesium and calcium as the main minerals.",
+          "refs": [
+            "gutierrez-2011"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "The seed oil is dominated by α-linolenic acid (50.8 % of fatty acids) and linoleic acid (33.4 %).",
+          "refs": [
+            "gutierrez-2011"
+          ],
+          "checked": true
+        }
+      ],
+      "flags": []
+    },
+    {
       "id": "cape-gooseberry",
       "names": {
         "common": "Cape gooseberry",
+        "es": "Aguaymanto",
+        "alternative_en": [
+          "goldenberry"
+        ],
         "alternative": [
           "aguaymanto",
-          "uchuva",
-          "goldenberry"
+          "uchuva"
         ]
       },
       "taxon": {
@@ -1794,36 +2170,44 @@
       },
       "composition": {
         "source": "usda-sr-legacy-2018",
-        "source_record": "SR Legacy NDB 09138, 'Groundcherries, (cape-gooseberries or poha), raw'",
+        "source_record": "FDC ID 173043 (SR Legacy NDB 09138), 'Groundcherries, (cape-gooseberries or poha), raw'",
         "match": "proxy",
         "values": {
           "energy": {
             "value": 53,
-            "verification": "corroborated"
+            "verification": "verified"
           },
           "water": {
             "value": 85.4,
-            "verification": "corroborated"
+            "verification": "verified"
           },
           "protein": {
             "value": 1.9,
-            "verification": "corroborated"
+            "verification": "verified"
           },
           "fat": {
             "value": 0.7,
-            "verification": "corroborated"
+            "verification": "verified"
           },
           "carbohydrate_total": {
             "value": 11.2,
-            "verification": "corroborated"
+            "verification": "verified"
+          },
+          "ash": {
+            "value": 0.8,
+            "verification": "verified"
           },
           "calcium": {
             "value": 9,
-            "verification": "corroborated"
+            "verification": "verified"
           },
           "iron": {
             "value": 1.0,
-            "verification": "corroborated"
+            "verification": "verified"
+          },
+          "vitamin_c": {
+            "value": 11.0,
+            "verification": "verified"
           }
         }
       },
@@ -1852,6 +2236,7 @@
       "id": "cherimoya",
       "names": {
         "common": "Cherimoya",
+        "es": "Chirimoya",
         "alternative": [
           "chirimoya"
         ]
@@ -1866,47 +2251,56 @@
       "edible_part": "fruit",
       "food": {
         "description": "Cherimoya, raw",
-        "condition": "fresh",
-        "note": "Fat is omitted because secondary copies of the source record disagree."
+        "condition": "fresh"
       },
       "composition": {
         "source": "usda-sr-legacy-2018",
-        "source_record": "SR Legacy NDB 09062, 'Cherimoya, raw'",
+        "source_record": "FDC ID 173953 (SR Legacy NDB 09062), 'Cherimoya, raw'",
         "match": "direct",
         "values": {
           "energy": {
             "value": 75,
-            "verification": "corroborated"
+            "verification": "verified"
           },
           "water": {
-            "value": 79.4,
-            "verification": "corroborated"
+            "value": 79.39,
+            "verification": "verified"
           },
           "protein": {
-            "value": 1.6,
-            "verification": "corroborated"
+            "value": 1.57,
+            "verification": "verified"
+          },
+          "fat": {
+            "value": 0.68,
+            "verification": "verified"
           },
           "carbohydrate_total": {
-            "value": 17.7,
-            "verification": "corroborated"
+            "value": 17.71,
+            "verification": "verified"
           },
           "fibre": {
             "value": 3.0,
-            "verification": "corroborated"
+            "verification": "verified"
           },
           "ash": {
             "value": 0.65,
-            "verification": "corroborated",
-            "note": "Corroborated by scaling a per-serving (160 g) listing of the source record to 100 g."
+            "verification": "verified"
           },
           "calcium": {
             "value": 10,
-            "verification": "corroborated",
-            "note": "Corroborated by scaling a per-serving (160 g) listing of the source record to 100 g."
+            "verification": "verified"
           },
           "iron": {
             "value": 0.27,
-            "verification": "corroborated"
+            "verification": "verified"
+          },
+          "zinc": {
+            "value": 0.16,
+            "verification": "verified"
+          },
+          "vitamin_c": {
+            "value": 12.6,
+            "verification": "verified"
           }
         }
       },
@@ -1930,6 +2324,7 @@
       "id": "lucuma",
       "names": {
         "common": "Lúcuma",
+        "es": "Lúcuma",
         "alternative": [
           "lucuma"
         ]
@@ -1970,8 +2365,11 @@
       "id": "tree-tomato",
       "names": {
         "common": "Tree tomato",
+        "es": "Tomate de árbol",
+        "alternative_en": [
+          "tamarillo"
+        ],
         "alternative": [
-          "tamarillo",
           "sachatomate",
           "tomate de árbol"
         ]
@@ -2013,9 +2411,12 @@
       "id": "pepino-dulce",
       "names": {
         "common": "Pepino dulce",
-        "alternative": [
-          "pepino",
+        "es": "Pepino dulce",
+        "alternative_en": [
           "sweet pepino"
+        ],
+        "alternative": [
+          "pepino"
         ]
       },
       "taxon": {
@@ -2055,6 +2456,7 @@
       "id": "granadilla",
       "names": {
         "common": "Sweet granadilla",
+        "es": "Granadilla",
         "alternative": [
           "granadilla"
         ]
@@ -2096,6 +2498,7 @@
       "id": "tumbo",
       "names": {
         "common": "Banana passionfruit",
+        "es": "Tumbo",
         "alternative": [
           "tumbo",
           "curuba"
@@ -2139,6 +2542,7 @@
       "id": "naranjilla",
       "names": {
         "common": "Naranjilla",
+        "es": "Naranjilla",
         "alternative": [
           "lulo"
         ]
@@ -2153,37 +2557,56 @@
       "edible_part": "fruit",
       "food": {
         "description": "Naranjilla (lulo) pulp, frozen, unsweetened",
-        "condition": "fresh",
-        "note": "Fibre is omitted because secondary copies of the source record disagree."
+        "condition": "fresh"
       },
       "composition": {
         "source": "usda-sr-legacy-2018",
-        "source_record": "FDC ID 167790, 'Naranjilla (lulo) pulp, frozen, unsweetened'",
+        "source_record": "FDC ID 167790 (SR Legacy NDB 09450), 'Naranjilla (lulo) pulp, frozen, unsweetened'",
         "match": "direct",
         "values": {
           "energy": {
             "value": 25,
-            "verification": "corroborated"
+            "verification": "verified"
           },
           "water": {
             "value": 93.05,
-            "verification": "corroborated"
+            "verification": "verified"
           },
           "protein": {
             "value": 0.44,
-            "verification": "corroborated"
+            "verification": "verified"
           },
           "fat": {
             "value": 0.22,
-            "verification": "corroborated"
+            "verification": "verified"
           },
           "carbohydrate_total": {
             "value": 5.9,
-            "verification": "corroborated"
+            "verification": "verified"
+          },
+          "fibre": {
+            "value": 1.1,
+            "verification": "verified"
           },
           "ash": {
             "value": 0.39,
-            "verification": "corroborated"
+            "verification": "verified"
+          },
+          "calcium": {
+            "value": 8,
+            "verification": "verified"
+          },
+          "iron": {
+            "value": 0.35,
+            "verification": "verified"
+          },
+          "zinc": {
+            "value": 0.1,
+            "verification": "verified"
+          },
+          "vitamin_c": {
+            "value": 3.2,
+            "verification": "verified"
           }
         }
       },
@@ -2204,12 +2627,92 @@
       }
     },
     {
+      "id": "camu-camu",
+      "names": {
+        "common": "Camu-camu",
+        "es": "Camu camu",
+        "alternative": []
+      },
+      "taxon": {
+        "genus": "Myrciaria",
+        "species": "dubia",
+        "authority": "(Kunth) McVaugh",
+        "family": "Myrtaceae"
+      },
+      "crop_group": "fruit",
+      "edible_part": "fruit",
+      "food": {
+        "description": "Fruit pulp, fresh",
+        "condition": "fresh"
+      },
+      "composition": {
+        "status": "pending",
+        "note": "No documented source has been added yet. The values in the dataset merged from pull request 2 could not be traced to a source record, so they were not carried over (see the data audit).",
+        "values": {}
+      },
+      "notes": [
+        {
+          "kind": "bioactive",
+          "text": "The fruit is known for an exceptionally high ascorbic acid (vitamin C) content.",
+          "refs": [
+            "akter-2011"
+          ],
+          "checked": false
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "tuna",
+      "names": {
+        "common": "Prickly pear",
+        "es": "Tuna",
+        "alternative_en": [
+          "Indian fig"
+        ],
+        "alternative": [
+          "tuna"
+        ]
+      },
+      "taxon": {
+        "genus": "Opuntia",
+        "species": "ficus-indica",
+        "authority": "(L.) Mill.",
+        "family": "Cactaceae"
+      },
+      "crop_group": "fruit",
+      "edible_part": "fruit",
+      "food": {
+        "description": "Fruit pulp, fresh",
+        "condition": "fresh"
+      },
+      "composition": {
+        "status": "pending",
+        "note": "No documented source has been added yet. The values in the dataset merged from pull request 2 could not be traced to a source record, so they were not carried over (see the data audit).",
+        "values": {}
+      },
+      "notes": [
+        {
+          "kind": "context",
+          "text": "A review of the species highlights its content of polyphenols, vitamins, polyunsaturated fatty acids and amino acids; it covers the cactus as a whole, not the fruit alone.",
+          "refs": [
+            "el-mostafa-2014"
+          ],
+          "checked": true
+        }
+      ],
+      "flags": []
+    },
+    {
       "id": "pacay",
       "names": {
         "common": "Pacay",
-        "alternative": [
-          "pacae",
+        "es": "Pacay",
+        "alternative_en": [
           "ice-cream bean"
+        ],
+        "alternative": [
+          "pacae"
         ]
       },
       "taxon": {
@@ -2249,6 +2752,7 @@
       "id": "mora",
       "names": {
         "common": "Andean blackberry",
+        "es": "Mora de Castilla",
         "alternative": [
           "mora de Castilla"
         ]
@@ -2290,6 +2794,7 @@
       "id": "sauco",
       "names": {
         "common": "Andean elderberry",
+        "es": "Saúco",
         "alternative": [
           "sauco"
         ]
@@ -2331,9 +2836,11 @@
       "id": "aji-amarillo",
       "names": {
         "common": "Ají amarillo",
-        "alternative": [
+        "es": "Ají amarillo",
+        "alternative_en": [
           "yellow chilli"
-        ]
+        ],
+        "alternative": []
       },
       "taxon": {
         "genus": "Capsicum",
@@ -2373,6 +2880,7 @@
       "id": "rocoto",
       "names": {
         "common": "Rocoto",
+        "es": "Rocoto",
         "alternative": [
           "locoto"
         ]
@@ -2409,6 +2917,46 @@
           "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/"
         }
       }
+    },
+    {
+      "id": "cushuro",
+      "names": {
+        "common": "Cushuro",
+        "es": "Cushuro",
+        "alternative": [
+          "llullucha",
+          "murmunta"
+        ]
+      },
+      "taxon": {
+        "genus": "Nostoc",
+        "species": "sphaericum",
+        "authority": "Vaucher ex Bornet & Flahault",
+        "family": "Nostocaceae",
+        "note": "A cyanobacterium, not a plant, so APG IV does not apply. It is collected from the wild rather than cultivated."
+      },
+      "crop_group": "cyanobacterium",
+      "edible_part": "colony",
+      "food": {
+        "description": "Colonies, dried",
+        "condition": "dried"
+      },
+      "composition": {
+        "status": "pending",
+        "note": "No composition values have been entered yet. Candidate source: Méndez-Ancca et al. (2023), whose abstract reports proximate composition, calcium and iron for colonies from Moquegua, Peru; the full text is needed to confirm the analytical basis (carbohydrate and fibre methods) before values are entered.",
+        "values": {}
+      },
+      "notes": [
+        {
+          "kind": "context",
+          "text": "Colonies from Aruntaya (Moquegua, Peru) were reported to contain, per 100 g, 28.2 g protein, 62.1 g carbohydrate, 0.7 g fat, 0.9 g fibre, 7.7 g ash, 377.8 mg calcium and 4.8 mg iron, with 0.2 g moisture, so the analysed material was essentially dry.",
+          "refs": [
+            "mendez-ancca-2023"
+          ],
+          "checked": true
+        }
+      ],
+      "flags": []
     }
   ]
 }

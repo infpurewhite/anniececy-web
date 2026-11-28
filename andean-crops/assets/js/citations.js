@@ -6,6 +6,21 @@
  */
 
 /**
+ * Words used in citations and references. Pass another set to localise them;
+ * titles, journals and publishers are never translated.
+ *
+ * @typedef {{and: string, availableAt: string, article: string, noDate: string}} CitationTerms
+ */
+
+/** English citation terms (the default). */
+export const ENGLISH_TERMS = Object.freeze({
+  and: "and",
+  availableAt: "Available at:",
+  article: "article",
+  noDate: "n.d.",
+});
+
+/**
  * Name used for an author in citations.
  *
  * @param {{family?: string, given?: string, literal?: string}} author Author record.
@@ -19,22 +34,24 @@ function citationName(author) {
  * Join names as "A", "A and B", or "A, B and C".
  *
  * @param {string[]} names Names to join.
+ * @param {string} [conjunction] Word before the last name ("and"; "y" in Spanish).
  * @returns {string}
  */
-export function joinNames(names) {
+export function joinNames(names, conjunction = ENGLISH_TERMS.and) {
   if (names.length <= 1) return names.join("");
-  return `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`;
+  return `${names.slice(0, -1).join(", ")} ${conjunction} ${names.at(-1)}`;
 }
 
 /**
  * Author part of an in-text citation, e.g. "Wang and Zhu" or "Campos et al.".
  *
  * @param {object} source Source record.
+ * @param {CitationTerms} [terms] Citation terms.
  * @returns {string}
  */
-function citationAuthors(source) {
+function citationAuthors(source, terms = ENGLISH_TERMS) {
   const names = source.authors.map(citationName);
-  return names.length > 2 ? `${names[0]} et al.` : joinNames(names);
+  return names.length > 2 ? `${names[0]} et al.` : joinNames(names, terms.and);
 }
 
 /**
@@ -44,7 +61,7 @@ function citationAuthors(source) {
  * @param {object[]} sources Source records that will be cited together.
  * @returns {Map<string, string>} Source id → year label, e.g. "2012a".
  */
-export function yearLabels(sources) {
+export function yearLabels(sources, terms = ENGLISH_TERMS) {
   const groups = new Map();
   for (const source of sortReferences(sources)) {
     const key = `${citationAuthors(source)}|${source.year}`;
@@ -53,7 +70,7 @@ export function yearLabels(sources) {
   const labels = new Map();
   for (const group of groups.values()) {
     group.forEach((source, index) => {
-      const year = String(source.year ?? "n.d.");
+      const year = String(source.year ?? terms.noDate);
       const suffix = group.length > 1 ? String.fromCharCode(97 + index) : "";
       labels.set(source.id, `${year}${suffix}`);
     });
@@ -67,10 +84,11 @@ export function yearLabels(sources) {
  *
  * @param {object} source Source record.
  * @param {string} [yearLabel] Year, possibly disambiguated (see {@link yearLabels}).
+ * @param {CitationTerms} [terms] Citation terms.
  * @returns {string}
  */
-export function inTextCitation(source, yearLabel = String(source.year ?? "n.d.")) {
-  return `${citationAuthors(source)}, ${yearLabel}`;
+export function inTextCitation(source, yearLabel, terms = ENGLISH_TERMS) {
+  return `${citationAuthors(source, terms)}, ${yearLabel ?? String(source.year ?? terms.noDate)}`;
 }
 
 /**
@@ -96,17 +114,21 @@ export function doiUrl(doi) {
  *
  * @param {object} source Source record.
  * @param {string} [yearLabel] Year, possibly disambiguated (see {@link yearLabels}).
+ * @param {{terms?: CitationTerms, translate?: (text: string) => string}} [options] Citation
+ *   terms, and a translator for descriptive fields (edition, place); titles are never translated.
  * @returns {ReferenceSegment[]}
  */
-export function referenceSegments(source, yearLabel = String(source.year ?? "n.d.")) {
+export function referenceSegments(source, yearLabel, { terms = ENGLISH_TERMS, translate = (text) => text } = {}) {
+  const year = yearLabel ?? String(source.year ?? terms.noDate);
   const authors = joinNames(
     source.authors.map((a) => (a.literal ? a.literal : `${a.family}, ${a.given}`)),
+    terms.and,
   );
-  const segments = [{ text: `${authors} (${yearLabel}) ` }];
+  const segments = [{ text: `${authors} (${year}) ` }];
 
   if (source.type === "article") {
     const issue = source.issue ? `(${source.issue})` : "";
-    const pages = /^\d+$/.test(source.pages) ? `article ${source.pages}` : `pp. ${source.pages}`;
+    const pages = /^\d+$/.test(source.pages) ? `${terms.article} ${source.pages}` : `pp. ${source.pages}`;
     segments.push(
       { text: `‘${source.title}’, ` },
       { text: source.container, italic: true },
@@ -115,15 +137,18 @@ export function referenceSegments(source, yearLabel = String(source.year ?? "n.d
   } else {
     segments.push({ text: source.title, italic: true }, { text: "." });
     if (source.container) segments.push({ text: ` ${source.container}.` });
-    if (source.edition) segments.push({ text: ` ${source.edition}.` });
-    const imprint = [source.place, source.publisher].filter(Boolean).join(": ");
+    if (source.edition) {
+      const edition = translate(source.edition);
+      segments.push({ text: ` ${edition}${edition.endsWith(".") ? "" : "."}` });
+    }
+    const imprint = [source.place && translate(source.place), source.publisher].filter(Boolean).join(": ");
     if (imprint) segments.push({ text: ` ${imprint}.` });
   }
 
   if (source.doi) {
     segments.push({ text: " " }, { text: `doi:${source.doi}`, href: doiUrl(source.doi) });
   } else if (source.url) {
-    segments.push({ text: " Available at: " }, { text: source.url, href: source.url });
+    segments.push({ text: ` ${terms.availableAt} ` }, { text: source.url, href: source.url });
   }
   return segments;
 }
@@ -135,10 +160,25 @@ export function referenceSegments(source, yearLabel = String(source.year ?? "n.d
  * @param {string} [yearLabel] Year, possibly disambiguated (see {@link yearLabels}).
  * @returns {string}
  */
-export function formatReference(source, yearLabel) {
-  return referenceSegments(source, yearLabel)
+export function formatReference(source, yearLabel, options) {
+  return referenceSegments(source, yearLabel, options)
     .map((segment) => segment.text)
     .join("");
+}
+
+/**
+ * Identifier part of a source-record citation, without the record's quoted
+ * name: "FDC ID 168874 (SR Legacy NDB 20035), 'Quinoa, uncooked'" becomes
+ * "FDC ID 168874 (SR Legacy NDB 20035)". Used where the name, which is in the
+ * source's language, should not be shown. Text without a quoted name is
+ * returned unchanged.
+ *
+ * @param {string} record Source-record citation.
+ * @returns {string}
+ */
+export function recordIdentifier(record) {
+  const match = /^(.+?), '.+'$/.exec(record);
+  return match ? match[1] : record;
 }
 
 /**

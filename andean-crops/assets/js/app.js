@@ -1,12 +1,12 @@
 /**
  * Browser controller for the crop explorer. It owns the UI state, binds the
  * controls and renders the dataset; calculations live in nutrition.js and
- * catalogue.js.
+ * catalogue.js, and interface text in i18n.js.
  *
  * @module app
  */
 
-import { append, h } from "./dom.js";
+import { h } from "./dom.js";
 import {
   BASES,
   effectiveBasis,
@@ -19,32 +19,41 @@ import {
   verificationSummary,
 } from "./nutrition.js";
 import {
-  CONDITION_LABELS,
-  CROP_GROUP_LABELS,
+  CROP_GROUPS,
   DEFAULT_STATE,
   SORT_OPTIONS,
   distinctConditions,
   filterCrops,
+  normaliseText,
   parseState,
   scientificName,
   serialiseState,
   sortCrops,
 } from "./catalogue.js";
-import { inTextCitation, referenceSegments, sortReferences, yearLabels } from "./citations.js";
+import { inTextCitation, recordIdentifier, referenceSegments, sortReferences, yearLabels } from "./citations.js";
+import {
+  DATA_LANGUAGE,
+  DEFAULT_LANGUAGE,
+  createTranslator,
+  hasMessage,
+  isLanguage,
+  localeFor,
+} from "./i18n.js";
 
-const BASIS_OPTIONS = Object.freeze([
-  { value: BASES.AS_DESCRIBED, label: "Per 100 g as described" },
-  { value: BASES.DRY_MATTER, label: "Per 100 g dry matter" },
-  { value: BASES.PER_ENERGY, label: "Per 100 kcal" },
-]);
-
-const VIEW_OPTIONS = Object.freeze([
-  { value: "cards", label: "Cards" },
-  { value: "table", label: "Table" },
-]);
+const BASIS_OPTIONS = Object.freeze([BASES.AS_DESCRIBED, BASES.DRY_MATTER, BASES.PER_ENERGY]);
+const VIEW_OPTIONS = Object.freeze(["cards", "table"]);
 
 const HEADLINE_COMPONENTS = Object.freeze(["energy", "protein", "fibre"]);
-const DETAIL_COMPONENTS = Object.freeze(["carbohydrate_total", "fat", "water", "ash", "calcium", "iron"]);
+const DETAIL_COMPONENTS = Object.freeze([
+  "carbohydrate_total",
+  "fat",
+  "water",
+  "ash",
+  "calcium",
+  "iron",
+  "zinc",
+  "vitamin_c",
+]);
 const TABLE_COMPONENTS = Object.freeze([
   "energy",
   "water",
@@ -55,53 +64,26 @@ const TABLE_COMPONENTS = Object.freeze([
   "ash",
   "calcium",
   "iron",
+  "zinc",
+  "vitamin_c",
 ]);
 const NOTE_KIND_ORDER = Object.freeze(["bioactive", "antinutrient", "processing", "context"]);
 
-/** Compact column headings for the table view; full labels are used elsewhere. */
-const TABLE_LABELS = Object.freeze({
-  fat: "Fat",
-  carbohydrate_total: "Carbohydrate, total",
-  fibre: "Fibre",
+/** Tone of the source-status badge for each verification summary level. */
+const STATUS_TONES = Object.freeze({
+  verified: "positive",
+  corroborated: "positive",
+  partial: "caution",
+  unverified: "caution",
+  pending: "neutral",
 });
 
-const NOTE_KIND_LABELS = Object.freeze({
-  bioactive: "Bioactive compounds",
-  antinutrient: "Antinutrients and toxicants",
-  processing: "Processing",
-  context: "Context",
-});
-
-const STATUS_BADGES = Object.freeze({
-  verified: { label: "Verified", tone: "positive" },
-  corroborated: { label: "Source identified", tone: "positive" },
-  partial: { label: "Partly sourced", tone: "caution" },
-  unverified: { label: "Source not documented", tone: "caution" },
-  pending: { label: "Composition pending", tone: "neutral" },
-});
-
-const MATCH_LABELS = Object.freeze({
-  direct: "Direct: the source describes this crop",
-  proxy: "Proxy: the source describes a related food",
-  unknown: "Unknown",
-});
-
-const CHECK_LABELS = Object.freeze({
-  energy: "Energy recalculation",
-  "proximate-sum": "Proximate sum",
-  "fibre-within-carbohydrate": "Fibre within total carbohydrate",
-  "macronutrient-total": "Macronutrient total",
-});
-
-const CHECK_STATUS_LABELS = Object.freeze({
-  pass: "Pass",
-  warn: "Review",
-  fail: "Fail",
-  "not-applicable": "n/a",
-});
+/** Storage key for the chosen interface language. */
+export const LANGUAGE_STORAGE_KEY = "andean-crops-language";
 
 const ELEMENT_IDS = Object.freeze({
   summary: "dataset-summary",
+  languageSwitch: "language-switch",
   form: "controls",
   search: "search-input",
   group: "group-select",
@@ -124,34 +106,41 @@ export class CropExplorer {
   /**
    * @param {Document} doc Document that contains the explorer markup.
    * @param {object} dataset Parsed dataset (data/andean-crops.json).
-   * @param {{location?: Location, history?: History}} [env] Browser objects, injectable for testing.
+   * @param {{location?: Location, history?: History, storage?: Storage|null, language?: string,
+   *   translations?: Record<string, {strings: Record<string, string>}>}} [env]
+   *   Browser objects, the initial interface language and the dataset-text catalogues
+   *   (data/translations/<language>.json), injectable for testing.
    */
-  constructor(doc, dataset, { location = window.location, history = window.history } = {}) {
+  constructor(
+    doc,
+    dataset,
+    {
+      location = window.location,
+      history = window.history,
+      storage = null,
+      language = DEFAULT_LANGUAGE,
+      translations = {},
+    } = {},
+  ) {
     this.doc = doc;
     this.dataset = dataset;
     this.location = location;
     this.history = history;
+    this.storage = storage;
+    this.translations = translations;
     this.components = new Map(dataset.components.map((component) => [component.id, component]));
     this.sources = new Map(dataset.sources.map((source) => [source.id, source]));
-    this.groups = Object.keys(CROP_GROUP_LABELS).filter((group) =>
-      dataset.crops.some((crop) => crop.crop_group === group),
-    );
-    this.yearLabels = yearLabels(this.citedSources());
+    this.groups = CROP_GROUPS.filter((group) => dataset.crops.some((crop) => crop.crop_group === group));
     this.state = { ...DEFAULT_STATE };
     this.el = this.queryElements();
+    this.useLanguage(isLanguage(language) ? language : DEFAULT_LANGUAGE);
   }
 
   /** Build controls and static sections, restore state from the URL and render. */
   start() {
-    this.buildControls();
-    this.renderSummary();
-    this.renderMethods();
-    this.renderReferences();
-    this.renderCredits();
     this.state = parseState(new URLSearchParams(this.location.search), this.groups);
-    this.syncControls();
     this.bindEvents();
-    this.render();
+    this.renderAll();
   }
 
   queryElements() {
@@ -164,17 +153,102 @@ export class CropExplorer {
     return elements;
   }
 
+  /** Set the language-dependent helpers without rendering. */
+  useLanguage(language) {
+    this.language = language;
+    this.locale = localeFor(language);
+    this.t = createTranslator(language);
+    /** Dataset-text catalogue for the language; null when the dataset is already in it. */
+    this.catalogue = language === DATA_LANGUAGE ? null : (this.translations[language]?.strings ?? {});
+    /** Words used in citations and references. */
+    this.terms = {
+      and: this.t("ref.and"),
+      availableAt: this.t("ref.availableAt"),
+      article: this.t("ref.article"),
+      noDate: this.t("ref.noDate"),
+    };
+    this.yearLabels = yearLabels(this.citedSources(), this.terms);
+  }
+
+  /**
+   * Dataset text in the interface language. The dataset is curated in English;
+   * other languages come from data/translations/<language>.json, and a missing
+   * entry falls back to the English text (tests check that none is missing).
+   *
+   * @param {string} value Dataset text.
+   * @returns {string}
+   */
+  text(value) {
+    return this.catalogue?.[value] ?? value;
+  }
+
+  /**
+   * Switch the interface language, remember the choice and re-render.
+   *
+   * @param {string} language Code from LANGUAGES.
+   */
+  setLanguage(language) {
+    if (!isLanguage(language) || language === this.language) return;
+    this.useLanguage(language);
+    try {
+      this.storage?.setItem(LANGUAGE_STORAGE_KEY, language);
+    } catch {
+      // Storage can be unavailable (private mode, blocked site data); the choice is then not remembered.
+    }
+    this.updateUrl();
+    this.renderAll();
+  }
+
+  /** Render everything that depends on the language or the state. */
+  renderAll() {
+    this.translateStaticText();
+    this.buildControls();
+    this.syncControls();
+    this.renderSummary();
+    this.renderMethods();
+    this.renderReferences();
+    this.renderCredits();
+    this.render();
+  }
+
+  /** Translate the static markup (elements carrying data-i18n attributes) and the document language. */
+  translateStaticText() {
+    const root = this.doc.documentElement;
+    root.lang = this.locale;
+    for (const element of this.doc.querySelectorAll("[data-i18n]")) {
+      element.textContent = this.t(element.dataset.i18n);
+    }
+    const attributes = { i18nPlaceholder: "placeholder", i18nAriaLabel: "aria-label", i18nContent: "content" };
+    for (const [dataKey, attribute] of Object.entries(attributes)) {
+      const selector = `[data-${dataKey.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`)}]`;
+      for (const element of this.doc.querySelectorAll(selector)) {
+        element.setAttribute(attribute, this.t(element.dataset[dataKey]));
+      }
+    }
+    for (const button of this.el.languageSwitch.querySelectorAll("button[data-lang]")) {
+      button.setAttribute("aria-pressed", String(button.dataset.lang === this.language));
+    }
+  }
+
   buildControls() {
-    append(this.el.group, [
-      h("option", { value: "all" }, "All crop groups"),
-      this.groups.map((group) => h("option", { value: group }, CROP_GROUP_LABELS[group])),
-    ]);
-    append(
-      this.el.sort,
-      Object.entries(SORT_OPTIONS).map(([value, option]) => h("option", { value }, option.label)),
+    this.el.group.replaceChildren(
+      h("option", { value: "all" }, this.t("group.all")),
+      ...this.groups.map((group) => h("option", { value: group }, this.t(`group.${group}`))),
     );
-    append(this.el.basis, BASIS_OPTIONS.map((option) => segmentedOption("basis", option)));
-    append(this.el.view, VIEW_OPTIONS.map((option) => segmentedOption("view", option)));
+    this.el.sort.replaceChildren(
+      ...Object.keys(SORT_OPTIONS)
+        .filter((key) => {
+          const { component } = SORT_OPTIONS[key];
+          return !component || this.components.has(component);
+        })
+        .map((key) => h("option", { value: key }, this.t(`sort.${key}`))),
+    );
+    this.el.basis.replaceChildren(
+      ...BASIS_OPTIONS.map((value) => segmentedOption("basis", value, this.t(`basis.${value}`))),
+    );
+    this.el.view.replaceChildren(
+      ...VIEW_OPTIONS.map((value) => segmentedOption("view", value, this.t(`view.${value}`))),
+    );
   }
 
   syncControls() {
@@ -191,7 +265,7 @@ export class CropExplorer {
   }
 
   bindEvents() {
-    const { form, search, group, sort, sourcedOnly, reset } = this.el;
+    const { form, search, group, sort, sourcedOnly, reset, languageSwitch } = this.el;
     form.addEventListener("submit", (event) => event.preventDefault());
     search.addEventListener("input", () => this.setState({ query: search.value }));
     group.addEventListener("change", () => this.setState({ group: group.value }));
@@ -202,6 +276,10 @@ export class CropExplorer {
       if (name === "basis" || name === "view") this.setState({ [name]: value });
     });
     reset.addEventListener("click", () => this.resetState());
+    languageSwitch.addEventListener("click", (event) => {
+      const button = event.target.closest("button[data-lang]");
+      if (button) this.setLanguage(button.dataset.lang);
+    });
   }
 
   resetState() {
@@ -218,13 +296,19 @@ export class CropExplorer {
   }
 
   updateUrl() {
-    const query = serialiseState(this.state).toString();
+    const params = serialiseState(this.state);
+    if (this.language !== DEFAULT_LANGUAGE) params.set("lang", this.language);
+    const query = params.toString();
     const url = `${this.location.pathname}${query ? `?${query}` : ""}${this.location.hash}`;
     this.history.replaceState(null, "", url);
   }
 
   render() {
-    const crops = sortCrops(filterCrops(this.dataset.crops, this.state), this.state.sort, this.state.basis);
+    const filtered = filterCrops(this.dataset.crops, this.state, { translate: (value) => this.text(value) });
+    const crops = sortCrops(filtered, this.state.sort, this.state.basis, {
+      name: (crop) => this.cropName(crop),
+      locale: this.locale,
+    });
     this.renderStatus(crops.length);
     this.renderBasisNote(crops);
     let content;
@@ -234,29 +318,67 @@ export class CropExplorer {
     this.el.results.replaceChildren(content);
   }
 
+  /** Crop name in the interface language (Spanish name where the dataset has one). */
+  cropName(crop) {
+    return this.language === "es" && crop.names.es ? crop.names.es : crop.names.common;
+  }
+
+  /**
+   * Other names of a crop in the interface language, without the displayed one
+   * or duplicates (compared ignoring case, accents, spaces and hyphens). English
+   * synonyms appear only in English; local names (Spanish, Quechua, Aymara and
+   * others) in both languages.
+   */
+  otherNames(crop) {
+    const key = (name) => normaliseText(name).replace(/[^\p{L}\p{N}]+/gu, "");
+    const seen = new Set([key(this.cropName(crop))]);
+    const names = [];
+    const candidates =
+      this.language === "es"
+        ? crop.names.alternative
+        : [...(crop.names.alternative_en ?? []), crop.names.es, ...crop.names.alternative];
+    for (const name of candidates) {
+      if (!name || seen.has(key(name))) continue;
+      seen.add(key(name));
+      names.push(name);
+    }
+    return names;
+  }
+
+  /** Component label in the interface language; English labels come from the dataset. */
+  componentLabel(componentId) {
+    const key = `component.${componentId}`;
+    return hasMessage(this.language, key) ? this.t(key) : this.components.get(componentId).label;
+  }
+
+  /** Components from a list that exist in the dataset. */
+  available(componentIds) {
+    return componentIds.filter((id) => this.components.has(id));
+  }
+
+  formatNumber(value, decimals) {
+    return formatNumber(value, decimals, this.locale);
+  }
+
   renderStatus(count) {
     const total = this.dataset.crops.length;
     const query = this.state.query.trim();
-    this.el.status.textContent =
-      `Showing ${count} of ${total} crops` + (query ? ` matching “${query}”` : "") + ".";
+    const one = count === 1 ? "One" : "";
+    this.el.status.textContent = query
+      ? this.t(`status.showingQuery${one}`, { count, total, query })
+      : this.t(`status.showing${one}`, { count, total });
   }
 
   renderBasisNote(crops) {
     const note = this.el.basisNote;
     let message = null;
     if (this.state.basis === BASES.AS_DESCRIBED && distinctConditions(crops).length > 1) {
-      message =
-        "These foods are in different states (dry seeds and kernels, dried hypocotyl, fresh tubers), " +
-        "so values per 100 g are not like-for-like. Compare on a dry-matter or per-100 kcal basis.";
+      message = this.t("basisNote.mixed");
     } else if (this.state.basis === BASES.DRY_MATTER) {
       const withWater = crops.filter((crop) => getValue(crop, "water") !== null).length;
-      message =
-        `Dry-matter values need the water content, which is reported for ${withWater} of the ` +
-        `${crops.length} crops shown. Other values are shown as “–”.`;
+      message = this.t("basisNote.dryMatter", { withWater, count: crops.length });
     } else if (this.state.basis === BASES.PER_ENERGY) {
-      message =
-        "Values per 100 kcal express nutrient density and do not depend on water content. " +
-        "Energy is shown per 100 g as described.";
+      message = this.t("basisNote.perEnergy");
     }
     note.hidden = message === null;
     note.textContent = message ?? "";
@@ -266,9 +388,9 @@ export class CropExplorer {
     return h(
       "div",
       { class: "empty-state" },
-      h("h2", {}, "No crops match these filters"),
-      h("p", {}, "Change the search text or crop group, or clear all filters."),
-      h("button", { type: "button", class: "button", onclick: () => this.resetState() }, "Clear filters"),
+      h("h2", {}, this.t("empty.title")),
+      h("p", {}, this.t("empty.body")),
+      h("button", { type: "button", class: "button", onclick: () => this.resetState() }, this.t("empty.clear")),
     );
   }
 
@@ -281,15 +403,16 @@ export class CropExplorer {
     const basis = effectiveBasis(componentId, this.state.basis);
     const value = expressValue(crop, componentId, basis);
     const decimals = component.decimals + (basis === BASES.PER_ENERGY ? 1 : 0);
-    return { component, basis, value, decimals, unit: unitLabel(component.unit, basis) };
+    const unit = unitLabel(component.unit, basis, this.t("unit.dryMatter"));
+    return { component, basis, value, decimals, unit };
   }
 
   missingReason(crop, componentId, basis) {
-    if (isPending(crop)) return "Composition pending";
-    if (getValue(crop, componentId) === null) return "Not reported";
-    if (basis === BASES.DRY_MATTER && componentId === "water") return "Not applicable on a dry-matter basis";
-    if (basis === BASES.DRY_MATTER) return "Water content not reported, so no dry-matter value";
-    return "Not available";
+    if (isPending(crop)) return this.t("missing.pending");
+    if (getValue(crop, componentId) === null) return this.t("missing.notReported");
+    if (basis === BASES.DRY_MATTER && componentId === "water") return this.t("missing.waterDryMatter");
+    if (basis === BASES.DRY_MATTER) return this.t("missing.noWater");
+    return this.t("missing.notAvailable");
   }
 
   valueNode(crop, componentId, { withUnit = true } = {}) {
@@ -307,16 +430,22 @@ export class CropExplorer {
     const unverified = entry.verification === "unverified";
     return h(
       "span",
-      { class: `value${unverified ? " value--unverified" : ""}`, title: unverified ? "Unverified value" : null },
-      h("data", { value: String(value) }, formatNumber(value, decimals)),
+      {
+        class: `value${unverified ? " value--unverified" : ""}`,
+        title:
+          [unverified ? this.t("value.unverified") : null, entry.note ? this.text(entry.note) : null]
+            .filter(Boolean)
+            .join(" ") || null,
+      },
+      h("data", { value: String(value) }, this.formatNumber(value, decimals)),
       withUnit ? [" ", h("span", { class: "unit" }, unit)] : null,
     );
   }
 
   card(crop) {
     const summary = verificationSummary(crop);
-    const badge = STATUS_BADGES[summary.level];
     const headingId = `crop-${crop.id}-name`;
+    const otherNames = this.otherNames(crop);
     return h(
       "article",
       { class: "crop-card", id: `crop-${crop.id}`, "aria-labelledby": headingId },
@@ -327,24 +456,28 @@ export class CropExplorer {
         h(
           "div",
           { class: "crop-card__tags" },
-          h("span", { class: `tag tag--${crop.crop_group}` }, CROP_GROUP_LABELS[crop.crop_group]),
-          h("span", { class: `status status--${badge.tone}` }, badge.label),
+          h("span", { class: `tag tag--${crop.crop_group}` }, this.t(`group.${crop.crop_group}`)),
+          this.statusBadge(summary.level),
         ),
-        h("h2", { class: "crop-card__name", id: headingId }, crop.names.common),
-        crop.names.alternative.length > 0
-          ? h("p", { class: "crop-card__alt" }, crop.names.alternative.join(" · "))
+        h("h2", { class: "crop-card__name", id: headingId }, this.cropName(crop)),
+        otherNames.length > 0
+          ? h("p", { class: "crop-card__alt" }, h("span", { class: "crop-card__alt-label" }, this.t("card.otherNames")), " ", otherNames.join(" · "))
           : null,
         h("p", { class: "crop-card__taxon" }, taxonNode(crop, true), h("span", { class: "family" }, crop.taxon.family)),
         h(
           "p",
           { class: "crop-card__food" },
-          h("span", { class: `condition condition--${crop.food.condition}` }, CONDITION_LABELS[crop.food.condition]),
+          h("span", { class: `condition condition--${crop.food.condition}` }, this.t(`condition.${crop.food.condition}`)),
           " ",
-          crop.food.description,
+          this.text(crop.food.description),
         ),
       ),
       crop.flags.length > 0
-        ? h("ul", { class: "flags" }, crop.flags.map((flag) => h("li", { class: "flag" }, flag.text)))
+        ? h(
+            "ul",
+            { class: "flags" },
+            crop.flags.map((flag) => h("li", { class: "flag" }, this.text(flag.text))),
+          )
         : null,
       isPending(crop) ? this.pendingPanel(crop) : this.valuesSection(crop),
       this.notesSection(crop),
@@ -352,12 +485,16 @@ export class CropExplorer {
     );
   }
 
+  statusBadge(level) {
+    return h("span", { class: `status status--${STATUS_TONES[level]}` }, this.t(`badge.${level}`));
+  }
+
   pendingPanel(crop) {
     return h(
       "div",
       { class: "pending" },
-      h("p", { class: "pending__title" }, "Composition data pending"),
-      h("p", {}, crop.composition.note),
+      h("p", { class: "pending__title" }, this.t("pending.title")),
+      h("p", {}, this.text(crop.composition.note)),
     );
   }
 
@@ -365,15 +502,12 @@ export class CropExplorer {
     const { image } = crop;
     if (!image) return null;
     const { credit } = image;
-    const licence = credit.licence_url
-      ? h("a", { href: credit.licence_url, rel: "license noopener" }, credit.licence)
-      : credit.licence;
     return h(
       "figure",
       { class: "crop-card__media" },
       h("img", {
         src: image.file,
-        alt: image.alt,
+        alt: this.text(image.alt),
         width: image.width,
         height: image.height,
         loading: "lazy",
@@ -382,8 +516,8 @@ export class CropExplorer {
       h(
         "figcaption",
         {},
-        `Photo: ${credit.author} · `,
-        licence,
+        this.t("photo.caption", { author: credit.author }),
+        licenceNode(credit, this.text(credit.licence)),
         " · ",
         h("a", { href: credit.source_url, rel: "noopener" }, "Wikimedia Commons"),
       ),
@@ -396,16 +530,17 @@ export class CropExplorer {
         "dl",
         { class: "metrics" },
         HEADLINE_COMPONENTS.map((id) => {
-          const { component, basis } = this.displayValue(crop, id);
-          const label = basis === this.state.basis ? component.label : `${component.label} (per 100 g)`;
-          return h("div", { class: "metric" }, h("dt", {}, label), h("dd", {}, this.valueNode(crop, id)));
+          const { basis } = this.displayValue(crop, id);
+          const label = this.componentLabel(id);
+          const term = basis === this.state.basis ? label : this.t("metric.per100g", { label });
+          return h("div", { class: "metric" }, h("dt", {}, term), h("dd", {}, this.valueNode(crop, id)));
         }),
       ),
       h(
         "dl",
         { class: "detail-list" },
-        DETAIL_COMPONENTS.map((id) =>
-          h("div", {}, h("dt", {}, this.components.get(id).label), h("dd", {}, this.valueNode(crop, id))),
+        this.available(DETAIL_COMPONENTS).map((id) =>
+          h("div", {}, h("dt", {}, this.componentLabel(id)), h("dd", {}, this.valueNode(crop, id))),
         ),
       ),
     ];
@@ -415,12 +550,12 @@ export class CropExplorer {
     if (crop.notes.length === 0) return null;
     return h(
       "section",
-      { class: "notes", "aria-label": `Notes on ${crop.names.common}` },
+      { class: "notes", "aria-label": this.t("notes.label", { name: this.cropName(crop) }) },
       NOTE_KIND_ORDER.map((kind) => {
         const notes = crop.notes.filter((note) => note.kind === kind);
         if (notes.length === 0) return null;
         return [
-          h("h3", { class: "notes__heading" }, NOTE_KIND_LABELS[kind]),
+          h("h3", { class: "notes__heading" }, this.t(`noteKind.${kind}`)),
           h("ul", { class: "notes__list" }, notes.map((note) => this.noteItem(note))),
         ];
       }),
@@ -431,75 +566,87 @@ export class CropExplorer {
     return h(
       "li",
       {},
-      note.text,
+      this.text(note.text),
       " ",
       this.citationGroup(note.refs),
       note.refs.length > 0 && !note.checked
-        ? [
-            " ",
-            h(
-              "span",
-              { class: "note-flag", title: "This statement has not yet been checked against the cited source." },
-              "not yet checked",
-            ),
-          ]
+        ? [" ", h("span", { class: "note-flag", title: this.t("note.uncheckedTitle") }, this.t("note.unchecked"))]
         : null,
     );
   }
 
   citationLink(sourceId) {
     const source = this.sources.get(sourceId);
-    return h("a", { class: "citation", href: `#ref-${sourceId}` }, inTextCitation(source, this.yearLabels.get(sourceId)));
+    return h(
+      "a",
+      { class: "citation", href: `#ref-${sourceId}` },
+      inTextCitation(source, this.yearLabels.get(sourceId), this.terms),
+    );
   }
 
   citationGroup(refs) {
-    if (refs.length === 0) return h("span", { class: "citation-needed" }, "[citation needed]");
+    if (refs.length === 0) return h("span", { class: "citation-needed" }, this.t("citation.needed"));
     const links = refs.flatMap((id, index) => (index === 0 ? [this.citationLink(id)] : ["; ", this.citationLink(id)]));
     return h("span", { class: "citation-group" }, "(", links, ")");
   }
 
+  /** Source record as shown: with its quoted name in the dataset language, identifier only otherwise. */
+  sourceRecord(record) {
+    return this.language === DATA_LANGUAGE ? record : recordIdentifier(record);
+  }
+
+  /** Definition-list row. */
+  provenanceRow(term, description) {
+    return h("div", {}, h("dt", {}, term), h("dd", {}, description));
+  }
+
   provenance(crop, summary) {
+    const taxonomyRow = crop.taxon.note
+      ? this.provenanceRow(this.t("provenance.taxonomy"), this.text(crop.taxon.note))
+      : null;
     if (isPending(crop)) {
       return h(
         "details",
         { class: "provenance" },
-        h("summary", {}, "Provenance"),
+        h("summary", {}, this.t("provenance.title")),
         h(
           "dl",
           { class: "provenance__list" },
-          h("div", {}, h("dt", {}, "Composition"), h("dd", {}, `Pending. ${crop.composition.note}`)),
-          crop.taxon.note ? h("div", {}, h("dt", {}, "Taxonomy"), h("dd", {}, crop.taxon.note)) : null,
+          this.provenanceRow(this.t("provenance.composition"), [
+            this.t("provenance.pending"),
+            " ",
+            this.text(crop.composition.note),
+          ]),
+          taxonomyRow,
         ),
       );
     }
     const source = this.sources.get(crop.composition.source);
     const sourceNode =
       source.type === "internal"
-        ? "Not documented (values inherited from version 0.1)"
-        : [this.citationLink(source.id), crop.composition.source_record ? `, ${crop.composition.source_record}` : ""];
+        ? this.t("provenance.notDocumented")
+        : [
+            this.citationLink(source.id),
+            crop.composition.source_record ? `, ${this.sourceRecord(crop.composition.source_record)}` : null,
+          ];
     const identified = summary.verified + summary.corroborated;
     const rows = [
-      ["Source", sourceNode],
-      ["Food match", MATCH_LABELS[crop.composition.match]],
-      [
-        "Verification",
-        `${identified} of ${summary.total} values with an identified source; ` +
-          `${summary.verified} checked against the primary record.`,
-      ],
-      crop.food.note ? ["Food note", crop.food.note] : null,
-      crop.taxon.note ? ["Taxonomy", crop.taxon.note] : null,
-    ].filter(Boolean);
+      this.provenanceRow(this.t("provenance.source"), sourceNode),
+      this.provenanceRow(this.t("provenance.match"), this.t(`match.${crop.composition.match}`)),
+      this.provenanceRow(
+        this.t("provenance.verification"),
+        this.t("provenance.verificationText", { identified, total: summary.total, verified: summary.verified }),
+      ),
+      crop.food.note ? this.provenanceRow(this.t("provenance.foodNote"), this.text(crop.food.note)) : null,
+      taxonomyRow,
+    ];
 
     return h(
       "details",
       { class: "provenance" },
-      h("summary", {}, "Provenance and quality checks"),
-      h(
-        "dl",
-        { class: "provenance__list" },
-        rows.map(([term, description]) => h("div", {}, h("dt", {}, term), h("dd", {}, description))),
-      ),
-      h("h3", { class: "provenance__heading" }, "Quality checks"),
+      h("summary", {}, this.t("provenance.titleWithChecks")),
+      h("dl", { class: "provenance__list" }, rows),
+      h("h3", { class: "provenance__heading" }, this.t("checks.heading")),
       h(
         "ul",
         { class: "checks" },
@@ -507,9 +654,9 @@ export class CropExplorer {
           h(
             "li",
             { class: `check check--${check.status}` },
-            h("span", { class: "check__status" }, CHECK_STATUS_LABELS[check.status]),
-            h("span", { class: "check__label" }, CHECK_LABELS[check.id] ?? check.id),
-            h("span", { class: "check__detail" }, describeCheck(check)),
+            h("span", { class: "check__status" }, this.t(`checkStatus.${check.status}`)),
+            h("span", { class: "check__label" }, this.t(`check.${check.id}`)),
+            h("span", { class: "check__detail" }, describeCheck(check, this.t, this.locale)),
           ),
         ),
       ),
@@ -518,14 +665,15 @@ export class CropExplorer {
 
   table(crops) {
     const basis = this.state.basis;
-    const columns = TABLE_COMPONENTS.filter((id) => !(id === "water" && basis === BASES.DRY_MATTER));
+    const columns = this.available(TABLE_COMPONENTS).filter((id) => !(id === "water" && basis === BASES.DRY_MATTER));
     const sortOption = SORT_OPTIONS[this.state.sort];
-    const basisLabel = BASIS_OPTIONS.find((option) => option.value === basis).label.toLowerCase();
+    const basisLabel = this.t(`basis.${basis}`).toLocaleLowerCase(this.locale);
 
     const headerCells = columns.map((id) => {
-      const { component } = this.displayValue(crops[0], id);
-      const unit = unitLabel(component.unit, effectiveBasis(id, basis));
+      const { unit } = this.displayValue(crops[0], id);
       const sorted = sortOption.component === id;
+      const label = this.componentLabel(id);
+      const shortKey = `table.${id}`;
       return h(
         "th",
         {
@@ -533,14 +681,13 @@ export class CropExplorer {
           class: "num",
           "aria-sort": sorted ? (sortOption.direction === "asc" ? "ascending" : "descending") : null,
         },
-        TABLE_LABELS[id] ? h("abbr", { title: component.label }, TABLE_LABELS[id]) : component.label,
+        hasMessage(DEFAULT_LANGUAGE, shortKey) ? h("abbr", { title: label }, this.t(shortKey)) : label,
         h("span", { class: "unit" }, unit),
       );
     });
 
-    const rows = crops.map((crop) => {
-      const badge = STATUS_BADGES[verificationSummary(crop).level];
-      return h(
+    const rows = crops.map((crop) =>
+      h(
         "tr",
         {},
         h(
@@ -557,32 +704,36 @@ export class CropExplorer {
                 decoding: "async",
               })
             : null,
-          h("span", { class: "table-name" }, crop.names.common),
+          h("span", { class: "table-name" }, this.cropName(crop)),
           h("span", { class: "table-taxon" }, taxonNode(crop, false)),
         ),
-        h("td", {}, CONDITION_LABELS[crop.food.condition]),
+        h("td", {}, this.t(`condition.${crop.food.condition}`)),
         columns.map((id) => h("td", { class: "num" }, this.valueNode(crop, id, { withUnit: false }))),
-        h("td", {}, h("span", { class: `status status--${badge.tone}` }, badge.label)),
-      );
-    });
+        h("td", {}, this.statusBadge(verificationSummary(crop).level)),
+      ),
+    );
 
     return h(
       "div",
-      { class: "table-wrap", role: "region", "aria-label": "Composition table", tabindex: "0" },
+      { class: "table-wrap", role: "region", "aria-label": this.t("table.label"), tabindex: "0" },
       h(
         "table",
         { class: "data-table" },
-        h("caption", {}, `Composition of ${crops.length} crops, ${basisLabel}.`),
+        h(
+          "caption",
+          {},
+          this.t(crops.length === 1 ? "table.captionOne" : "table.caption", { count: crops.length, basis: basisLabel }),
+        ),
         h(
           "thead",
           {},
           h(
             "tr",
             {},
-            h("th", { scope: "col", "aria-sort": sortOption.component ? null : "ascending" }, "Crop"),
-            h("th", { scope: "col" }, "Food state"),
+            h("th", { scope: "col", "aria-sort": sortOption.component ? null : "ascending" }, this.t("table.crop")),
+            h("th", { scope: "col" }, this.t("table.state")),
             headerCells,
-            h("th", { scope: "col" }, "Source status"),
+            h("th", { scope: "col" }, this.t("table.status")),
           ),
         ),
         h("tbody", {}, rows),
@@ -596,10 +747,10 @@ export class CropExplorer {
     const identified = values.filter((entry) => entry.verification !== "unverified").length;
     const withData = crops.filter((crop) => !isPending(crop)).length;
     const items = [
-      [String(crops.length), "Crops"],
-      [String(withData), "With composition data"],
-      [`${identified}/${values.length}`, "Values with a source"],
-      [String(this.citedSources().length), "Cited references"],
+      [String(crops.length), this.t("summary.crops")],
+      [String(withData), this.t("summary.withData")],
+      [`${identified}/${values.length}`, this.t("summary.values")],
+      [String(this.citedSources().length), this.t("summary.references")],
     ];
     this.el.summary.replaceChildren(
       ...items.map(([value, label]) => h("div", { class: "summary__item" }, h("dt", {}, label), h("dd", {}, value))),
@@ -623,20 +774,20 @@ export class CropExplorer {
   renderMethods() {
     const { metadata } = this.dataset;
     this.el.methods.replaceChildren(
-      h("p", {}, metadata.basis),
+      h("p", {}, this.text(metadata.basis)),
       h(
         "ul",
         { class: "methods-list" },
         metadata.methods.map((method) =>
-          h("li", {}, method.text, method.refs.length > 0 ? [" ", this.citationGroup(method.refs)] : null),
+          h("li", {}, this.text(method.text), method.refs.length > 0 ? [" ", this.citationGroup(method.refs)] : null),
         ),
       ),
-      h("h3", {}, "Verification levels"),
+      h("h3", {}, this.t("methods.levels")),
       h(
         "dl",
         { class: "definition-list" },
         Object.entries(metadata.verification_levels).map(([level, text]) =>
-          h("div", {}, h("dt", {}, capitalise(level)), h("dd", {}, text)),
+          h("div", {}, h("dt", {}, this.t(`level.${level}`)), h("dd", {}, this.text(text))),
         ),
       ),
     );
@@ -644,16 +795,30 @@ export class CropExplorer {
 
   renderCredits() {
     const withImages = this.dataset.crops.filter((crop) => crop.image);
-    this.el.credits.replaceChildren(...withImages.map((crop) => creditItem(crop)));
+    this.el.credits.replaceChildren(...withImages.map((crop) => this.creditItem(crop)));
+  }
+
+  creditItem(crop) {
+    const { credit } = crop.image;
+    return h(
+      "li",
+      {},
+      `${this.cropName(crop)}: `,
+      h("a", { href: credit.source_url, rel: "noopener" }, credit.title.replace(/^File:/, "")),
+      this.t("credits.by", { author: credit.author }),
+      licenceNode(credit, this.text(credit.licence)),
+      this.t("credits.via"),
+    );
   }
 
   renderReferences() {
+    const options = { terms: this.terms, translate: (value) => this.text(value) };
     this.el.references.replaceChildren(
       ...sortReferences(this.citedSources()).map((source) =>
         h(
           "li",
           { id: `ref-${source.id}` },
-          referenceSegments(source, this.yearLabels.get(source.id)).map((segment) => {
+          referenceSegments(source, this.yearLabels.get(source.id), options).map((segment) => {
             if (segment.href) return h("a", { href: segment.href, rel: "noopener" }, segment.text);
             if (segment.italic) return h("i", {}, segment.text);
             return segment.text;
@@ -664,23 +829,11 @@ export class CropExplorer {
   }
 }
 
-function creditItem(crop) {
-  const { credit } = crop.image;
-  const licence = credit.licence_url
-    ? h("a", { href: credit.licence_url, rel: "license noopener" }, credit.licence)
-    : credit.licence;
-  return h(
-    "li",
-    {},
-    `${crop.names.common}: `,
-    h("a", { href: credit.source_url, rel: "noopener" }, credit.title.replace(/^File:/, "")),
-    ` by ${credit.author}, `,
-    licence,
-    ", via Wikimedia Commons.",
-  );
+function licenceNode(credit, label = credit.licence) {
+  return credit.licence_url ? h("a", { href: credit.licence_url, rel: "license noopener" }, label) : label;
 }
 
-function segmentedOption(name, { value, label }) {
+function segmentedOption(name, value, label) {
   const id = `${name}-${value}`;
   return h(
     "span",
@@ -701,37 +854,41 @@ function taxonNode(crop, withAuthority) {
   return h("span", { class: "taxon", title: scientificName(crop) }, parts);
 }
 
-function capitalise(text) {
-  return text.charAt(0).toUpperCase() + text.slice(1);
-}
-
-function formatSignedPercent(fraction) {
+function formatSignedPercent(fraction, locale) {
   const percent = fraction * 100;
   const sign = percent > 0 ? "+" : percent < 0 ? "−" : "±";
-  return `${sign}${formatNumber(Math.abs(percent), 1)} %`;
+  return `${sign}${formatNumber(Math.abs(percent), 1, locale)} %`;
 }
 
 /**
  * One-line description of a quality-check outcome.
  *
  * @param {import("./nutrition.js").QualityCheck} check Check outcome.
+ * @param {(key: string, vars?: object) => string} [t] Translator (default English).
+ * @param {string} [locale] Number-formatting locale.
  * @returns {string}
  */
-export function describeCheck(check) {
-  if (check.status === "not-applicable") return check.message;
+export function describeCheck(check, t = createTranslator(DEFAULT_LANGUAGE), locale = localeFor(DEFAULT_LANGUAGE)) {
+  if (check.status === "not-applicable") {
+    const key = `checkMissing.${check.id}`;
+    return hasMessage(DEFAULT_LANGUAGE, key) ? t(key) : check.message;
+  }
   const d = check.details;
+  const n = (value, decimals) => formatNumber(value, decimals, locale);
   switch (check.id) {
     case "energy":
-      return (
-        `Reported ${formatNumber(d.reported, 0)} kcal; recalculated ${formatNumber(d.calculated, 0)} kcal ` +
-        `(${formatSignedPercent(d.relativeDifference)}; tolerance ±${formatNumber(d.tolerance * 100, 0)} %).`
-      );
+      return t("checkDetail.energy", {
+        reported: n(d.reported, 0),
+        calculated: n(d.calculated, 0),
+        difference: formatSignedPercent(d.relativeDifference, locale),
+        tolerance: n(d.tolerance * 100, 0),
+      });
     case "proximate-sum":
-      return `Sum ${formatNumber(d.sum, 1)} g/100 g (expected ${d.min}–${d.max} g).`;
+      return t("checkDetail.proximate-sum", { sum: n(d.sum, 1), min: d.min, max: d.max });
     case "fibre-within-carbohydrate":
-      return `${formatNumber(d.fibre, 1)} g fibre; ${formatNumber(d.carbohydrate, 1)} g total carbohydrate.`;
+      return t("checkDetail.fibre-within-carbohydrate", { fibre: n(d.fibre, 1), carbohydrate: n(d.carbohydrate, 1) });
     case "macronutrient-total":
-      return `${formatNumber(d.total, 1)} g/100 g.`;
+      return t("checkDetail.macronutrient-total", { total: n(d.total, 1) });
     default:
       return check.message;
   }
