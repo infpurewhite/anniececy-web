@@ -2,17 +2,21 @@ Plato Andino (NutritionGame prototype): two versions of the same design spec.
 
 index.html (this project page) is maintained here.
 
+Both versions use the andean-crops dataset v0.6.0 (sha256 22c70386...), as
+published at https://anniececy.com/andean-crops/ (andean-crops commit 6b428e0).
+
 version-a/
-  Built from https://github.com/infpurewhite/NutritionGame at commit f847454
-  (branch main) on 2026-11-27 with:
+  Built from https://github.com/infpurewhite/NutritionGame at commit 4fe509f
+  (branch claude/version-a-dataset-0.6.0: version A from main at f847454,
+  updated to dataset v0.6.0) on 2026-11-28 with:
     npm ci && BASE_PATH=/plato-andino/version-a/ npm run build
   then dist/ copied into version-a/.
   Do not edit these files here: change the source repository, rebuild with
   the same BASE_PATH, then copy dist/ again.
 
 version-b/
-  Built from https://github.com/infpurewhite/NutritionGame at commit abce3cf
-  (branch claude/funny-feynman-ei5l00) on 2026-11-27 with:
+  Built from https://github.com/infpurewhite/NutritionGame at commit 4d42c9d
+  (branch claude/funny-feynman-ei5l00) on 2026-11-28 with:
     npm ci && npm run build
   then dist/ copied into version-b/. It uses relative paths, so it needs no
   base path. Its reference intakes, portions and scenario are copied from
