@@ -2,7 +2,7 @@
   "$schema": "./andean-crops.schema.json",
   "metadata": {
     "title": "Andean crops nutrient composition dataset",
-    "version": "0.5.0",
+    "version": "0.6.0",
     "date": "2026-11-28",
     "description": "Proximate composition, energy, selected minerals and vitamin C of Andean crops, with per-value provenance and verification status.",
     "basis": "All values are per 100 g edible portion of the food in the state described for each crop (for example dry seed, dried hypocotyl, fresh tuber or fresh fruit). Values are not comparable across these states without conversion.",
@@ -144,18 +144,6 @@
   ],
   "sources": [
     {
-      "id": "legacy-v0",
-      "type": "internal",
-      "authors": [
-        {
-          "literal": "andean-crops repository"
-        }
-      ],
-      "year": null,
-      "title": "Values carried over from version 0.1 of this repository, for which no primary source was documented",
-      "record_check": "not-applicable"
-    },
-    {
       "id": "usda-sr-legacy-2018",
       "type": "database",
       "authors": [
@@ -169,6 +157,32 @@
       "place": "Beltsville, MD",
       "url": "https://fdc.nal.usda.gov/",
       "record_check": "indexed-record"
+    },
+    {
+      "id": "ins-2023-tpca",
+      "type": "book",
+      "authors": [
+        {
+          "family": "Reyes García",
+          "given": "M.M."
+        },
+        {
+          "family": "Gómez Sánchez Prieto",
+          "given": "V.I."
+        },
+        {
+          "family": "Espinoza Barrientos",
+          "given": "C.M."
+        }
+      ],
+      "year": 2023,
+      "title": "Tablas peruanas de composición de alimentos",
+      "edition": "11th edn (digital version)",
+      "place": "Lima",
+      "publisher": "Instituto Nacional de Salud",
+      "url": "https://hdl.handle.net/20.500.14196/1773",
+      "record_check": "indexed-record",
+      "language": "es"
     },
     {
       "id": "fao-2003-fnp77",
@@ -948,40 +962,50 @@
       "crop_group": "pseudocereal",
       "edible_part": "seed",
       "food": {
-        "description": "Seed, dry (state as stated in version 0.1; not documented by a source)",
-        "condition": "dry"
+        "description": "Seed, dry (yellow variety)",
+        "condition": "dry",
+        "note": "The same tables also list grey (A 9), brown (A 11) and red (A 81) cañihua."
       },
       "composition": {
-        "source": "legacy-v0",
-        "match": "unknown",
+        "source": "ins-2023-tpca",
+        "source_record": "A 8, 'Cañihua, variedad amarilla'",
+        "match": "direct",
         "values": {
           "energy": {
-            "value": 343,
-            "verification": "unverified"
+            "value": 381,
+            "verification": "verified"
+          },
+          "water": {
+            "value": 10.7,
+            "verification": "verified"
           },
           "protein": {
             "value": 15.7,
-            "verification": "unverified"
+            "verification": "verified"
           },
           "fat": {
-            "value": 4.2,
-            "verification": "unverified"
+            "value": 7.5,
+            "verification": "verified"
           },
           "carbohydrate_total": {
-            "value": 63.8,
-            "verification": "unverified"
+            "value": 62.5,
+            "verification": "verified"
           },
-          "fibre": {
-            "value": 9.8,
-            "verification": "unverified"
+          "ash": {
+            "value": 3.5,
+            "verification": "verified"
           },
           "calcium": {
-            "value": 110,
-            "verification": "unverified"
+            "value": 87,
+            "verification": "verified"
           },
           "iron": {
-            "value": 13.0,
-            "verification": "unverified"
+            "value": 10.8,
+            "verification": "verified"
+          },
+          "vitamin_c": {
+            "value": 2.2,
+            "verification": "verified"
           }
         }
       },
@@ -1039,41 +1063,59 @@
       "crop_group": "grain_legume",
       "edible_part": "seed",
       "food": {
-        "description": "Seed, dry (debittering status not documented)",
-        "condition": "dry",
-        "note": "Debittered, cooked tarwi as eaten has a much higher water content than the dry seed."
+        "description": "Seed, cooked with the seed coat",
+        "condition": "cooked",
+        "note": "Tarwi is eaten only after debittering; the source describes the cooked seed but not how it was debittered."
       },
       "composition": {
-        "source": "legacy-v0",
-        "match": "unknown",
+        "source": "ins-2023-tpca",
+        "source_record": "T 37, 'Frejol tarhui o chocho cocido con cáscara'",
+        "match": "direct",
         "values": {
           "energy": {
-            "value": 411,
-            "verification": "unverified"
+            "value": 140,
+            "verification": "verified"
+          },
+          "water": {
+            "value": 69.7,
+            "verification": "verified"
           },
           "protein": {
-            "value": 44.3,
-            "verification": "unverified"
+            "value": 11.6,
+            "verification": "verified"
           },
           "fat": {
-            "value": 16.5,
-            "verification": "unverified"
+            "value": 8.6,
+            "verification": "verified"
           },
           "carbohydrate_total": {
-            "value": 28.2,
-            "verification": "unverified"
+            "value": 9.5,
+            "verification": "verified"
           },
           "fibre": {
-            "value": 11.2,
-            "verification": "unverified"
+            "value": 2.8,
+            "verification": "verified"
+          },
+          "ash": {
+            "value": 0.6,
+            "verification": "verified"
           },
           "calcium": {
-            "value": 93,
-            "verification": "unverified"
+            "value": 30,
+            "verification": "verified"
           },
           "iron": {
-            "value": 5.3,
-            "verification": "unverified"
+            "value": 1.4,
+            "verification": "verified"
+          },
+          "zinc": {
+            "value": 1.38,
+            "verification": "verified"
+          },
+          "vitamin_c": {
+            "value": 0.0,
+            "verification": "verified",
+            "note": "Reported as zero by the source: not present, or below the detection limit."
           }
         }
       },
@@ -1095,12 +1137,7 @@
           "checked": false
         }
       ],
-      "flags": [
-        {
-          "code": "not-eaten-raw",
-          "text": "The raw seed is not eaten; values do not describe the debittered food as consumed."
-        }
-      ],
+      "flags": [],
       "image": {
         "file": "assets/img/crops/tarwi.webp",
         "alt": "Tarwi seeds (Lupinus mutabilis)",
@@ -1131,40 +1168,49 @@
       "crop_group": "root_tuber",
       "edible_part": "hypocotyl",
       "food": {
-        "description": "Hypocotyl, dried (inferred from energy density; not documented by a source)",
+        "description": "Hypocotyl, dried",
         "condition": "dried"
       },
       "composition": {
-        "source": "legacy-v0",
-        "match": "unknown",
+        "source": "ins-2023-tpca",
+        "source_record": "U 11, 'Maca (tubérculo seco)'",
+        "match": "direct",
         "values": {
           "energy": {
-            "value": 325,
-            "verification": "unverified"
+            "value": 301,
+            "verification": "verified"
+          },
+          "water": {
+            "value": 15.3,
+            "verification": "verified"
           },
           "protein": {
-            "value": 10.2,
-            "verification": "unverified"
+            "value": 11.8,
+            "verification": "verified"
           },
           "fat": {
-            "value": 0.9,
-            "verification": "unverified"
+            "value": 1.6,
+            "verification": "verified"
           },
           "carbohydrate_total": {
-            "value": 71.4,
-            "verification": "unverified"
+            "value": 66.3,
+            "verification": "verified"
           },
-          "fibre": {
-            "value": 8.5,
-            "verification": "unverified"
+          "ash": {
+            "value": 5.0,
+            "verification": "verified"
           },
           "calcium": {
-            "value": 250,
-            "verification": "unverified"
+            "value": 247,
+            "verification": "verified"
           },
           "iron": {
-            "value": 14.8,
-            "verification": "unverified"
+            "value": 14.7,
+            "verification": "verified"
+          },
+          "vitamin_c": {
+            "value": 2.5,
+            "verification": "verified"
           }
         }
       },
@@ -1202,12 +1248,7 @@
           "checked": true
         }
       ],
-      "flags": [
-        {
-          "code": "composite-suspected",
-          "text": "Energy, carbohydrate, calcium and iron coincide with values declared on at least one commercial maca-powder label (rounded label declarations, not analytical data). The origin of the other values is unknown, so the record may combine values from different products or samples."
-        }
-      ],
+      "flags": [],
       "image": {
         "file": "assets/img/crops/maca.webp",
         "alt": "Maca hypocotyls with leaves",
@@ -1241,40 +1282,54 @@
       "crop_group": "cereal",
       "edible_part": "kernel",
       "food": {
-        "description": "Kernel, dry (not documented by a source)",
-        "condition": "dry"
+        "description": "Flour",
+        "condition": "dry",
+        "note": "The tables list purple maize as flour (as used for api), not as whole kernels."
       },
       "composition": {
-        "source": "legacy-v0",
-        "match": "unknown",
+        "source": "ins-2023-tpca",
+        "source_record": "A 104, 'Maíz morado, harina de (api)'",
+        "match": "direct",
         "values": {
           "energy": {
-            "value": 356,
-            "verification": "unverified"
+            "value": 318,
+            "verification": "verified"
+          },
+          "water": {
+            "value": 11.4,
+            "verification": "verified"
           },
           "protein": {
             "value": 8.5,
-            "verification": "unverified"
+            "verification": "verified"
           },
           "fat": {
-            "value": 4.3,
-            "verification": "unverified"
+            "value": 4.2,
+            "verification": "verified"
           },
           "carbohydrate_total": {
-            "value": 74.2,
-            "verification": "unverified"
+            "value": 74.3,
+            "verification": "verified"
           },
           "fibre": {
-            "value": 7.3,
-            "verification": "unverified"
+            "value": 9.8,
+            "verification": "verified"
+          },
+          "ash": {
+            "value": 1.7,
+            "verification": "verified"
           },
           "calcium": {
-            "value": 18,
-            "verification": "unverified"
+            "value": 29,
+            "verification": "verified"
           },
           "iron": {
-            "value": 2.1,
-            "verification": "unverified"
+            "value": 6.47,
+            "verification": "verified"
+          },
+          "zinc": {
+            "value": 2.6,
+            "verification": "verified"
           }
         }
       },
@@ -1329,40 +1384,53 @@
       "crop_group": "root_tuber",
       "edible_part": "tuber",
       "food": {
-        "description": "Tuber, fresh (inferred from energy density; not documented by a source)",
+        "description": "Tuber, fresh",
         "condition": "fresh"
       },
       "composition": {
-        "source": "legacy-v0",
-        "match": "unknown",
+        "source": "ins-2023-tpca",
+        "source_record": "U 16, 'Mashua o isaño'",
+        "match": "direct",
         "values": {
           "energy": {
-            "value": 52,
-            "verification": "unverified"
+            "value": 32,
+            "verification": "verified"
+          },
+          "water": {
+            "value": 88.0,
+            "verification": "verified"
           },
           "protein": {
-            "value": 1.5,
-            "verification": "unverified"
+            "value": 0.7,
+            "verification": "verified"
           },
           "fat": {
-            "value": 0.2,
-            "verification": "unverified"
+            "value": 0.1,
+            "verification": "verified"
           },
           "carbohydrate_total": {
-            "value": 11.3,
-            "verification": "unverified"
+            "value": 10.6,
+            "verification": "verified"
           },
           "fibre": {
-            "value": 1.8,
-            "verification": "unverified"
+            "value": 2.9,
+            "verification": "verified"
           },
-          "calcium": {
-            "value": 12,
-            "verification": "unverified"
+          "ash": {
+            "value": 0.5,
+            "verification": "verified"
           },
           "iron": {
-            "value": 1.2,
-            "verification": "unverified"
+            "value": 0.37,
+            "verification": "verified"
+          },
+          "zinc": {
+            "value": 0.28,
+            "verification": "verified"
+          },
+          "vitamin_c": {
+            "value": 42.06,
+            "verification": "verified"
           }
         }
       },
@@ -1418,40 +1486,54 @@
       "crop_group": "root_tuber",
       "edible_part": "tuber",
       "food": {
-        "description": "Tuber, fresh (inferred from energy density; not documented by a source)",
+        "description": "Tuber, peeled, fresh",
         "condition": "fresh"
       },
       "composition": {
-        "source": "legacy-v0",
-        "match": "unknown",
+        "source": "ins-2023-tpca",
+        "source_record": "U 50, 'Oca sin cáscara'",
+        "match": "direct",
         "values": {
           "energy": {
-            "value": 61,
-            "verification": "unverified"
+            "value": 53,
+            "verification": "verified"
+          },
+          "water": {
+            "value": 83.0,
+            "verification": "verified"
           },
           "protein": {
-            "value": 1.1,
-            "verification": "unverified"
+            "value": 0.7,
+            "verification": "verified"
           },
           "fat": {
-            "value": 0.6,
-            "verification": "unverified"
+            "value": 0.0,
+            "verification": "verified",
+            "note": "Reported as zero by the source: not present, or below the detection limit."
           },
           "carbohydrate_total": {
-            "value": 13.3,
-            "verification": "unverified"
+            "value": 15.6,
+            "verification": "verified"
           },
           "fibre": {
-            "value": 1.4,
-            "verification": "unverified"
+            "value": 2.4,
+            "verification": "verified"
           },
-          "calcium": {
-            "value": 19,
-            "verification": "unverified"
+          "ash": {
+            "value": 0.7,
+            "verification": "verified"
           },
           "iron": {
-            "value": 1.6,
-            "verification": "unverified"
+            "value": 0.47,
+            "verification": "verified"
+          },
+          "zinc": {
+            "value": 0.14,
+            "verification": "verified"
+          },
+          "vitamin_c": {
+            "value": 23.92,
+            "verification": "verified"
           }
         }
       },
@@ -1594,13 +1676,51 @@
       "crop_group": "root_tuber",
       "edible_part": "tuber",
       "food": {
-        "description": "Tuber, fresh",
+        "description": "Tuber, peeled, fresh",
         "condition": "fresh"
       },
       "composition": {
-        "status": "pending",
-        "note": "No documented source has been added yet. Candidate source: Tablas peruanas de composición de alimentos (Instituto Nacional de Salud, Peru), which could not be accessed for this release.",
-        "values": {}
+        "source": "ins-2023-tpca",
+        "source_record": "U 17, 'Olluco sin cáscara'",
+        "match": "direct",
+        "values": {
+          "energy": {
+            "value": 59,
+            "verification": "verified"
+          },
+          "water": {
+            "value": 83.7,
+            "verification": "verified"
+          },
+          "protein": {
+            "value": 1.1,
+            "verification": "verified"
+          },
+          "fat": {
+            "value": 0.1,
+            "verification": "verified"
+          },
+          "carbohydrate_total": {
+            "value": 14.3,
+            "verification": "verified"
+          },
+          "ash": {
+            "value": 0.8,
+            "verification": "verified"
+          },
+          "calcium": {
+            "value": 3,
+            "verification": "verified"
+          },
+          "iron": {
+            "value": 1.1,
+            "verification": "verified"
+          },
+          "vitamin_c": {
+            "value": 11.5,
+            "verification": "verified"
+          }
+        }
       },
       "notes": [],
       "flags": [],
@@ -1640,9 +1760,47 @@
         "condition": "fresh"
       },
       "composition": {
-        "status": "pending",
-        "note": "No documented source has been added yet. Candidate source: Tablas peruanas de composición de alimentos (Instituto Nacional de Salud, Peru), which could not be accessed for this release.",
-        "values": {}
+        "source": "ins-2023-tpca",
+        "source_record": "U 10, 'Llacón'",
+        "match": "direct",
+        "values": {
+          "energy": {
+            "value": 51,
+            "verification": "verified"
+          },
+          "water": {
+            "value": 86.6,
+            "verification": "verified"
+          },
+          "protein": {
+            "value": 0.3,
+            "verification": "verified"
+          },
+          "fat": {
+            "value": 0.3,
+            "verification": "verified"
+          },
+          "carbohydrate_total": {
+            "value": 12.5,
+            "verification": "verified"
+          },
+          "ash": {
+            "value": 0.3,
+            "verification": "verified"
+          },
+          "calcium": {
+            "value": 23,
+            "verification": "verified"
+          },
+          "iron": {
+            "value": 0.3,
+            "verification": "verified"
+          },
+          "vitamin_c": {
+            "value": 13.1,
+            "verification": "verified"
+          }
+        }
       },
       "notes": [],
       "flags": [],
@@ -1685,9 +1843,56 @@
         "condition": "fresh"
       },
       "composition": {
-        "status": "pending",
-        "note": "No documented source has been added yet. Candidate source: Tablas peruanas de composición de alimentos (Instituto Nacional de Salud, Peru), which could not be accessed for this release.",
-        "values": {}
+        "source": "ins-2023-tpca",
+        "source_record": "U 1, 'Arracacha o racacha'",
+        "match": "direct",
+        "values": {
+          "energy": {
+            "value": 94,
+            "verification": "verified"
+          },
+          "water": {
+            "value": 72.4,
+            "verification": "verified"
+          },
+          "protein": {
+            "value": 1.1,
+            "verification": "verified"
+          },
+          "fat": {
+            "value": 0.3,
+            "verification": "verified"
+          },
+          "carbohydrate_total": {
+            "value": 25.2,
+            "verification": "verified"
+          },
+          "fibre": {
+            "value": 2.3,
+            "verification": "verified"
+          },
+          "ash": {
+            "value": 0.9,
+            "verification": "verified"
+          },
+          "calcium": {
+            "value": 28,
+            "verification": "verified"
+          },
+          "iron": {
+            "value": 0.41,
+            "verification": "verified"
+          },
+          "zinc": {
+            "value": 0.11,
+            "verification": "verified"
+          },
+          "vitamin_c": {
+            "value": 0.0,
+            "verification": "verified",
+            "note": "Reported as zero by the source: not present, or below the detection limit."
+          }
+        }
       },
       "notes": [],
       "flags": [],
@@ -1725,13 +1930,51 @@
       "crop_group": "root_tuber",
       "edible_part": "rhizome",
       "food": {
-        "description": "Rhizome, fresh",
+        "description": "Rhizome, fresh (white achira)",
         "condition": "fresh"
       },
       "composition": {
-        "status": "pending",
-        "note": "No documented source has been added yet. Candidate source: Tablas peruanas de composición de alimentos (Instituto Nacional de Salud, Peru), which could not be accessed for this release.",
-        "values": {}
+        "source": "ins-2023-tpca",
+        "source_record": "U 39, 'Achira blanca (rizoma, raíz)'",
+        "match": "direct",
+        "values": {
+          "energy": {
+            "value": 96,
+            "verification": "verified"
+          },
+          "water": {
+            "value": 73.2,
+            "verification": "verified"
+          },
+          "protein": {
+            "value": 1.4,
+            "verification": "verified"
+          },
+          "fat": {
+            "value": 0.1,
+            "verification": "verified"
+          },
+          "carbohydrate_total": {
+            "value": 23.8,
+            "verification": "verified"
+          },
+          "ash": {
+            "value": 1.5,
+            "verification": "verified"
+          },
+          "calcium": {
+            "value": 13,
+            "verification": "verified"
+          },
+          "iron": {
+            "value": 0.7,
+            "verification": "verified"
+          },
+          "vitamin_c": {
+            "value": 0.7,
+            "verification": "verified"
+          }
+        }
       },
       "notes": [],
       "flags": [],
@@ -1767,13 +2010,51 @@
       "crop_group": "root_tuber",
       "edible_part": "tuber",
       "food": {
-        "description": "Freeze-dried potato tuber",
+        "description": "Black chuño (freeze-dried potato)",
         "condition": "dried"
       },
       "composition": {
-        "status": "pending",
-        "note": "No documented source has been added yet. Candidate source: Tablas peruanas de composición de alimentos (Instituto Nacional de Salud, Peru), which could not be accessed for this release.",
-        "values": {}
+        "source": "ins-2023-tpca",
+        "source_record": "U 20, 'Papa chuño negro'",
+        "match": "direct",
+        "values": {
+          "energy": {
+            "value": 333,
+            "verification": "verified"
+          },
+          "water": {
+            "value": 14.1,
+            "verification": "verified"
+          },
+          "protein": {
+            "value": 4.0,
+            "verification": "verified"
+          },
+          "fat": {
+            "value": 0.2,
+            "verification": "verified"
+          },
+          "carbohydrate_total": {
+            "value": 79.4,
+            "verification": "verified"
+          },
+          "ash": {
+            "value": 2.3,
+            "verification": "verified"
+          },
+          "calcium": {
+            "value": 44,
+            "verification": "verified"
+          },
+          "iron": {
+            "value": 0.9,
+            "verification": "verified"
+          },
+          "vitamin_c": {
+            "value": 1.7,
+            "verification": "verified"
+          }
+        }
       },
       "notes": [],
       "flags": [],
@@ -1997,9 +2278,55 @@
         "condition": "dry"
       },
       "composition": {
-        "status": "pending",
-        "note": "No documented source has been added yet. The values in the dataset merged from pull request 2 could not be traced to a source record, so they were not carried over (see the data audit). The source cited there for ñuña could not be identified.",
-        "values": {}
+        "source": "ins-2023-tpca",
+        "source_record": "T 70, 'Frejol ñuña'",
+        "match": "direct",
+        "values": {
+          "energy": {
+            "value": 271,
+            "verification": "verified"
+          },
+          "water": {
+            "value": 11.3,
+            "verification": "verified"
+          },
+          "protein": {
+            "value": 19.1,
+            "verification": "verified"
+          },
+          "fat": {
+            "value": 1.2,
+            "verification": "verified"
+          },
+          "carbohydrate_total": {
+            "value": 64.6,
+            "verification": "verified"
+          },
+          "fibre": {
+            "value": 16.7,
+            "verification": "verified"
+          },
+          "ash": {
+            "value": 3.9,
+            "verification": "verified"
+          },
+          "calcium": {
+            "value": 143,
+            "verification": "verified"
+          },
+          "iron": {
+            "value": 4.13,
+            "verification": "verified"
+          },
+          "zinc": {
+            "value": 2.22,
+            "verification": "verified"
+          },
+          "vitamin_c": {
+            "value": 5.0,
+            "verification": "verified"
+          }
+        }
       },
       "notes": [],
       "flags": []
@@ -2115,13 +2442,47 @@
       "crop_group": "oilseed",
       "edible_part": "seed",
       "food": {
-        "description": "Seed, dry",
+        "description": "Seed, roasted",
         "condition": "dry"
       },
       "composition": {
-        "status": "pending",
-        "note": "No composition values have been entered yet. Candidate source: Gutiérrez, Rosada and Jiménez (2011), whose abstract reports oil, protein and mineral contents of seeds from Colombia; their full composition table has not yet been checked.",
-        "values": {}
+        "source": "ins-2023-tpca",
+        "source_record": "D 38, 'Sacha Inchi tostado'",
+        "match": "direct",
+        "values": {
+          "energy": {
+            "value": 574,
+            "verification": "verified"
+          },
+          "water": {
+            "value": 2.8,
+            "verification": "verified"
+          },
+          "protein": {
+            "value": 25.6,
+            "verification": "verified"
+          },
+          "fat": {
+            "value": 54.4,
+            "verification": "verified"
+          },
+          "carbohydrate_total": {
+            "value": 14.5,
+            "verification": "verified"
+          },
+          "fibre": {
+            "value": 7.1,
+            "verification": "verified"
+          },
+          "ash": {
+            "value": 2.7,
+            "verification": "verified"
+          },
+          "calcium": {
+            "value": 267,
+            "verification": "verified"
+          }
+        }
       },
       "notes": [
         {
@@ -2342,9 +2703,51 @@
         "condition": "fresh"
       },
       "composition": {
-        "status": "pending",
-        "note": "No documented source has been added yet. Candidate source: Tablas peruanas de composición de alimentos (Instituto Nacional de Salud, Peru), which could not be accessed for this release.",
-        "values": {}
+        "source": "ins-2023-tpca",
+        "source_record": "C 35, 'Lúcuma'",
+        "match": "direct",
+        "values": {
+          "energy": {
+            "value": 97,
+            "verification": "verified"
+          },
+          "water": {
+            "value": 61.7,
+            "verification": "verified"
+          },
+          "protein": {
+            "value": 2.1,
+            "verification": "verified"
+          },
+          "fat": {
+            "value": 0.2,
+            "verification": "verified"
+          },
+          "carbohydrate_total": {
+            "value": 34.9,
+            "verification": "verified"
+          },
+          "fibre": {
+            "value": 10.2,
+            "verification": "verified"
+          },
+          "ash": {
+            "value": 1.2,
+            "verification": "verified"
+          },
+          "calcium": {
+            "value": 16,
+            "verification": "verified"
+          },
+          "iron": {
+            "value": 0.79,
+            "verification": "verified"
+          },
+          "vitamin_c": {
+            "value": 0.77,
+            "verification": "verified"
+          }
+        }
       },
       "notes": [],
       "flags": [],
@@ -2387,9 +2790,47 @@
         "condition": "fresh"
       },
       "composition": {
-        "status": "pending",
-        "note": "No documented source has been added yet. Candidate source: Tablas peruanas de composición de alimentos (Instituto Nacional de Salud, Peru), which could not be accessed for this release.",
-        "values": {}
+        "source": "ins-2023-tpca",
+        "source_record": "B 19, 'Berenjena Costeña o tomate de árbol'",
+        "match": "direct",
+        "values": {
+          "energy": {
+            "value": 41,
+            "verification": "verified"
+          },
+          "water": {
+            "value": 87.5,
+            "verification": "verified"
+          },
+          "protein": {
+            "value": 1.3,
+            "verification": "verified"
+          },
+          "fat": {
+            "value": 0.3,
+            "verification": "verified"
+          },
+          "carbohydrate_total": {
+            "value": 9.8,
+            "verification": "verified"
+          },
+          "ash": {
+            "value": 1.1,
+            "verification": "verified"
+          },
+          "calcium": {
+            "value": 18,
+            "verification": "verified"
+          },
+          "iron": {
+            "value": 0.2,
+            "verification": "verified"
+          },
+          "vitamin_c": {
+            "value": 2.3,
+            "verification": "verified"
+          }
+        }
       },
       "notes": [],
       "flags": [],
@@ -2432,9 +2873,48 @@
         "condition": "fresh"
       },
       "composition": {
-        "status": "pending",
-        "note": "No documented source has been added yet. Candidate source: Tablas peruanas de composición de alimentos (Instituto Nacional de Salud, Peru), which could not be accessed for this release.",
-        "values": {}
+        "source": "ins-2023-tpca",
+        "source_record": "C 61, 'Pepino dulce'",
+        "match": "direct",
+        "values": {
+          "energy": {
+            "value": 26,
+            "verification": "verified"
+          },
+          "water": {
+            "value": 92.3,
+            "verification": "verified"
+          },
+          "protein": {
+            "value": 0.3,
+            "verification": "verified"
+          },
+          "fat": {
+            "value": 0.0,
+            "verification": "verified",
+            "note": "Reported as zero by the source: not present, or below the detection limit."
+          },
+          "carbohydrate_total": {
+            "value": 7.0,
+            "verification": "verified"
+          },
+          "ash": {
+            "value": 0.4,
+            "verification": "verified"
+          },
+          "calcium": {
+            "value": 30,
+            "verification": "verified"
+          },
+          "iron": {
+            "value": 0.3,
+            "verification": "verified"
+          },
+          "vitamin_c": {
+            "value": 29.7,
+            "verification": "verified"
+          }
+        }
       },
       "notes": [],
       "flags": [],
@@ -2474,9 +2954,51 @@
         "condition": "fresh"
       },
       "composition": {
-        "status": "pending",
-        "note": "No documented source has been added yet. Candidate source: Tablas peruanas de composición de alimentos (Instituto Nacional de Salud, Peru), which could not be accessed for this release.",
-        "values": {}
+        "source": "ins-2023-tpca",
+        "source_record": "C 20, 'Granadilla'",
+        "match": "direct",
+        "values": {
+          "energy": {
+            "value": 51,
+            "verification": "verified"
+          },
+          "water": {
+            "value": 82.3,
+            "verification": "verified"
+          },
+          "protein": {
+            "value": 2.5,
+            "verification": "verified"
+          },
+          "fat": {
+            "value": 2.7,
+            "verification": "verified"
+          },
+          "carbohydrate_total": {
+            "value": 11.4,
+            "verification": "verified"
+          },
+          "fibre": {
+            "value": 5.8,
+            "verification": "verified"
+          },
+          "ash": {
+            "value": 1.1,
+            "verification": "verified"
+          },
+          "calcium": {
+            "value": 17,
+            "verification": "verified"
+          },
+          "iron": {
+            "value": 1.28,
+            "verification": "verified"
+          },
+          "vitamin_c": {
+            "value": 9.88,
+            "verification": "verified"
+          }
+        }
       },
       "notes": [],
       "flags": [],
@@ -2514,13 +3036,55 @@
       "crop_group": "fruit",
       "edible_part": "fruit",
       "food": {
-        "description": "Fruit pulp, fresh",
+        "description": "Fruit without the rind, fresh",
         "condition": "fresh"
       },
       "composition": {
-        "status": "pending",
-        "note": "No documented source has been added yet. Candidate source: Tablas peruanas de composición de alimentos (Instituto Nacional de Salud, Peru), which could not be accessed for this release.",
-        "values": {}
+        "source": "ins-2023-tpca",
+        "source_record": "C 89, 'Tumbo serrano sin cáscara o poro poro'",
+        "match": "direct",
+        "values": {
+          "energy": {
+            "value": 37,
+            "verification": "verified"
+          },
+          "water": {
+            "value": 84.5,
+            "verification": "verified"
+          },
+          "protein": {
+            "value": 2.1,
+            "verification": "verified"
+          },
+          "fat": {
+            "value": 0.4,
+            "verification": "verified"
+          },
+          "carbohydrate_total": {
+            "value": 12.1,
+            "verification": "verified"
+          },
+          "fibre": {
+            "value": 4.8,
+            "verification": "verified"
+          },
+          "ash": {
+            "value": 1.0,
+            "verification": "verified"
+          },
+          "calcium": {
+            "value": 8,
+            "verification": "verified"
+          },
+          "iron": {
+            "value": 0.28,
+            "verification": "verified"
+          },
+          "vitamin_c": {
+            "value": 159.94,
+            "verification": "verified"
+          }
+        }
       },
       "notes": [],
       "flags": [],
@@ -2646,9 +3210,47 @@
         "condition": "fresh"
       },
       "composition": {
-        "status": "pending",
-        "note": "No documented source has been added yet. The values in the dataset merged from pull request 2 could not be traced to a source record, so they were not carried over (see the data audit).",
-        "values": {}
+        "source": "ins-2023-tpca",
+        "source_record": "C 9, 'Camu-camu'",
+        "match": "direct",
+        "values": {
+          "energy": {
+            "value": 24,
+            "verification": "verified"
+          },
+          "water": {
+            "value": 93.3,
+            "verification": "verified"
+          },
+          "protein": {
+            "value": 0.5,
+            "verification": "verified"
+          },
+          "fat": {
+            "value": 0.1,
+            "verification": "verified"
+          },
+          "carbohydrate_total": {
+            "value": 5.9,
+            "verification": "verified"
+          },
+          "ash": {
+            "value": 0.2,
+            "verification": "verified"
+          },
+          "calcium": {
+            "value": 28,
+            "verification": "verified"
+          },
+          "iron": {
+            "value": 0.5,
+            "verification": "verified"
+          },
+          "vitamin_c": {
+            "value": 2780.0,
+            "verification": "verified"
+          }
+        }
       },
       "notes": [
         {
@@ -2687,9 +3289,56 @@
         "condition": "fresh"
       },
       "composition": {
-        "status": "pending",
-        "note": "No documented source has been added yet. The values in the dataset merged from pull request 2 could not be traced to a source record, so they were not carried over (see the data audit).",
-        "values": {}
+        "source": "ins-2023-tpca",
+        "source_record": "C 90, 'Tuna'",
+        "match": "direct",
+        "values": {
+          "energy": {
+            "value": 46,
+            "verification": "verified"
+          },
+          "water": {
+            "value": 82.3,
+            "verification": "verified"
+          },
+          "protein": {
+            "value": 0.8,
+            "verification": "verified"
+          },
+          "fat": {
+            "value": 0.0,
+            "verification": "verified",
+            "note": "Reported as zero by the source: not present, or below the detection limit."
+          },
+          "carbohydrate_total": {
+            "value": 15.4,
+            "verification": "verified"
+          },
+          "fibre": {
+            "value": 3.3,
+            "verification": "verified"
+          },
+          "ash": {
+            "value": 1.5,
+            "verification": "verified"
+          },
+          "calcium": {
+            "value": 16,
+            "verification": "verified"
+          },
+          "iron": {
+            "value": 0.3,
+            "verification": "verified"
+          },
+          "zinc": {
+            "value": 0.12,
+            "verification": "verified"
+          },
+          "vitamin_c": {
+            "value": 19.5,
+            "verification": "verified"
+          }
+        }
       },
       "notes": [
         {
@@ -2728,9 +3377,47 @@
         "condition": "fresh"
       },
       "composition": {
-        "status": "pending",
-        "note": "No documented source has been added yet. Candidate source: Tablas peruanas de composición de alimentos (Instituto Nacional de Salud, Peru), which could not be accessed for this release.",
-        "values": {}
+        "source": "ins-2023-tpca",
+        "source_record": "C 54, 'Pacae o Guaba'",
+        "match": "direct",
+        "values": {
+          "energy": {
+            "value": 56,
+            "verification": "verified"
+          },
+          "water": {
+            "value": 84.1,
+            "verification": "verified"
+          },
+          "protein": {
+            "value": 0.6,
+            "verification": "verified"
+          },
+          "fat": {
+            "value": 0.1,
+            "verification": "verified"
+          },
+          "carbohydrate_total": {
+            "value": 14.8,
+            "verification": "verified"
+          },
+          "ash": {
+            "value": 0.4,
+            "verification": "verified"
+          },
+          "calcium": {
+            "value": 14,
+            "verification": "verified"
+          },
+          "iron": {
+            "value": 0.4,
+            "verification": "verified"
+          },
+          "vitamin_c": {
+            "value": 1.4,
+            "verification": "verified"
+          }
+        }
       },
       "notes": [],
       "flags": [],
@@ -2770,12 +3457,63 @@
         "condition": "fresh"
       },
       "composition": {
-        "status": "pending",
-        "note": "No documented source has been added yet. Candidate source: Tablas peruanas de composición de alimentos (Instituto Nacional de Salud, Peru), which could not be accessed for this release.",
-        "values": {}
+        "source": "ins-2023-tpca",
+        "source_record": "C 158, 'Mora o zarzamora'",
+        "match": "proxy",
+        "values": {
+          "energy": {
+            "value": 27,
+            "verification": "verified"
+          },
+          "water": {
+            "value": 86.4,
+            "verification": "verified"
+          },
+          "protein": {
+            "value": 2.1,
+            "verification": "verified"
+          },
+          "fat": {
+            "value": 0.5,
+            "verification": "verified"
+          },
+          "carbohydrate_total": {
+            "value": 10.4,
+            "verification": "verified"
+          },
+          "fibre": {
+            "value": 6.0,
+            "verification": "verified"
+          },
+          "ash": {
+            "value": 0.5,
+            "verification": "verified"
+          },
+          "calcium": {
+            "value": 33,
+            "verification": "verified"
+          },
+          "iron": {
+            "value": 0.37,
+            "verification": "verified"
+          },
+          "zinc": {
+            "value": 0.29,
+            "verification": "verified"
+          },
+          "vitamin_c": {
+            "value": 19.31,
+            "verification": "verified"
+          }
+        }
       },
       "notes": [],
-      "flags": [],
+      "flags": [
+        {
+          "code": "proxy-match",
+          "text": "The source names the fruit 'mora o zarzamora' without the species; the values are used for the Andean blackberry, Rubus glaucus."
+        }
+      ],
       "image": {
         "file": "assets/img/crops/mora.webp",
         "alt": "Andean blackberries ripening beside a flower",
@@ -2808,16 +3546,67 @@
       "crop_group": "fruit",
       "edible_part": "fruit",
       "food": {
-        "description": "Fruit, fresh",
+        "description": "Elderberries, raw",
         "condition": "fresh"
       },
       "composition": {
-        "status": "pending",
-        "note": "No documented source has been added yet. Candidate source: Tablas peruanas de composición de alimentos (Instituto Nacional de Salud, Peru), which could not be accessed for this release.",
-        "values": {}
+        "source": "usda-sr-legacy-2018",
+        "source_record": "FDC ID 171727 (SR Legacy NDB 09088), 'Elderberries, raw'",
+        "match": "proxy",
+        "values": {
+          "energy": {
+            "value": 73,
+            "verification": "verified"
+          },
+          "water": {
+            "value": 79.8,
+            "verification": "verified"
+          },
+          "protein": {
+            "value": 0.66,
+            "verification": "verified"
+          },
+          "fat": {
+            "value": 0.5,
+            "verification": "verified"
+          },
+          "carbohydrate_total": {
+            "value": 18.4,
+            "verification": "verified"
+          },
+          "fibre": {
+            "value": 7.0,
+            "verification": "verified"
+          },
+          "ash": {
+            "value": 0.64,
+            "verification": "verified"
+          },
+          "calcium": {
+            "value": 38,
+            "verification": "verified"
+          },
+          "iron": {
+            "value": 1.6,
+            "verification": "verified"
+          },
+          "zinc": {
+            "value": 0.11,
+            "verification": "verified"
+          },
+          "vitamin_c": {
+            "value": 36.0,
+            "verification": "verified"
+          }
+        }
       },
       "notes": [],
-      "flags": [],
+      "flags": [
+        {
+          "code": "proxy-match",
+          "text": "Values describe elderberries of a Sambucus species not named by the source and are used as a proxy for the Andean elderberry, Sambucus peruviana."
+        }
+      ],
       "image": {
         "file": "assets/img/crops/sauco.webp",
         "alt": "Andean elderberry shrub with fruit clusters",
@@ -2856,9 +3645,47 @@
         "condition": "fresh"
       },
       "composition": {
-        "status": "pending",
-        "note": "No documented source has been added yet. Candidate source: Tablas peruanas de composición de alimentos (Instituto Nacional de Salud, Peru), which could not be accessed for this release.",
-        "values": {}
+        "source": "ins-2023-tpca",
+        "source_record": "B 3, 'Ají amarillo fresco'",
+        "match": "direct",
+        "values": {
+          "energy": {
+            "value": 39,
+            "verification": "verified"
+          },
+          "water": {
+            "value": 88.9,
+            "verification": "verified"
+          },
+          "protein": {
+            "value": 0.9,
+            "verification": "verified"
+          },
+          "fat": {
+            "value": 0.7,
+            "verification": "verified"
+          },
+          "carbohydrate_total": {
+            "value": 8.8,
+            "verification": "verified"
+          },
+          "ash": {
+            "value": 0.7,
+            "verification": "verified"
+          },
+          "calcium": {
+            "value": 31,
+            "verification": "verified"
+          },
+          "iron": {
+            "value": 0.9,
+            "verification": "verified"
+          },
+          "vitamin_c": {
+            "value": 60.0,
+            "verification": "verified"
+          }
+        }
       },
       "notes": [],
       "flags": [],
@@ -2898,9 +3725,47 @@
         "condition": "fresh"
       },
       "composition": {
-        "status": "pending",
-        "note": "No documented source has been added yet. Candidate source: Tablas peruanas de composición de alimentos (Instituto Nacional de Salud, Peru), which could not be accessed for this release.",
-        "values": {}
+        "source": "ins-2023-tpca",
+        "source_record": "B 76, 'Rocoto fresco'",
+        "match": "direct",
+        "values": {
+          "energy": {
+            "value": 36,
+            "verification": "verified"
+          },
+          "water": {
+            "value": 89.5,
+            "verification": "verified"
+          },
+          "protein": {
+            "value": 1.2,
+            "verification": "verified"
+          },
+          "fat": {
+            "value": 0.5,
+            "verification": "verified"
+          },
+          "carbohydrate_total": {
+            "value": 8.2,
+            "verification": "verified"
+          },
+          "ash": {
+            "value": 0.6,
+            "verification": "verified"
+          },
+          "calcium": {
+            "value": 6,
+            "verification": "verified"
+          },
+          "iron": {
+            "value": 0.5,
+            "verification": "verified"
+          },
+          "vitamin_c": {
+            "value": 14.9,
+            "verification": "verified"
+          }
+        }
       },
       "notes": [],
       "flags": [],
@@ -2942,9 +3807,48 @@
         "condition": "dried"
       },
       "composition": {
-        "status": "pending",
-        "note": "No composition values have been entered yet. Candidate source: Méndez-Ancca et al. (2023), whose abstract reports proximate composition, calcium and iron for colonies from Moquegua, Peru; the full text is needed to confirm the analytical basis (carbohydrate and fibre methods) before values are entered.",
-        "values": {}
+        "source": "ins-2023-tpca",
+        "source_record": "L 22, 'Cushuro o nostoc deshidratada (alga)'",
+        "match": "direct",
+        "values": {
+          "energy": {
+            "value": 242,
+            "verification": "verified"
+          },
+          "water": {
+            "value": 15.1,
+            "verification": "verified"
+          },
+          "protein": {
+            "value": 29.0,
+            "verification": "verified"
+          },
+          "fat": {
+            "value": 0.5,
+            "verification": "verified"
+          },
+          "carbohydrate_total": {
+            "value": 46.9,
+            "verification": "verified"
+          },
+          "ash": {
+            "value": 8.5,
+            "verification": "verified"
+          },
+          "calcium": {
+            "value": 147,
+            "verification": "verified"
+          },
+          "iron": {
+            "value": 83.6,
+            "verification": "verified"
+          },
+          "vitamin_c": {
+            "value": 0.0,
+            "verification": "verified",
+            "note": "Reported as zero by the source: not present, or below the detection limit."
+          }
+        }
       },
       "notes": [
         {

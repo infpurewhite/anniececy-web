@@ -21,7 +21,7 @@ export const CROP_GROUPS = Object.freeze([
 ]);
 
 /** Food conditions. Labels are in the i18n catalogue ("condition.<code>"). */
-export const CONDITIONS = Object.freeze(["dry", "dried", "fresh"]);
+export const CONDITIONS = Object.freeze(["dry", "dried", "fresh", "cooked"]);
 
 /**
  * Sort options. Components are sorted in the stated direction on the active

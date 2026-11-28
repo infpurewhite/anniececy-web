@@ -103,6 +103,7 @@ const EN = {
   "condition.dry": "Dry",
   "condition.dried": "Dried",
   "condition.fresh": "Fresh",
+  "condition.cooked": "Cooked",
 
   "sort.name": "Name (A–Z)",
   "sort.protein-desc": "Protein (high to low)",
@@ -275,6 +276,7 @@ const ES = {
   "condition.dry": "Seco",
   "condition.dried": "Deshidratado",
   "condition.fresh": "Fresco",
+  "condition.cooked": "Cocido",
 
   "sort.name": "Nombre (A–Z)",
   "sort.protein-desc": "Proteína (de mayor a menor)",

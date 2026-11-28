@@ -590,9 +590,13 @@ export class CropExplorer {
     return h("span", { class: "citation-group" }, "(", links, ")");
   }
 
-  /** Source record as shown: with its quoted name in the dataset language, identifier only otherwise. */
-  sourceRecord(record) {
-    return this.language === DATA_LANGUAGE ? record : recordIdentifier(record);
+  /**
+   * Source record as shown: with its quoted name when the name is in the
+   * interface language (the source's language, or the dataset's if unstated),
+   * otherwise by identifier only, so that each page stays in one language.
+   */
+  sourceRecord(record, source) {
+    return (source.language ?? DATA_LANGUAGE) === this.language ? record : recordIdentifier(record);
   }
 
   /** Definition-list row. */
@@ -627,7 +631,7 @@ export class CropExplorer {
         ? this.t("provenance.notDocumented")
         : [
             this.citationLink(source.id),
-            crop.composition.source_record ? `, ${this.sourceRecord(crop.composition.source_record)}` : null,
+            crop.composition.source_record ? `, ${this.sourceRecord(crop.composition.source_record, source)}` : null,
           ];
     const identified = summary.verified + summary.corroborated;
     const rows = [
