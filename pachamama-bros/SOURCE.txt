@@ -1,0 +1,10 @@
+Pachamama Bros. / Hermanos Pachamama
+
+Built from https://github.com/infpurewhite/pachamama-bros at commit 4d98bbe
+on 2026-12-09 with:
+  npm ci && npm run verify && npm run build
+then dist/ copied into pachamama-bros/. It uses relative asset paths (./),
+so it needs no base path configuration.
+
+Do not edit these files here: change the source repository, run npm run verify
+and npm run build, then copy dist/ again.
