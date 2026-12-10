@@ -1,10 +1,11 @@
-Pachamama Bros. / Hermanos Pachamama
+Pachamama Explorers / Exploradores de la Pachamama
 
-Built from https://github.com/infpurewhite/pachamama-bros at commit 4d98bbe
-on 2026-12-09 with:
-  npm ci && npm run verify && npm run build
+Built from https://github.com/infpurewhite/pachamama-bros at commit a7180a4
+on 2026-12-10 with:
+  npm ci && npm run check
 then dist/ copied into pachamama-bros/. It uses relative asset paths (./),
-so it needs no base path configuration.
+so it needs no base path configuration. The folder keeps its old name so
+existing links still work.
 
-Do not edit these files here: change the source repository, run npm run verify
-and npm run build, then copy dist/ again.
+Do not edit these files here: change the source repository, run npm run check
+(type-check, tests, content audit and build), then copy dist/ again.
