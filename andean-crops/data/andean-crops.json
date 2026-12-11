@@ -2,7 +2,7 @@
   "$schema": "./andean-crops.schema.json",
   "metadata": {
     "title": "Andean crops nutrient composition dataset",
-    "version": "0.12.0",
+    "version": "0.13.0",
     "date": "2026-12-11",
     "description": "Proximate composition, energy, selected minerals and vitamin C of Andean crops and of Amazonian foods eaten in Bolivia, with per-value provenance and verification status.",
     "basis": "All values are per 100 g edible portion of the food in the state described for each crop (for example dry seed, dried hypocotyl, fresh tuber or fresh fruit). Values are not comparable across these states without conversion.",
@@ -5509,6 +5509,91 @@
           "licence": "CC BY-SA 4.0",
           "source_url": "https://commons.wikimedia.org/wiki/File:Capsicum_pubescens_%28Rocoto%29.JPG",
           "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      }
+    },
+    {
+      "id": "caigua",
+      "names": {
+        "common": "Caigua",
+        "es": "Caigua",
+        "alternative_en": [
+          "achocha"
+        ],
+        "alternative": [
+          "achocha",
+          "caihua"
+        ]
+      },
+      "taxon": {
+        "genus": "Cyclanthera",
+        "species": "pedata",
+        "authority": "(L.) Schrad.",
+        "family": "Cucurbitaceae"
+      },
+      "crop_group": "vegetable",
+      "region": "andes",
+      "edible_part": "fruit",
+      "food": {
+        "description": "Fruit, fresh",
+        "condition": "fresh"
+      },
+      "composition": {
+        "source": "ins-2023-tpca",
+        "source_record": "B 22, 'Caigua'",
+        "match": "direct",
+        "values": {
+          "energy": {
+            "value": 15,
+            "verification": "verified"
+          },
+          "water": {
+            "value": 95.0,
+            "verification": "verified"
+          },
+          "protein": {
+            "value": 0.5,
+            "verification": "verified"
+          },
+          "fat": {
+            "value": 0.2,
+            "verification": "verified"
+          },
+          "carbohydrate_total": {
+            "value": 3.3,
+            "verification": "verified"
+          },
+          "ash": {
+            "value": 1.0,
+            "verification": "verified"
+          },
+          "calcium": {
+            "value": 34,
+            "verification": "verified"
+          },
+          "iron": {
+            "value": 0.9,
+            "verification": "verified"
+          },
+          "vitamin_c": {
+            "value": 11.4,
+            "verification": "verified"
+          }
+        }
+      },
+      "notes": [],
+      "flags": [],
+      "image": {
+        "file": "assets/img/crops/caigua.webp",
+        "alt": "Pale-green caigua fruits with soft spines on the vine",
+        "width": 720,
+        "height": 540,
+        "credit": {
+          "title": "File:Cyclanthera pedata (caigua, stuffed cucumber), fruit (SaatPilot).jpg",
+          "author": "Steffen Bauer",
+          "licence": "CC BY 4.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Cyclanthera_pedata_%28caigua,_stuffed_cucumber%29,_fruit_%28SaatPilot%29.jpg",
+          "licence_url": "https://creativecommons.org/licenses/by/4.0/"
         }
       }
     },
