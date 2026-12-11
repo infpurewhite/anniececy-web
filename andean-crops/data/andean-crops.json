@@ -2,7 +2,7 @@
   "$schema": "./andean-crops.schema.json",
   "metadata": {
     "title": "Andean crops nutrient composition dataset",
-    "version": "0.11.0",
+    "version": "0.12.0",
     "date": "2026-12-11",
     "description": "Proximate composition, energy, selected minerals and vitamin C of Andean crops and of Amazonian foods eaten in Bolivia, with per-value provenance and verification status.",
     "basis": "All values are per 100 g edible portion of the food in the state described for each crop (for example dry seed, dried hypocotyl, fresh tuber or fresh fruit). Values are not comparable across these states without conversion.",
@@ -4622,7 +4622,7 @@
       "id": "passion-fruit",
       "names": {
         "common": "Passion fruit",
-        "es": "Maracuyá",
+        "es": "Maracuyá morado",
         "alternative": [
           "maracuyá"
         ]
@@ -4639,7 +4639,7 @@
       "food": {
         "description": "Purple passion fruit, raw",
         "condition": "fresh",
-        "note": "The source names the purple form, Passiflora edulis f. edulis. The Peruvian tables list maracuyá only as juice (C 43) and in processed drinks."
+        "note": "The source names the purple form, Passiflora edulis f. edulis. In Bolivia, maracuyá usually denotes the yellow form (f. flavicarpa), for which no raw-fruit record was found in the Peruvian tables or USDA SR Legacy. The Peruvian tables list maracuyá only as juice (C 43) and in processed drinks."
       },
       "composition": {
         "source": "usda-sr-legacy-2018",
@@ -4696,14 +4696,14 @@
       "flags": [],
       "image": {
         "file": "assets/img/crops/passion-fruit.webp",
-        "alt": "A ripe purple passion fruit with wrinkled skin",
+        "alt": "A purple passion fruit cut open to show the yellow pulp and dark seeds",
         "width": 720,
-        "height": 540,
+        "height": 960,
         "credit": {
-          "title": "File:Passiflora Edulis Closed Fruit.jpg",
+          "title": "File:Passiflora Edulis Open Fruit2.jpg",
           "author": "Alexander Klink",
           "licence": "CC BY 3.0",
-          "source_url": "https://commons.wikimedia.org/wiki/File:Passiflora_Edulis_Closed_Fruit.jpg",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Passiflora_Edulis_Open_Fruit2.jpg",
           "licence_url": "https://creativecommons.org/licenses/by/3.0/"
         }
       }
