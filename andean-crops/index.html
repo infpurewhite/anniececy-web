@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
-  <meta name="description" data-i18n-content="meta.description" content="Proximate composition, energy, selected minerals and vitamin C of Andean crops, with food state, source and verification status for every value.">
+  <meta name="description" data-i18n-content="meta.description" content="Proximate composition, energy, selected minerals and vitamin C of Andean crops and Amazonian foods eaten in Bolivia, with food state, source and verification status for every value.">
   <title data-i18n="meta.title">Andean Crops Nutrient Composition Explorer</title>
   <link rel="alternate" hreflang="en" href="./?lang=en">
   <link rel="alternate" hreflang="es" href="./?lang=es">
-  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="data:,">
   <link rel="stylesheet" href="assets/css/styles.css">
   <script type="module" src="assets/js/main.js"></script>
 </head>
@@ -26,7 +26,7 @@
       <div class="site-header__text">
         <p class="eyebrow" data-i18n="header.eyebrow">Food composition · Open data</p>
         <h1 data-i18n="header.title">Andean Crops Nutrient Composition Explorer</h1>
-        <p class="lede" data-i18n="header.lede">Proximate composition, energy, selected minerals and vitamin C of Andean crops. Each value shows the state of the food, its source and how far it has been verified.</p>
+        <p class="lede" data-i18n="header.lede">Proximate composition, energy, selected minerals and vitamin C of Andean crops and of Amazonian foods eaten in Bolivia. Each value shows the state of the food, its source and how far it has been verified.</p>
       </div>
       <dl class="summary" id="dataset-summary" aria-label="Dataset summary" data-i18n-aria-label="summary.label"></dl>
     </div>
@@ -42,6 +42,11 @@
       <div class="field">
         <label for="group-select" data-i18n="controls.group">Crop group</label>
         <select id="group-select" name="group"></select>
+      </div>
+
+      <div class="field">
+        <label for="region-select" data-i18n="controls.region">Region</label>
+        <select id="region-select" name="region"></select>
       </div>
 
       <div class="field">
