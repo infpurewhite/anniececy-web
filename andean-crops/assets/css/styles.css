@@ -241,7 +241,7 @@ main {
 
 .controls {
   display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr));
   gap: 1rem 1.25rem;
   align-items: end;
   margin-top: -1.75rem;
@@ -444,6 +444,12 @@ main {
   margin-bottom: 0.6rem;
 }
 
+.crop-card__classes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
 .crop-card__name {
   font-family: var(--font-serif);
   font-size: 1.4rem;
@@ -508,6 +514,10 @@ main {
 .tag--vegetable    { background-color: #e6eef8; color: #1f4a7a; }
 .tag--oilseed      { background-color: #f4f0d9; color: #5c4f0a; }
 .tag--cyanobacterium { background-color: #dff0ef; color: #145350; }
+
+.tag--region       { background-color: transparent; border: 1px solid currentColor; padding: calc(0.18rem - 1px) calc(0.5rem - 1px); }
+.tag--andes        { color: #5a4632; }
+.tag--amazonia     { color: #1d5a2c; }
 
 .status--positive { background-color: var(--c-positive-bg); color: var(--c-positive-ink); }
 .status--caution  { background-color: var(--c-caution-bg); color: var(--c-caution-ink); }
@@ -967,6 +977,12 @@ main {
 }
 
 /* Responsive */
+
+@media (max-width: 1100px) {
+  .controls {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
 
 @media (max-width: 860px) {
   .controls {

@@ -21,6 +21,7 @@ import {
 import {
   CROP_GROUPS,
   DEFAULT_STATE,
+  REGIONS,
   SORT_OPTIONS,
   distinctConditions,
   filterCrops,
@@ -87,6 +88,7 @@ const ELEMENT_IDS = Object.freeze({
   form: "controls",
   search: "search-input",
   group: "group-select",
+  region: "region-select",
   basis: "basis-options",
   sort: "sort-select",
   view: "view-options",
@@ -131,6 +133,7 @@ export class CropExplorer {
     this.components = new Map(dataset.components.map((component) => [component.id, component]));
     this.sources = new Map(dataset.sources.map((source) => [source.id, source]));
     this.groups = CROP_GROUPS.filter((group) => dataset.crops.some((crop) => crop.crop_group === group));
+    this.regions = REGIONS.filter((region) => dataset.crops.some((crop) => crop.region === region));
     this.state = { ...DEFAULT_STATE };
     this.el = this.queryElements();
     this.useLanguage(isLanguage(language) ? language : DEFAULT_LANGUAGE);
@@ -138,7 +141,7 @@ export class CropExplorer {
 
   /** Build controls and static sections, restore state from the URL and render. */
   start() {
-    this.state = parseState(new URLSearchParams(this.location.search), this.groups);
+    this.state = parseState(new URLSearchParams(this.location.search), this.groups, this.regions);
     this.bindEvents();
     this.renderAll();
   }
@@ -235,6 +238,10 @@ export class CropExplorer {
       h("option", { value: "all" }, this.t("group.all")),
       ...this.groups.map((group) => h("option", { value: group }, this.t(`group.${group}`))),
     );
+    this.el.region.replaceChildren(
+      h("option", { value: "all" }, this.t("region.all")),
+      ...this.regions.map((region) => h("option", { value: region }, this.t(`region.${region}`))),
+    );
     this.el.sort.replaceChildren(
       ...Object.keys(SORT_OPTIONS)
         .filter((key) => {
@@ -252,9 +259,10 @@ export class CropExplorer {
   }
 
   syncControls() {
-    const { search, group, sort, form, sourcedOnly } = this.el;
+    const { search, group, region, sort, form, sourcedOnly } = this.el;
     search.value = this.state.query;
     group.value = this.state.group;
+    region.value = this.state.region;
     sort.value = this.state.sort;
     sourcedOnly.checked = this.state.sourcedOnly;
     for (const name of ["basis", "view"]) {
@@ -265,10 +273,11 @@ export class CropExplorer {
   }
 
   bindEvents() {
-    const { form, search, group, sort, sourcedOnly, reset, languageSwitch } = this.el;
+    const { form, search, group, region, sort, sourcedOnly, reset, languageSwitch } = this.el;
     form.addEventListener("submit", (event) => event.preventDefault());
     search.addEventListener("input", () => this.setState({ query: search.value }));
     group.addEventListener("change", () => this.setState({ group: group.value }));
+    region.addEventListener("change", () => this.setState({ region: region.value }));
     sort.addEventListener("change", () => this.setState({ sort: sort.value }));
     sourcedOnly.addEventListener("change", () => this.setState({ sourcedOnly: sourcedOnly.checked }));
     form.addEventListener("change", (event) => {
@@ -456,7 +465,12 @@ export class CropExplorer {
         h(
           "div",
           { class: "crop-card__tags" },
-          h("span", { class: `tag tag--${crop.crop_group}` }, this.t(`group.${crop.crop_group}`)),
+          h(
+            "span",
+            { class: "crop-card__classes" },
+            h("span", { class: `tag tag--${crop.crop_group}` }, this.t(`group.${crop.crop_group}`)),
+            h("span", { class: `tag tag--region tag--${crop.region}` }, this.t(`region.${crop.region}`)),
+          ),
           this.statusBadge(summary.level),
         ),
         h("h2", { class: "crop-card__name", id: headingId }, this.cropName(crop)),

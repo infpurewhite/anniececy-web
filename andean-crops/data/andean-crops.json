@@ -2,9 +2,9 @@
   "$schema": "./andean-crops.schema.json",
   "metadata": {
     "title": "Andean crops nutrient composition dataset",
-    "version": "0.6.0",
-    "date": "2026-11-28",
-    "description": "Proximate composition, energy, selected minerals and vitamin C of Andean crops, with per-value provenance and verification status.",
+    "version": "0.10.0",
+    "date": "2026-12-11",
+    "description": "Proximate composition, energy, selected minerals and vitamin C of Andean crops and of Amazonian foods eaten in Bolivia, with per-value provenance and verification status.",
     "basis": "All values are per 100 g edible portion of the food in the state described for each crop (for example dry seed, dried hypocotyl, fresh tuber or fresh fruit). Values are not comparable across these states without conversion.",
     "verification_levels": {
       "verified": "Checked against the primary source record by a curator.",
@@ -23,6 +23,11 @@
         "refs": [
           "fao-infoods-2012-matching"
         ]
+      },
+      {
+        "id": "region",
+        "text": "Each crop is listed under one natural region: the Andes (highlands and inter-Andean valleys) or Amazonia (Amazon lowlands). The Amazonian foods added in version 0.7.0 are eaten in Bolivia, but their composition values come from the Peruvian national tables, which describe Peruvian samples of the same species.",
+        "refs": []
       },
       {
         "id": "energy-check",
@@ -720,6 +725,228 @@
       "pages": "1939",
       "record_check": "crossref",
       "doi": "10.3390/foods12101939"
+    },
+    {
+      "id": "zuidema-boot-2002",
+      "type": "article",
+      "authors": [
+        {
+          "family": "Zuidema",
+          "given": "P.A."
+        },
+        {
+          "family": "Boot",
+          "given": "R.G.A."
+        }
+      ],
+      "year": 2002,
+      "title": "Demography of the Brazil nut tree (Bertholletia excelsa) in the Bolivian Amazon: impact of seed extraction on recruitment and population dynamics",
+      "container": "Journal of Tropical Ecology",
+      "volume": "18",
+      "issue": "1",
+      "pages": "1–31",
+      "doi": "10.1017/S0266467402002018",
+      "record_check": "crossref"
+    },
+    {
+      "id": "mendieta-aguilar-2015",
+      "type": "article",
+      "authors": [
+        {
+          "family": "Mendieta-Aguilar",
+          "given": "G."
+        },
+        {
+          "family": "Pacheco",
+          "given": "L.F."
+        },
+        {
+          "family": "Roldán",
+          "given": "A.I."
+        }
+      ],
+      "year": 2015,
+      "title": "Dispersión de semillas de Mauritia flexuosa (Arecaceae) por frugívoros terrestres en Laguna Azul, Beni, Bolivia",
+      "container": "Acta Amazonica",
+      "volume": "45",
+      "issue": "1",
+      "pages": "45–56",
+      "doi": "10.1590/1809-4392201400283",
+      "record_check": "crossref"
+    },
+    {
+      "id": "clement-2010",
+      "type": "article",
+      "authors": [
+        {
+          "family": "Clement",
+          "given": "C.R."
+        },
+        {
+          "family": "de Cristo-Araújo",
+          "given": "M."
+        },
+        {
+          "family": "Coppens d'Eeckenbrugge",
+          "given": "G."
+        },
+        {
+          "family": "Alves Pereira",
+          "given": "A."
+        },
+        {
+          "family": "Picanço-Rodrigues",
+          "given": "D."
+        }
+      ],
+      "year": 2010,
+      "title": "Origin and domestication of native Amazonian crops",
+      "container": "Diversity",
+      "volume": "2",
+      "issue": "1",
+      "pages": "72–106",
+      "doi": "10.3390/d2010072",
+      "record_check": "crossref"
+    },
+    {
+      "id": "olsen-schaal-1999",
+      "type": "article",
+      "authors": [
+        {
+          "family": "Olsen",
+          "given": "K.M."
+        },
+        {
+          "family": "Schaal",
+          "given": "B.A."
+        }
+      ],
+      "year": 1999,
+      "title": "Evidence on the origin of cassava: phylogeography of Manihot esculenta",
+      "container": "Proceedings of the National Academy of Sciences of the United States of America",
+      "volume": "96",
+      "issue": "10",
+      "pages": "5586–5591",
+      "doi": "10.1073/pnas.96.10.5586",
+      "record_check": "crossref"
+    },
+    {
+      "id": "montagnac-2009",
+      "type": "article",
+      "authors": [
+        {
+          "family": "Montagnac",
+          "given": "J.A."
+        },
+        {
+          "family": "Davis",
+          "given": "C.R."
+        },
+        {
+          "family": "Tanumihardjo",
+          "given": "S.A."
+        }
+      ],
+      "year": 2009,
+      "title": "Processing techniques to reduce toxicity and antinutrients of cassava for use as a staple food",
+      "container": "Comprehensive Reviews in Food Science and Food Safety",
+      "volume": "8",
+      "issue": "1",
+      "pages": "17–27",
+      "doi": "10.1111/j.1541-4337.2008.00064.x",
+      "record_check": "crossref"
+    },
+    {
+      "id": "chumacero-de-schawe-2013",
+      "type": "article",
+      "authors": [
+        {
+          "family": "Chumacero de Schawe",
+          "given": "C."
+        },
+        {
+          "family": "Durka",
+          "given": "W."
+        },
+        {
+          "family": "Tscharntke",
+          "given": "T."
+        },
+        {
+          "family": "Hensen",
+          "given": "I."
+        },
+        {
+          "family": "Kessler",
+          "given": "M."
+        }
+      ],
+      "year": 2013,
+      "title": "Gene flow and genetic diversity in cultivated and wild cacao (Theobroma cacao) in Bolivia",
+      "container": "American Journal of Botany",
+      "volume": "100",
+      "issue": "11",
+      "pages": "2271–2279",
+      "doi": "10.3732/ajb.1300025",
+      "record_check": "crossref"
+    },
+    {
+      "id": "paniagua-zambrana-2017",
+      "type": "article",
+      "authors": [
+        {
+          "family": "Paniagua-Zambrana",
+          "given": "N."
+        },
+        {
+          "family": "Bussmann",
+          "given": "R.W."
+        },
+        {
+          "family": "Macía",
+          "given": "M.J."
+        }
+      ],
+      "year": 2017,
+      "title": "The socioeconomic context of the use of Euterpe precatoria Mart. and E. oleracea Mart. in Bolivia and Peru",
+      "container": "Journal of Ethnobiology and Ethnomedicine",
+      "volume": "13",
+      "pages": "32",
+      "doi": "10.1186/s13002-017-0160-0",
+      "record_check": "crossref"
+    },
+    {
+      "id": "ikeda-2022",
+      "type": "article",
+      "authors": [
+        {
+          "family": "Ikeda",
+          "given": "M."
+        },
+        {
+          "family": "Melo",
+          "given": "A.M. de"
+        },
+        {
+          "family": "Costa",
+          "given": "B.P."
+        },
+        {
+          "family": "Pazzini",
+          "given": "I.A.E."
+        },
+        {
+          "family": "Ribani",
+          "given": "R.H."
+        }
+      ],
+      "year": 2022,
+      "title": "Bibliometric review of achachairu (Garcinia humilis): a promising agent for health and future food applications",
+      "container": "Brazilian Journal of Food Technology",
+      "volume": "25",
+      "pages": "e2022060",
+      "doi": "10.1590/1981-6723.06022",
+      "record_check": "crossref"
     }
   ],
   "crops": [
@@ -739,6 +966,7 @@
         "family": "Amaranthaceae"
       },
       "crop_group": "pseudocereal",
+      "region": "andes",
       "edible_part": "seed",
       "food": {
         "description": "Quinoa, uncooked",
@@ -849,6 +1077,7 @@
         "family": "Amaranthaceae"
       },
       "crop_group": "pseudocereal",
+      "region": "andes",
       "edible_part": "seed",
       "food": {
         "description": "Amaranth grain, uncooked (species not specified by the source)",
@@ -960,6 +1189,7 @@
         "family": "Amaranthaceae"
       },
       "crop_group": "pseudocereal",
+      "region": "andes",
       "edible_part": "seed",
       "food": {
         "description": "Seed, dry (yellow variety)",
@@ -1061,6 +1291,7 @@
         "family": "Fabaceae"
       },
       "crop_group": "grain_legume",
+      "region": "andes",
       "edible_part": "seed",
       "food": {
         "description": "Seed, cooked with the seed coat",
@@ -1166,6 +1397,7 @@
         "note": "Some authors treat cultivated maca as Lepidium peruvianum."
       },
       "crop_group": "root_tuber",
+      "region": "andes",
       "edible_part": "hypocotyl",
       "food": {
         "description": "Hypocotyl, dried",
@@ -1280,6 +1512,7 @@
         "note": "Purple-pigmented Andean maize. Version 0.1 used the informal name 'Zea mays amylacea', which is not used here."
       },
       "crop_group": "cereal",
+      "region": "andes",
       "edible_part": "kernel",
       "food": {
         "description": "Flour",
@@ -1382,6 +1615,7 @@
         "family": "Tropaeolaceae"
       },
       "crop_group": "root_tuber",
+      "region": "andes",
       "edible_part": "tuber",
       "food": {
         "description": "Tuber, fresh",
@@ -1484,6 +1718,7 @@
         "family": "Oxalidaceae"
       },
       "crop_group": "root_tuber",
+      "region": "andes",
       "edible_part": "tuber",
       "food": {
         "description": "Tuber, peeled, fresh",
@@ -1584,6 +1819,7 @@
         "family": "Solanaceae"
       },
       "crop_group": "root_tuber",
+      "region": "andes",
       "edible_part": "tuber",
       "food": {
         "description": "Potatoes, flesh and skin, raw",
@@ -1674,6 +1910,7 @@
         "family": "Basellaceae"
       },
       "crop_group": "root_tuber",
+      "region": "andes",
       "edible_part": "tuber",
       "food": {
         "description": "Tuber, peeled, fresh",
@@ -1754,6 +1991,7 @@
         "family": "Asteraceae"
       },
       "crop_group": "root_tuber",
+      "region": "andes",
       "edible_part": "root",
       "food": {
         "description": "Storage root, fresh",
@@ -1837,6 +2075,7 @@
         "family": "Apiaceae"
       },
       "crop_group": "root_tuber",
+      "region": "andes",
       "edible_part": "root",
       "food": {
         "description": "Storage root, fresh",
@@ -1928,6 +2167,7 @@
         "note": "Edible achira is often listed as Canna edulis."
       },
       "crop_group": "root_tuber",
+      "region": "andes",
       "edible_part": "rhizome",
       "food": {
         "description": "Rhizome, fresh (white achira)",
@@ -2008,6 +2248,7 @@
         "note": "Traditional freeze-dried potato; also made from other cultivated potato species."
       },
       "crop_group": "root_tuber",
+      "region": "andes",
       "edible_part": "tuber",
       "food": {
         "description": "Black chuño (freeze-dried potato)",
@@ -2073,6 +2314,194 @@
       }
     },
     {
+      "id": "cassava",
+      "names": {
+        "common": "Cassava",
+        "es": "Yuca",
+        "alternative_en": [
+          "manioc"
+        ],
+        "alternative": [
+          "mandioca"
+        ]
+      },
+      "taxon": {
+        "genus": "Manihot",
+        "species": "esculenta",
+        "authority": "Crantz",
+        "family": "Euphorbiaceae"
+      },
+      "crop_group": "root_tuber",
+      "region": "amazonia",
+      "edible_part": "root",
+      "food": {
+        "description": "Storage root, white-fleshed, fresh, peeled",
+        "condition": "fresh",
+        "note": "The source also gives yellow-fleshed cassava (U 34, 'Yuca amarilla fresca sin cáscara')."
+      },
+      "composition": {
+        "source": "ins-2023-tpca",
+        "source_record": "U 36, 'Yuca blanca fresca sin cáscara'",
+        "match": "direct",
+        "values": {
+          "energy": {
+            "value": 115,
+            "verification": "verified"
+          },
+          "water": {
+            "value": 65.8,
+            "verification": "verified"
+          },
+          "protein": {
+            "value": 0.7,
+            "verification": "verified"
+          },
+          "fat": {
+            "value": 0.5,
+            "verification": "verified"
+          },
+          "carbohydrate_total": {
+            "value": 31.8,
+            "verification": "verified"
+          },
+          "fibre": {
+            "value": 3.5,
+            "verification": "verified"
+          },
+          "ash": {
+            "value": 1.3,
+            "verification": "verified"
+          },
+          "calcium": {
+            "value": 25,
+            "verification": "verified"
+          },
+          "iron": {
+            "value": 0.19,
+            "verification": "verified"
+          },
+          "zinc": {
+            "value": 0.63,
+            "verification": "verified"
+          },
+          "vitamin_c": {
+            "value": 19.08,
+            "verification": "verified"
+          }
+        }
+      },
+      "notes": [
+        {
+          "kind": "antinutrient",
+          "text": "The roots contain cyanogenic compounds, mainly the glucoside linamarin with some lotaustralin; processing such as crushing, soaking, fermenting and sun-drying removes most of them.",
+          "refs": [
+            "montagnac-2009"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Cassava was probably domesticated from wild Manihot esculenta populations along the southern border of the Amazon basin.",
+          "refs": [
+            "olsen-schaal-1999"
+          ],
+          "checked": true
+        }
+      ],
+      "flags": [],
+      "image": {
+        "file": "assets/img/crops/cassava.webp",
+        "alt": "A pile of harvested cassava roots",
+        "width": 720,
+        "height": 540,
+        "credit": {
+          "title": "File:Manihot esculenta dsc07325.jpg",
+          "author": "David Monniaux",
+          "licence": "CC BY-SA 3.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Manihot_esculenta_dsc07325.jpg",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+        }
+      }
+    },
+    {
+      "id": "sweet-potato",
+      "names": {
+        "common": "Sweet potato",
+        "es": "Camote",
+        "alternative": [
+          "camote"
+        ]
+      },
+      "taxon": {
+        "genus": "Ipomoea",
+        "species": "batatas",
+        "authority": "(L.) Lam.",
+        "family": "Convolvulaceae"
+      },
+      "crop_group": "root_tuber",
+      "region": "andes",
+      "edible_part": "root",
+      "food": {
+        "description": "Storage root, yellow-fleshed, without skin, fresh",
+        "condition": "fresh",
+        "note": "The same tables also list white (U 4) and purple (U 5) sweet potato."
+      },
+      "composition": {
+        "source": "ins-2023-tpca",
+        "source_record": "U 3, 'Camote amarillo sin cáscara'",
+        "match": "direct",
+        "values": {
+          "energy": {
+            "value": 95,
+            "verification": "verified"
+          },
+          "water": {
+            "value": 73.5,
+            "verification": "verified"
+          },
+          "protein": {
+            "value": 2.0,
+            "verification": "verified"
+          },
+          "fat": {
+            "value": 0,
+            "verification": "verified",
+            "note": "Reported as zero by the source: not present, or below the detection limit."
+          },
+          "carbohydrate_total": {
+            "value": 23.4,
+            "verification": "verified"
+          },
+          "fibre": {
+            "value": 2.9,
+            "verification": "verified"
+          },
+          "ash": {
+            "value": 1.1,
+            "verification": "verified"
+          },
+          "calcium": {
+            "value": 41,
+            "verification": "verified"
+          },
+          "iron": {
+            "value": 0.43,
+            "verification": "verified"
+          },
+          "zinc": {
+            "value": 0.4,
+            "verification": "verified"
+          },
+          "vitamin_c": {
+            "value": 22.46,
+            "verification": "verified"
+          }
+        }
+      },
+      "notes": [],
+      "flags": []
+    },
+    {
       "id": "lima-bean",
       "names": {
         "common": "Lima bean",
@@ -2088,6 +2517,7 @@
         "family": "Fabaceae"
       },
       "crop_group": "grain_legume",
+      "region": "andes",
       "edible_part": "seed",
       "food": {
         "description": "Lima beans, large, mature seeds, raw",
@@ -2178,6 +2608,7 @@
         "family": "Fabaceae"
       },
       "crop_group": "grain_legume",
+      "region": "andes",
       "edible_part": "seed",
       "food": {
         "description": "Beans, cranberry (roman), mature seeds, raw",
@@ -2272,6 +2703,7 @@
         "note": "Ñuñas are popping-bean landraces of the common bean; no infraspecific name is used."
       },
       "crop_group": "grain_legume",
+      "region": "andes",
       "edible_part": "seed",
       "food": {
         "description": "Seed, dry",
@@ -2347,6 +2779,7 @@
         "family": "Fabaceae"
       },
       "crop_group": "grain_legume",
+      "region": "andes",
       "edible_part": "seed",
       "food": {
         "description": "Peanuts, all types, raw",
@@ -2440,6 +2873,7 @@
         "family": "Euphorbiaceae"
       },
       "crop_group": "oilseed",
+      "region": "amazonia",
       "edible_part": "seed",
       "food": {
         "description": "Seed, roasted",
@@ -2505,6 +2939,201 @@
       "flags": []
     },
     {
+      "id": "brazil-nut",
+      "names": {
+        "common": "Brazil nut",
+        "es": "Castaña amazónica",
+        "alternative_en": [
+          "Amazon nut"
+        ],
+        "alternative": [
+          "castaña",
+          "almendra",
+          "nuez de Brasil"
+        ]
+      },
+      "taxon": {
+        "genus": "Bertholletia",
+        "species": "excelsa",
+        "authority": "Bonpl.",
+        "family": "Lecythidaceae"
+      },
+      "crop_group": "oilseed",
+      "region": "amazonia",
+      "edible_part": "seed",
+      "food": {
+        "description": "Seed (shelled nut)",
+        "condition": "dry"
+      },
+      "composition": {
+        "source": "ins-2023-tpca",
+        "source_record": "D 13, 'Castaña peruana o nuez de Brasil'",
+        "match": "direct",
+        "values": {
+          "energy": {
+            "value": 647,
+            "verification": "verified"
+          },
+          "water": {
+            "value": 3.9,
+            "verification": "verified"
+          },
+          "protein": {
+            "value": 13.0,
+            "verification": "verified"
+          },
+          "fat": {
+            "value": 69.0,
+            "verification": "verified"
+          },
+          "carbohydrate_total": {
+            "value": 10.7,
+            "verification": "verified"
+          },
+          "fibre": {
+            "value": 4.7,
+            "verification": "verified"
+          },
+          "ash": {
+            "value": 3.4,
+            "verification": "verified"
+          },
+          "calcium": {
+            "value": 144,
+            "verification": "verified"
+          },
+          "iron": {
+            "value": 2.1,
+            "verification": "verified"
+          },
+          "zinc": {
+            "value": 4.06,
+            "verification": "verified"
+          },
+          "vitamin_c": {
+            "value": 2.7,
+            "verification": "verified"
+          }
+        }
+      },
+      "notes": [
+        {
+          "kind": "context",
+          "text": "In two primary forest sites in northern Bolivia, where the nuts had been collected from wild trees for several decades, a demographic study concluded that extraction at the levels then current could be sustained for at least several decades.",
+          "refs": [
+            "zuidema-boot-2002"
+          ],
+          "checked": true
+        }
+      ],
+      "flags": [],
+      "image": {
+        "file": "assets/img/crops/brazil-nut.webp",
+        "alt": "Three shelled Brazil nuts with their brown seed coat",
+        "width": 720,
+        "height": 479,
+        "credit": {
+          "title": "File:Bertholletia excelsa seeds closeup.jpg",
+          "author": "רנדום",
+          "licence": "CC BY-SA 3.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Bertholletia_excelsa_seeds_closeup.jpg",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+        }
+      }
+    },
+    {
+      "id": "cacao",
+      "names": {
+        "common": "Cacao",
+        "es": "Cacao",
+        "alternative_en": [
+          "cocoa"
+        ],
+        "alternative": []
+      },
+      "taxon": {
+        "genus": "Theobroma",
+        "species": "cacao",
+        "authority": "L.",
+        "family": "Malvaceae"
+      },
+      "crop_group": "oilseed",
+      "region": "amazonia",
+      "edible_part": "seed",
+      "food": {
+        "description": "Seed, dried",
+        "condition": "dried",
+        "note": "The source does not say whether the seeds were fermented before drying."
+      },
+      "composition": {
+        "source": "ins-2023-tpca",
+        "source_record": "D 12, 'Cacao, semillas secas'",
+        "match": "direct",
+        "values": {
+          "energy": {
+            "value": 570,
+            "verification": "verified"
+          },
+          "water": {
+            "value": 3.6,
+            "verification": "verified"
+          },
+          "protein": {
+            "value": 12.0,
+            "verification": "verified"
+          },
+          "fat": {
+            "value": 46.3,
+            "verification": "verified"
+          },
+          "carbohydrate_total": {
+            "value": 34.7,
+            "verification": "verified"
+          },
+          "ash": {
+            "value": 3.4,
+            "verification": "verified"
+          },
+          "calcium": {
+            "value": 106,
+            "verification": "verified"
+          },
+          "iron": {
+            "value": 3.6,
+            "verification": "verified"
+          },
+          "vitamin_c": {
+            "value": 3.0,
+            "verification": "verified"
+          }
+        }
+      },
+      "notes": [
+        {
+          "kind": "context",
+          "text": "Bolivia harbours truly wild cacao populations, genetically distinct from cultivated cacao; in the populations studied, 16–20 % of pollination events were between cultivated and wild trees.",
+          "refs": [
+            "chumacero-de-schawe-2013"
+          ],
+          "checked": true
+        }
+      ],
+      "flags": [],
+      "image": {
+        "file": "assets/img/crops/cacao.webp",
+        "alt": "Cacao seeds (beans) drying in Guadeloupe",
+        "width": 720,
+        "height": 480,
+        "credit": {
+          "title": "File:Cocoa beans in Guadeloupe.jpg",
+          "author": "Pkraemer",
+          "licence": "CC BY-SA 4.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Cocoa_beans_in_Guadeloupe.jpg",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      }
+    },
+    {
       "id": "cape-gooseberry",
       "names": {
         "common": "Cape gooseberry",
@@ -2524,6 +3153,7 @@
         "family": "Solanaceae"
       },
       "crop_group": "fruit",
+      "region": "andes",
       "edible_part": "fruit",
       "food": {
         "description": "Groundcherries (cape-gooseberries or poha), raw",
@@ -2609,6 +3239,7 @@
         "family": "Annonaceae"
       },
       "crop_group": "fruit",
+      "region": "andes",
       "edible_part": "fruit",
       "food": {
         "description": "Cherimoya, raw",
@@ -2682,6 +3313,82 @@
       }
     },
     {
+      "id": "soursop",
+      "names": {
+        "common": "Soursop",
+        "es": "Guanábana",
+        "alternative": [
+          "guanábana"
+        ]
+      },
+      "taxon": {
+        "genus": "Annona",
+        "species": "muricata",
+        "authority": "L.",
+        "family": "Annonaceae"
+      },
+      "crop_group": "fruit",
+      "region": "amazonia",
+      "edible_part": "fruit",
+      "food": {
+        "description": "Fruit, fresh",
+        "condition": "fresh"
+      },
+      "composition": {
+        "source": "ins-2023-tpca",
+        "source_record": "C 22, 'Guanábana'",
+        "match": "direct",
+        "values": {
+          "energy": {
+            "value": 44,
+            "verification": "verified"
+          },
+          "water": {
+            "value": 84.0,
+            "verification": "verified"
+          },
+          "protein": {
+            "value": 0.9,
+            "verification": "verified"
+          },
+          "fat": {
+            "value": 0.2,
+            "verification": "verified"
+          },
+          "carbohydrate_total": {
+            "value": 14.3,
+            "verification": "verified"
+          },
+          "fibre": {
+            "value": 3.3,
+            "verification": "verified"
+          },
+          "ash": {
+            "value": 0.6,
+            "verification": "verified"
+          },
+          "calcium": {
+            "value": 38,
+            "verification": "verified"
+          },
+          "iron": {
+            "value": 0.7,
+            "verification": "verified"
+          },
+          "zinc": {
+            "value": 0.1,
+            "verification": "verified"
+          },
+          "vitamin_c": {
+            "value": 19.0,
+            "verification": "verified"
+          }
+        }
+      },
+      "notes": [],
+      "flags": []
+    },
+    {
       "id": "lucuma",
       "names": {
         "common": "Lúcuma",
@@ -2697,6 +3404,7 @@
         "family": "Sapotaceae"
       },
       "crop_group": "fruit",
+      "region": "andes",
       "edible_part": "fruit",
       "food": {
         "description": "Fruit pulp, fresh",
@@ -2784,6 +3492,7 @@
         "family": "Solanaceae"
       },
       "crop_group": "fruit",
+      "region": "andes",
       "edible_part": "fruit",
       "food": {
         "description": "Fruit, fresh",
@@ -2867,6 +3576,7 @@
         "family": "Solanaceae"
       },
       "crop_group": "fruit",
+      "region": "andes",
       "edible_part": "fruit",
       "food": {
         "description": "Fruit, fresh",
@@ -2948,6 +3658,7 @@
         "family": "Passifloraceae"
       },
       "crop_group": "fruit",
+      "region": "andes",
       "edible_part": "fruit",
       "food": {
         "description": "Fruit pulp with seeds, fresh",
@@ -3034,6 +3745,7 @@
         "infraspecific": "var. mollissima"
       },
       "crop_group": "fruit",
+      "region": "andes",
       "edible_part": "fruit",
       "food": {
         "description": "Fruit without the rind, fresh",
@@ -3118,6 +3830,7 @@
         "family": "Solanaceae"
       },
       "crop_group": "fruit",
+      "region": "andes",
       "edible_part": "fruit",
       "food": {
         "description": "Naranjilla (lulo) pulp, frozen, unsweetened",
@@ -3204,6 +3917,7 @@
         "family": "Myrtaceae"
       },
       "crop_group": "fruit",
+      "region": "amazonia",
       "edible_part": "fruit",
       "food": {
         "description": "Fruit pulp, fresh",
@@ -3265,6 +3979,885 @@
       "flags": []
     },
     {
+      "id": "aguaje",
+      "names": {
+        "common": "Aguaje",
+        "es": "Aguaje",
+        "alternative_en": [
+          "moriche palm",
+          "buriti"
+        ],
+        "alternative": [
+          "palma real",
+          "buriti",
+          "moriche"
+        ]
+      },
+      "taxon": {
+        "genus": "Mauritia",
+        "species": "flexuosa",
+        "authority": "L.f.",
+        "family": "Arecaceae"
+      },
+      "crop_group": "fruit",
+      "region": "amazonia",
+      "edible_part": "fruit",
+      "food": {
+        "description": "Fruit pulp, fresh",
+        "condition": "fresh"
+      },
+      "composition": {
+        "source": "ins-2023-tpca",
+        "source_record": "C 5, 'Aguaje, pulpa de'",
+        "match": "direct",
+        "values": {
+          "energy": {
+            "value": 74,
+            "verification": "verified"
+          },
+          "water": {
+            "value": 70.1,
+            "verification": "verified"
+          },
+          "protein": {
+            "value": 1.9,
+            "verification": "verified"
+          },
+          "fat": {
+            "value": 3.6,
+            "verification": "verified"
+          },
+          "carbohydrate_total": {
+            "value": 23.5,
+            "verification": "verified"
+          },
+          "fibre": {
+            "value": 13.1,
+            "verification": "verified"
+          },
+          "ash": {
+            "value": 0.9,
+            "verification": "verified"
+          },
+          "calcium": {
+            "value": 48,
+            "verification": "verified"
+          },
+          "iron": {
+            "value": 0.46,
+            "verification": "verified"
+          },
+          "zinc": {
+            "value": 0.4,
+            "verification": "verified"
+          },
+          "vitamin_c": {
+            "value": 1.68,
+            "verification": "verified"
+          }
+        }
+      },
+      "notes": [
+        {
+          "kind": "context",
+          "text": "Grows wild in the Bolivian Amazon: in the Pilón Lajas Biosphere Reserve (Beni), agoutis (Dasyprocta punctata) and pacas (Cuniculus paca) eat the fruit and disperse the seeds.",
+          "refs": [
+            "mendieta-aguilar-2015"
+          ],
+          "checked": true
+        }
+      ],
+      "flags": [],
+      "image": {
+        "file": "assets/img/crops/aguaje.webp",
+        "alt": "Aguaje fruits with red, scaly skin at a market in Lamas, Peru",
+        "width": 720,
+        "height": 581,
+        "credit": {
+          "title": "File:Fruto de aguaje (Mauritia flexuosa).jpg",
+          "author": "Kristi Denby/Archivo Centro Takiwasi",
+          "licence": "CC BY-SA 4.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Fruto_de_aguaje_%28Mauritia_flexuosa%29.jpg",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      }
+    },
+    {
+      "id": "majo",
+      "names": {
+        "common": "Majo",
+        "es": "Majo",
+        "alternative_en": [
+          "patawa",
+          "seje"
+        ],
+        "alternative": [
+          "ungurahui",
+          "seje",
+          "patauá"
+        ]
+      },
+      "taxon": {
+        "genus": "Oenocarpus",
+        "species": "bataua",
+        "authority": "Mart.",
+        "family": "Arecaceae"
+      },
+      "crop_group": "fruit",
+      "region": "amazonia",
+      "edible_part": "fruit",
+      "food": {
+        "description": "Fruit pulp, fresh",
+        "condition": "fresh"
+      },
+      "composition": {
+        "source": "ins-2023-tpca",
+        "source_record": "C 92, 'Ungurauy, unguraui o ungurahui'",
+        "match": "direct",
+        "values": {
+          "energy": {
+            "value": 307,
+            "verification": "verified"
+          },
+          "water": {
+            "value": 41.7,
+            "verification": "verified"
+          },
+          "protein": {
+            "value": 2.8,
+            "verification": "verified"
+          },
+          "fat": {
+            "value": 21.1,
+            "verification": "verified"
+          },
+          "carbohydrate_total": {
+            "value": 33.6,
+            "verification": "verified"
+          },
+          "ash": {
+            "value": 0.8,
+            "verification": "verified"
+          },
+          "calcium": {
+            "value": 65,
+            "verification": "verified"
+          },
+          "iron": {
+            "value": 0.9,
+            "verification": "verified"
+          },
+          "vitamin_c": {
+            "value": 0.0,
+            "verification": "verified",
+            "note": "Reported as zero by the source: not present, or below the detection limit."
+          }
+        }
+      },
+      "notes": [],
+      "flags": [],
+      "image": {
+        "file": "assets/img/crops/majo.webp",
+        "alt": "Fruit bunch of the majo palm (Oenocarpus bataua) with dark purple fruits",
+        "width": 720,
+        "height": 960,
+        "credit": {
+          "title": "File:Patauá fruit.JPG",
+          "author": "P. S. Sena",
+          "licence": "CC BY-SA 4.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Patau%C3%A1_fruit.JPG",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      }
+    },
+    {
+      "id": "peach-palm",
+      "names": {
+        "common": "Peach palm",
+        "es": "Tembé",
+        "alternative_en": [
+          "pejibaye"
+        ],
+        "alternative": [
+          "pijuayo",
+          "chontaduro",
+          "pejibaye",
+          "pupunha"
+        ]
+      },
+      "taxon": {
+        "genus": "Bactris",
+        "species": "gasipaes",
+        "authority": "Kunth",
+        "family": "Arecaceae"
+      },
+      "crop_group": "fruit",
+      "region": "amazonia",
+      "edible_part": "fruit",
+      "food": {
+        "description": "Fruit, boiled, without skin or seed",
+        "condition": "cooked",
+        "note": "The source also gives the raw fruit (C 67, 'Pijuayo'), with fewer components reported."
+      },
+      "composition": {
+        "source": "ins-2023-tpca",
+        "source_record": "C 68, 'Pijuayo sancochado, sin cáscara y sin pepas'",
+        "match": "direct",
+        "values": {
+          "energy": {
+            "value": 120,
+            "verification": "verified"
+          },
+          "water": {
+            "value": 52.2,
+            "verification": "verified"
+          },
+          "protein": {
+            "value": 2.1,
+            "verification": "verified"
+          },
+          "fat": {
+            "value": 4.0,
+            "verification": "verified"
+          },
+          "carbohydrate_total": {
+            "value": 41.0,
+            "verification": "verified"
+          },
+          "fibre": {
+            "value": 19.0,
+            "verification": "verified"
+          },
+          "ash": {
+            "value": 0.7,
+            "verification": "verified"
+          },
+          "calcium": {
+            "value": 23,
+            "verification": "verified"
+          },
+          "iron": {
+            "value": 0.65,
+            "verification": "verified"
+          },
+          "zinc": {
+            "value": 0.98,
+            "verification": "verified"
+          },
+          "vitamin_c": {
+            "value": 12.79,
+            "verification": "verified"
+          }
+        }
+      },
+      "notes": [
+        {
+          "kind": "context",
+          "text": "A native Amazonian crop domesticated in antiquity, with an origin at the periphery of the Amazon basin, wide pre-Columbian dispersal and a clear phylogeographic population structure.",
+          "refs": [
+            "clement-2010"
+          ],
+          "checked": true
+        }
+      ],
+      "flags": [],
+      "image": {
+        "file": "assets/img/crops/peach-palm.webp",
+        "alt": "A hand holding a peeled, boiled peach palm fruit with orange flesh",
+        "width": 720,
+        "height": 576,
+        "credit": {
+          "title": "File:Chontaduro Bactris gasipaes.jpg",
+          "author": "David Yela",
+          "licence": "CC BY-SA 4.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Chontaduro_Bactris_gasipaes.jpg",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      }
+    },
+    {
+      "id": "asai",
+      "names": {
+        "common": "Asaí",
+        "es": "Asaí",
+        "alternative_en": [
+          "açaí"
+        ],
+        "alternative": [
+          "açaí",
+          "huasaí"
+        ]
+      },
+      "taxon": {
+        "genus": "Euterpe",
+        "species": "precatoria",
+        "authority": "Mart.",
+        "family": "Arecaceae"
+      },
+      "crop_group": "fruit",
+      "region": "amazonia",
+      "edible_part": "fruit",
+      "food": {
+        "description": "Fruit pulp, fresh",
+        "condition": "fresh"
+      },
+      "composition": {
+        "status": "pending",
+        "note": "No composition record for this species could be accessed.",
+        "values": {}
+      },
+      "notes": [
+        {
+          "kind": "context",
+          "text": "Euterpe precatoria is used in Bolivia and Peru, where the socioeconomic context of its use has been studied alongside that of Euterpe oleracea.",
+          "refs": [
+            "paniagua-zambrana-2017"
+          ],
+          "checked": false
+        }
+      ],
+      "flags": [],
+      "image": {
+        "file": "assets/img/crops/asai.webp",
+        "alt": "Flowers and unripe green fruits of the asaí palm (Euterpe precatoria)",
+        "width": 720,
+        "height": 480,
+        "credit": {
+          "title": "File:14020-Euterpe precatoria-Washadi.jpg",
+          "author": "Vojtěch Zavadil",
+          "licence": "CC BY-SA 4.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:14020-Euterpe_precatoria-Washadi.jpg",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      }
+    },
+    {
+      "id": "achachairu",
+      "names": {
+        "common": "Achachairú",
+        "es": "Achachairú",
+        "alternative_en": [
+          "achacha"
+        ],
+        "alternative": []
+      },
+      "taxon": {
+        "genus": "Garcinia",
+        "species": "humilis",
+        "authority": "(Vahl) C.D.Adams",
+        "family": "Clusiaceae"
+      },
+      "crop_group": "fruit",
+      "region": "amazonia",
+      "edible_part": "fruit",
+      "food": {
+        "description": "Fruit pulp, fresh",
+        "condition": "fresh"
+      },
+      "composition": {
+        "status": "pending",
+        "note": "No composition record for this species could be accessed.",
+        "values": {}
+      },
+      "notes": [
+        {
+          "kind": "context",
+          "text": "Described as a Bolivian fruit species; usually only the pulp is eaten, and the seed and peel are little used.",
+          "refs": [
+            "ikeda-2022"
+          ],
+          "checked": true
+        }
+      ],
+      "flags": [],
+      "image": {
+        "file": "assets/img/crops/achachairu.webp",
+        "alt": "Achachairú fruits, one cut open to show the white pulp, and a seed",
+        "width": 720,
+        "height": 480,
+        "credit": {
+          "title": "File:Achacha fruits and seed.jpg",
+          "author": "Ivar Leidus",
+          "licence": "CC BY-SA 4.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Achacha_fruits_and_seed.jpg",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      }
+    },
+    {
+      "id": "caimito",
+      "names": {
+        "common": "Caimito",
+        "es": "Caimito",
+        "alternative_en": [
+          "abiu"
+        ],
+        "alternative": [
+          "caimito"
+        ]
+      },
+      "taxon": {
+        "genus": "Pouteria",
+        "species": "caimito",
+        "authority": "(Ruiz & Pav.) Radlk.",
+        "family": "Sapotaceae"
+      },
+      "crop_group": "fruit",
+      "region": "amazonia",
+      "edible_part": "fruit",
+      "food": {
+        "description": "Fruit, fresh",
+        "condition": "fresh"
+      },
+      "composition": {
+        "source": "ins-2023-tpca",
+        "source_record": "C 8, 'Caimito'",
+        "match": "direct",
+        "values": {
+          "energy": {
+            "value": 49,
+            "verification": "verified"
+          },
+          "water": {
+            "value": 83.5,
+            "verification": "verified"
+          },
+          "protein": {
+            "value": 1.8,
+            "verification": "verified"
+          },
+          "fat": {
+            "value": 0.5,
+            "verification": "verified"
+          },
+          "carbohydrate_total": {
+            "value": 13.6,
+            "verification": "verified"
+          },
+          "fibre": {
+            "value": 2.8,
+            "verification": "verified"
+          },
+          "ash": {
+            "value": 0.6,
+            "verification": "verified"
+          },
+          "calcium": {
+            "value": 88,
+            "verification": "verified"
+          },
+          "iron": {
+            "value": 0.2,
+            "verification": "verified"
+          },
+          "vitamin_c": {
+            "value": 13.0,
+            "verification": "verified"
+          }
+        }
+      },
+      "notes": [],
+      "flags": []
+    },
+    {
+      "id": "huito",
+      "names": {
+        "common": "Genipap",
+        "es": "Huito",
+        "alternative": [
+          "huito"
+        ]
+      },
+      "taxon": {
+        "genus": "Genipa",
+        "species": "americana",
+        "authority": "L.",
+        "family": "Rubiaceae"
+      },
+      "crop_group": "fruit",
+      "region": "amazonia",
+      "edible_part": "fruit",
+      "food": {
+        "description": "Fruit, fresh",
+        "condition": "fresh"
+      },
+      "composition": {
+        "source": "ins-2023-tpca",
+        "source_record": "C 29, 'Huito'",
+        "match": "direct",
+        "values": {
+          "energy": {
+            "value": 55,
+            "verification": "verified"
+          },
+          "water": {
+            "value": 83.9,
+            "verification": "verified"
+          },
+          "protein": {
+            "value": 1.2,
+            "verification": "verified"
+          },
+          "fat": {
+            "value": 0.1,
+            "verification": "verified"
+          },
+          "carbohydrate_total": {
+            "value": 14.0,
+            "verification": "verified"
+          },
+          "ash": {
+            "value": 0.8,
+            "verification": "verified"
+          },
+          "calcium": {
+            "value": 69,
+            "verification": "verified"
+          },
+          "iron": {
+            "value": 0.5,
+            "verification": "verified"
+          },
+          "vitamin_c": {
+            "value": 1.1,
+            "verification": "verified"
+          }
+        }
+      },
+      "notes": [],
+      "flags": []
+    },
+    {
+      "id": "passion-fruit",
+      "names": {
+        "common": "Passion fruit",
+        "es": "Maracuyá",
+        "alternative": [
+          "maracuyá"
+        ]
+      },
+      "taxon": {
+        "genus": "Passiflora",
+        "species": "edulis",
+        "authority": "Sims",
+        "family": "Passifloraceae"
+      },
+      "crop_group": "fruit",
+      "region": "amazonia",
+      "edible_part": "fruit",
+      "food": {
+        "description": "Purple passion fruit, raw",
+        "condition": "fresh",
+        "note": "The source names the purple form, Passiflora edulis f. edulis. The Peruvian tables list maracuyá only as juice (C 43) and in processed drinks."
+      },
+      "composition": {
+        "source": "usda-sr-legacy-2018",
+        "source_record": "FDC ID 169108 (SR Legacy NDB 09231), 'Passion-fruit, (granadilla), purple, raw'",
+        "match": "direct",
+        "values": {
+          "energy": {
+            "value": 97,
+            "verification": "verified"
+          },
+          "water": {
+            "value": 72.93,
+            "verification": "verified"
+          },
+          "protein": {
+            "value": 2.2,
+            "verification": "verified"
+          },
+          "fat": {
+            "value": 0.7,
+            "verification": "verified"
+          },
+          "carbohydrate_total": {
+            "value": 23.38,
+            "verification": "verified"
+          },
+          "fibre": {
+            "value": 10.4,
+            "verification": "verified"
+          },
+          "ash": {
+            "value": 0.8,
+            "verification": "verified"
+          },
+          "calcium": {
+            "value": 12,
+            "verification": "verified"
+          },
+          "iron": {
+            "value": 1.6,
+            "verification": "verified"
+          },
+          "zinc": {
+            "value": 0.1,
+            "verification": "verified"
+          },
+          "vitamin_c": {
+            "value": 30.0,
+            "verification": "verified"
+          }
+        }
+      },
+      "notes": [],
+      "flags": []
+    },
+    {
+      "id": "pineapple",
+      "names": {
+        "common": "Pineapple",
+        "es": "Piña",
+        "alternative": [
+          "piña"
+        ]
+      },
+      "taxon": {
+        "genus": "Ananas",
+        "species": "comosus",
+        "authority": "(L.) Merr.",
+        "family": "Bromeliaceae"
+      },
+      "crop_group": "fruit",
+      "region": "amazonia",
+      "edible_part": "fruit",
+      "food": {
+        "description": "Fruit, fresh",
+        "condition": "fresh",
+        "note": "The same tables also list the Golden (C 164), Hawaiian (C 165) and Selva (C 166) varieties."
+      },
+      "composition": {
+        "source": "ins-2023-tpca",
+        "source_record": "C 69, 'Piña'",
+        "match": "direct",
+        "values": {
+          "energy": {
+            "value": 33,
+            "verification": "verified"
+          },
+          "water": {
+            "value": 89.3,
+            "verification": "verified"
+          },
+          "protein": {
+            "value": 0.4,
+            "verification": "verified"
+          },
+          "fat": {
+            "value": 0.2,
+            "verification": "verified"
+          },
+          "carbohydrate_total": {
+            "value": 9.8,
+            "verification": "verified"
+          },
+          "fibre": {
+            "value": 1.4,
+            "verification": "verified"
+          },
+          "ash": {
+            "value": 0.3,
+            "verification": "verified"
+          },
+          "calcium": {
+            "value": 10,
+            "verification": "verified"
+          },
+          "iron": {
+            "value": 0.4,
+            "verification": "verified"
+          },
+          "zinc": {
+            "value": 0.1,
+            "verification": "verified"
+          },
+          "vitamin_c": {
+            "value": 19.9,
+            "verification": "verified"
+          }
+        }
+      },
+      "notes": [],
+      "flags": []
+    },
+    {
+      "id": "guava",
+      "names": {
+        "common": "Guava",
+        "es": "Guayaba",
+        "alternative": [
+          "guayaba"
+        ]
+      },
+      "taxon": {
+        "genus": "Psidium",
+        "species": "guajava",
+        "authority": "L.",
+        "family": "Myrtaceae"
+      },
+      "crop_group": "fruit",
+      "region": "amazonia",
+      "edible_part": "fruit",
+      "food": {
+        "description": "Fruit, fresh",
+        "condition": "fresh",
+        "note": "The same tables also list yellow guava with skin (C 24), pink guava (C 25) and green guava (C 26)."
+      },
+      "composition": {
+        "source": "ins-2023-tpca",
+        "source_record": "C 23, 'Guayaba'",
+        "match": "direct",
+        "values": {
+          "energy": {
+            "value": 37,
+            "verification": "verified"
+          },
+          "water": {
+            "value": 83.9,
+            "verification": "verified"
+          },
+          "protein": {
+            "value": 0.5,
+            "verification": "verified"
+          },
+          "fat": {
+            "value": 0.1,
+            "verification": "verified"
+          },
+          "carbohydrate_total": {
+            "value": 14.9,
+            "verification": "verified"
+          },
+          "fibre": {
+            "value": 5.4,
+            "verification": "verified"
+          },
+          "ash": {
+            "value": 0.6,
+            "verification": "verified"
+          },
+          "calcium": {
+            "value": 18,
+            "verification": "verified"
+          },
+          "iron": {
+            "value": 0.3,
+            "verification": "verified"
+          },
+          "zinc": {
+            "value": 0.23,
+            "verification": "verified"
+          },
+          "vitamin_c": {
+            "value": 60,
+            "verification": "verified"
+          }
+        }
+      },
+      "notes": [],
+      "flags": [],
+      "image": {
+        "file": "assets/img/crops/guava.webp",
+        "alt": "Whole guavas in a basket, four of them cut in half to show the pink flesh",
+        "width": 720,
+        "height": 540,
+        "credit": {
+          "title": "File:Guava ID.jpg",
+          "author": "Sakurai Midori",
+          "licence": "CC BY-SA 2.0 JP",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Guava_ID.jpg",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/jp/"
+        }
+      }
+    },
+    {
+      "id": "cashew-apple",
+      "names": {
+        "common": "Cashew apple",
+        "es": "Marañón",
+        "alternative": [
+          "marañón"
+        ]
+      },
+      "taxon": {
+        "genus": "Anacardium",
+        "species": "occidentale",
+        "authority": "L.",
+        "family": "Anacardiaceae"
+      },
+      "crop_group": "fruit",
+      "region": "amazonia",
+      "edible_part": "fruit",
+      "food": {
+        "description": "Cashew apple, fresh",
+        "condition": "fresh",
+        "note": "The cashew apple is the swollen stalk that bears the cashew nut; the nut is not part of this food."
+      },
+      "composition": {
+        "source": "ins-2023-tpca",
+        "source_record": "C 44, 'Marañón'",
+        "match": "direct",
+        "values": {
+          "energy": {
+            "value": 35,
+            "verification": "verified"
+          },
+          "water": {
+            "value": 87.9,
+            "verification": "verified"
+          },
+          "protein": {
+            "value": 0.8,
+            "verification": "verified"
+          },
+          "fat": {
+            "value": 0.5,
+            "verification": "verified"
+          },
+          "carbohydrate_total": {
+            "value": 10.5,
+            "verification": "verified"
+          },
+          "fibre": {
+            "value": 2.7,
+            "verification": "verified"
+          },
+          "ash": {
+            "value": 0.3,
+            "verification": "verified"
+          },
+          "calcium": {
+            "value": 8,
+            "verification": "verified"
+          },
+          "iron": {
+            "value": 3,
+            "verification": "verified"
+          },
+          "vitamin_c": {
+            "value": 108,
+            "verification": "verified"
+          }
+        }
+      },
+      "notes": [],
+      "flags": [],
+      "image": {
+        "file": "assets/img/crops/cashew-apple.webp",
+        "alt": "Two ripe cashew apples hanging from a branch, each with its nut below",
+        "width": 720,
+        "height": 482,
+        "credit": {
+          "title": "File:Cashew apple with nut - Caju.jpg",
+          "author": "Ben Tavener",
+          "licence": "CC BY 2.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Cashew_apple_with_nut_-_Caju.jpg",
+          "licence_url": "https://creativecommons.org/licenses/by/2.0/"
+        }
+      }
+    },
+    {
       "id": "tuna",
       "names": {
         "common": "Prickly pear",
@@ -3283,6 +4876,7 @@
         "family": "Cactaceae"
       },
       "crop_group": "fruit",
+      "region": "andes",
       "edible_part": "fruit",
       "food": {
         "description": "Fruit pulp, fresh",
@@ -3371,6 +4965,7 @@
         "family": "Fabaceae"
       },
       "crop_group": "fruit",
+      "region": "andes",
       "edible_part": "fruit",
       "food": {
         "description": "Sweet pulp around the seeds, fresh",
@@ -3451,6 +5046,7 @@
         "family": "Rosaceae"
       },
       "crop_group": "fruit",
+      "region": "andes",
       "edible_part": "fruit",
       "food": {
         "description": "Fruit, fresh",
@@ -3544,6 +5140,7 @@
         "family": "Adoxaceae"
       },
       "crop_group": "fruit",
+      "region": "andes",
       "edible_part": "fruit",
       "food": {
         "description": "Elderberries, raw",
@@ -3639,6 +5236,7 @@
         "infraspecific": "var. pendulum"
       },
       "crop_group": "vegetable",
+      "region": "andes",
       "edible_part": "fruit",
       "food": {
         "description": "Fruit (pod), fresh",
@@ -3719,6 +5317,7 @@
         "family": "Solanaceae"
       },
       "crop_group": "vegetable",
+      "region": "andes",
       "edible_part": "fruit",
       "food": {
         "description": "Fruit (pod), fresh",
@@ -3801,6 +5400,7 @@
         "note": "A cyanobacterium, not a plant, so APG IV does not apply. It is collected from the wild rather than cultivated."
       },
       "crop_group": "cyanobacterium",
+      "region": "andes",
       "edible_part": "colony",
       "food": {
         "description": "Colonies, dried",

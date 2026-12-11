@@ -27,13 +27,13 @@ export const LANGUAGE_NAMES = Object.freeze({ en: "English", es: "Español" });
 const EN = {
   "meta.title": "Andean Crops Nutrient Composition Explorer",
   "meta.description":
-    "Proximate composition, energy, selected minerals and vitamin C of Andean crops, with food state, source and verification status for every value.",
+    "Proximate composition, energy, selected minerals and vitamin C of Andean crops and Amazonian foods eaten in Bolivia, with food state, source and verification status for every value.",
   "skip.results": "Skip to results",
   "lang.label": "Language",
   "header.eyebrow": "Food composition · Open data",
   "header.title": "Andean Crops Nutrient Composition Explorer",
   "header.lede":
-    "Proximate composition, energy, selected minerals and vitamin C of Andean crops. Each value shows the state of the food, its source and how far it has been verified.",
+    "Proximate composition, energy, selected minerals and vitamin C of Andean crops and of Amazonian foods eaten in Bolivia. Each value shows the state of the food, its source and how far it has been verified.",
   "summary.label": "Dataset summary",
   "summary.crops": "Crops",
   "summary.withData": "With composition data",
@@ -43,6 +43,7 @@ const EN = {
   "controls.search": "Search",
   "controls.searchPlaceholder": "Name, species, family or compound",
   "controls.group": "Crop group",
+  "controls.region": "Region",
   "controls.sort": "Sort by",
   "controls.basis": "Express values",
   "controls.view": "View",
@@ -99,6 +100,9 @@ const EN = {
   "group.fruit": "Fruit",
   "group.vegetable": "Vegetable or condiment",
   "group.cyanobacterium": "Cyanobacterium (wild-harvested)",
+  "region.all": "All regions",
+  "region.andes": "Andes",
+  "region.amazonia": "Amazonia",
 
   "condition.dry": "Dry",
   "condition.dried": "Dried",
@@ -200,13 +204,13 @@ const EN = {
 const ES = {
   "meta.title": "Explorador de la composición nutricional de cultivos andinos",
   "meta.description":
-    "Composición proximal, energía, minerales seleccionados y vitamina C de cultivos andinos, con el estado del alimento, la fuente y el nivel de verificación de cada valor.",
+    "Composición proximal, energía, minerales seleccionados y vitamina C de cultivos andinos y de alimentos amazónicos consumidos en Bolivia, con el estado del alimento, la fuente y el nivel de verificación de cada valor.",
   "skip.results": "Ir a los resultados",
   "lang.label": "Idioma",
   "header.eyebrow": "Composición de alimentos · Datos abiertos",
   "header.title": "Explorador de la composición nutricional de cultivos andinos",
   "header.lede":
-    "Composición proximal, energía, minerales seleccionados y vitamina C de cultivos andinos. Cada valor indica el estado del alimento, su fuente y hasta qué punto se ha verificado.",
+    "Composición proximal, energía, minerales seleccionados y vitamina C de cultivos andinos y de alimentos amazónicos consumidos en Bolivia. Cada valor indica el estado del alimento, su fuente y hasta qué punto se ha verificado.",
   "summary.label": "Resumen del conjunto de datos",
   "summary.crops": "Cultivos",
   "summary.withData": "Con datos de composición",
@@ -216,6 +220,7 @@ const ES = {
   "controls.search": "Buscar",
   "controls.searchPlaceholder": "Nombre, especie, familia o compuesto",
   "controls.group": "Grupo de cultivo",
+  "controls.region": "Región",
   "controls.sort": "Ordenar por",
   "controls.basis": "Expresar los valores",
   "controls.view": "Vista",
@@ -272,6 +277,9 @@ const ES = {
   "group.fruit": "Fruta",
   "group.vegetable": "Hortaliza o condimento",
   "group.cyanobacterium": "Cianobacteria (de recolección silvestre)",
+  "region.all": "Todas las regiones",
+  "region.andes": "Andes",
+  "region.amazonia": "Amazonía",
 
   "condition.dry": "Seco",
   "condition.dried": "Deshidratado",

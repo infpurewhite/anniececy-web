@@ -20,6 +20,9 @@ export const CROP_GROUPS = Object.freeze([
   "cyanobacterium",
 ]);
 
+/** Natural regions in display order. Labels are in the i18n catalogue ("region.<code>"). */
+export const REGIONS = Object.freeze(["andes", "amazonia"]);
+
 /** Food conditions. Labels are in the i18n catalogue ("condition.<code>"). */
 export const CONDITIONS = Object.freeze(["dry", "dried", "fresh", "cooked"]);
 
@@ -44,6 +47,7 @@ export const SORT_OPTIONS = Object.freeze({
 export const DEFAULT_STATE = Object.freeze({
   query: "",
   group: "all",
+  region: "all",
   basis: BASES.AS_DESCRIBED,
   sort: "name",
   view: "cards",
@@ -81,8 +85,8 @@ export function scientificName(crop) {
 
 /**
  * Concatenate the searchable fields of a crop record: names in every
- * language, taxonomy, the crop-group label in every interface language, and
- * the note text both as curated and as translated for the interface.
+ * language, taxonomy, the crop-group and region labels in every interface
+ * language, and the note text both as curated and as translated for the interface.
  *
  * @param {object} crop Crop record.
  * @param {(text: string) => string} [translate] Translator for dataset text.
@@ -99,6 +103,7 @@ export function searchableText(crop, translate = (text) => text) {
       crop.taxon.family,
       crop.crop_group,
       ...Object.values(MESSAGES).map((messages) => messages[`group.${crop.crop_group}`]),
+      ...Object.values(MESSAGES).map((messages) => messages[`region.${crop.region}`]),
       crop.edible_part,
       ...crop.notes.flatMap((note) => [note.text, translate(note.text)]),
     ].join(" "),
@@ -117,19 +122,24 @@ export function hasIdentifiedSource(crop) {
 }
 
 /**
- * Filter crops by free-text query, crop group and source status.
+ * Filter crops by free-text query, crop group, region and source status.
  * All query terms must match (logical AND).
  *
  * @param {object[]} crops Crop records.
- * @param {{query?: string, group?: string, sourcedOnly?: boolean}} criteria Filter criteria.
+ * @param {{query?: string, group?: string, region?: string, sourcedOnly?: boolean}} criteria Filter criteria.
  * @param {{translate?: (text: string) => string}} [options] Translator for dataset text, so
  *   that searches in the interface language match translated notes.
  * @returns {object[]} New array.
  */
-export function filterCrops(crops, { query = "", group = "all", sourcedOnly = false } = {}, { translate } = {}) {
+export function filterCrops(
+  crops,
+  { query = "", group = "all", region = "all", sourcedOnly = false } = {},
+  { translate } = {},
+) {
   const terms = normaliseText(query).split(/\s+/).filter(Boolean);
   return crops.filter((crop) => {
     if (group !== "all" && crop.crop_group !== group) return false;
+    if (region !== "all" && crop.region !== region) return false;
     if (sourcedOnly && !hasIdentifiedSource(crop)) return false;
     if (terms.length === 0) return true;
     const haystack = searchableText(crop, translate);
@@ -184,9 +194,10 @@ export function distinctConditions(crops) {
  *
  * @param {URLSearchParams} params URL search parameters.
  * @param {string[]} groups Valid crop-group codes.
+ * @param {readonly string[]} [regions] Valid region codes.
  * @returns {typeof DEFAULT_STATE}
  */
-export function parseState(params, groups) {
+export function parseState(params, groups, regions = REGIONS) {
   const pick = (key, valid) => {
     const value = params.get(key);
     return value !== null && valid(value) ? value : DEFAULT_STATE[key];
@@ -194,6 +205,7 @@ export function parseState(params, groups) {
   return {
     query: (params.get("q") ?? DEFAULT_STATE.query).slice(0, MAX_QUERY_LENGTH),
     group: pick("group", (v) => v === "all" || groups.includes(v)),
+    region: pick("region", (v) => v === "all" || regions.includes(v)),
     basis: pick("basis", (v) => Object.values(BASES).includes(v)),
     sort: pick("sort", (v) => Object.hasOwn(SORT_OPTIONS, v)),
     view: pick("view", (v) => VIEWS.has(v)),
@@ -210,7 +222,7 @@ export function parseState(params, groups) {
 export function serialiseState(state) {
   const params = new URLSearchParams();
   if (state.query) params.set("q", state.query);
-  for (const key of ["group", "basis", "sort", "view"]) {
+  for (const key of ["group", "region", "basis", "sort", "view"]) {
     if (state[key] !== DEFAULT_STATE[key]) params.set(key, state[key]);
   }
   if (state.sourcedOnly) params.set("sourced", "1");
