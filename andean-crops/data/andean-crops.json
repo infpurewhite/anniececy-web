@@ -2,7 +2,7 @@
   "$schema": "./andean-crops.schema.json",
   "metadata": {
     "title": "Andean crops nutrient composition dataset",
-    "version": "0.13.0",
+    "version": "0.14.0",
     "date": "2026-12-11",
     "description": "Proximate composition, energy, selected minerals and vitamin C of Andean crops and of Amazonian foods eaten in Bolivia, with per-value provenance and verification status.",
     "basis": "All values are per 100 g edible portion of the food in the state described for each crop (for example dry seed, dried hypocotyl, fresh tuber or fresh fruit). Values are not comparable across these states without conversion.",
@@ -2880,6 +2880,99 @@
       }
     },
     {
+      "id": "broad-bean",
+      "names": {
+        "common": "Broad bean",
+        "es": "Haba",
+        "alternative_en": [
+          "faba bean"
+        ],
+        "alternative": [
+          "haba"
+        ]
+      },
+      "taxon": {
+        "genus": "Vicia",
+        "species": "faba",
+        "authority": "L.",
+        "family": "Fabaceae",
+        "note": "An Old World crop introduced to the Andes after 1492; included at the maintainer's request as an important crop of the Bolivian Yungas and inter-Andean valleys (scope decision of version 0.14.0)."
+      },
+      "crop_group": "grain_legume",
+      "region": "andes",
+      "edible_part": "seed",
+      "food": {
+        "description": "Seed, dry, without seed coat",
+        "condition": "dry",
+        "note": "The same tables also list fresh broad beans (T 47), dry seeds with seed coat (T 48), cooked dry seeds (T 50) and broad-bean flour (T 51)."
+      },
+      "composition": {
+        "source": "ins-2023-tpca",
+        "source_record": "T 49, 'Habas secas sin cáscara'",
+        "match": "direct",
+        "values": {
+          "energy": {
+            "value": 233,
+            "verification": "verified"
+          },
+          "water": {
+            "value": 13.6,
+            "verification": "verified"
+          },
+          "protein": {
+            "value": 25.9,
+            "verification": "verified"
+          },
+          "fat": {
+            "value": 2.4,
+            "verification": "verified"
+          },
+          "carbohydrate_total": {
+            "value": 55.3,
+            "verification": "verified"
+          },
+          "fibre": {
+            "value": 25,
+            "verification": "verified"
+          },
+          "ash": {
+            "value": 2.8,
+            "verification": "verified"
+          },
+          "calcium": {
+            "value": 48,
+            "verification": "verified"
+          },
+          "iron": {
+            "value": 8,
+            "verification": "verified"
+          },
+          "zinc": {
+            "value": 3.14,
+            "verification": "verified"
+          },
+          "vitamin_c": {
+            "value": 2.4,
+            "verification": "verified"
+          }
+        }
+      },
+      "notes": [],
+      "flags": [],
+      "image": {
+        "file": "assets/img/crops/broad-bean.webp",
+        "alt": "Dry broad-bean seeds with their reddish-brown seed coats; the record describes seeds without the coat",
+        "width": 720,
+        "height": 540,
+        "credit": {
+          "title": "File:Vicia faba seeds 20101107.jpg",
+          "author": "Batholith",
+          "licence": "Public domain",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Vicia_faba_seeds_20101107.jpg"
+        }
+      }
+    },
+    {
       "id": "sacha-inchi",
       "names": {
         "common": "Sacha inchi",
@@ -5345,6 +5438,366 @@
           "licence": "CC BY 2.0",
           "source_url": "https://commons.wikimedia.org/wiki/File:Sambucus_peruviana_of_the_Adoxaceae_%288429008178%29.jpg",
           "licence_url": "https://creativecommons.org/licenses/by/2.0/"
+        }
+      }
+    },
+    {
+      "id": "mandarin",
+      "names": {
+        "common": "Mandarin",
+        "es": "Mandarina",
+        "alternative": [
+          "mandarina"
+        ]
+      },
+      "taxon": {
+        "genus": "Citrus",
+        "species": "reticulata",
+        "authority": "Blanco",
+        "family": "Rutaceae",
+        "note": "An Asian crop introduced to South America after 1492; included at the maintainer's request as an important crop of the Bolivian Yungas and inter-Andean valleys (scope decision of version 0.14.0)."
+      },
+      "crop_group": "fruit",
+      "region": "andes",
+      "edible_part": "fruit",
+      "food": {
+        "description": "Fruit, fresh",
+        "condition": "fresh"
+      },
+      "composition": {
+        "source": "ins-2023-tpca",
+        "source_record": "C 40, 'Mandarina'",
+        "match": "direct",
+        "values": {
+          "energy": {
+            "value": 29,
+            "verification": "verified"
+          },
+          "water": {
+            "value": 90.1,
+            "verification": "verified"
+          },
+          "protein": {
+            "value": 0.6,
+            "verification": "verified"
+          },
+          "fat": {
+            "value": 0.3,
+            "verification": "verified"
+          },
+          "carbohydrate_total": {
+            "value": 8.6,
+            "verification": "verified"
+          },
+          "fibre": {
+            "value": 1.8,
+            "verification": "verified"
+          },
+          "ash": {
+            "value": 0.4,
+            "verification": "verified"
+          },
+          "calcium": {
+            "value": 19,
+            "verification": "verified"
+          },
+          "iron": {
+            "value": 0.3,
+            "verification": "verified"
+          },
+          "zinc": {
+            "value": 0.07,
+            "verification": "verified"
+          },
+          "vitamin_c": {
+            "value": 48.7,
+            "verification": "verified"
+          }
+        }
+      },
+      "notes": [],
+      "flags": [],
+      "image": {
+        "file": "assets/img/crops/mandarin.webp",
+        "alt": "A whole mandarin, a halved mandarin and a peeled segment",
+        "width": 720,
+        "height": 480,
+        "credit": {
+          "title": "File:Mandarins - whole and halved.jpg",
+          "author": "Ivar Leidus",
+          "licence": "CC BY-SA 4.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Mandarins_-_whole_and_halved.jpg",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      }
+    },
+    {
+      "id": "orange",
+      "names": {
+        "common": "Sweet orange",
+        "es": "Naranja",
+        "alternative_en": [
+          "orange"
+        ],
+        "alternative": [
+          "naranja"
+        ]
+      },
+      "taxon": {
+        "genus": "Citrus",
+        "species": "sinensis",
+        "authority": "(L.) Osbeck",
+        "family": "Rutaceae",
+        "note": "Of hybrid origin and also written Citrus × sinensis. An Asian crop introduced to South America after 1492; included at the maintainer's request as an important crop of the Bolivian Yungas and inter-Andean valleys (scope decision of version 0.14.0)."
+      },
+      "crop_group": "fruit",
+      "region": "andes",
+      "edible_part": "fruit",
+      "food": {
+        "description": "Fruit, fresh",
+        "condition": "fresh"
+      },
+      "composition": {
+        "source": "ins-2023-tpca",
+        "source_record": "C 48, 'Naranja'",
+        "match": "direct",
+        "values": {
+          "energy": {
+            "value": 31,
+            "verification": "verified"
+          },
+          "water": {
+            "value": 88.5,
+            "verification": "verified"
+          },
+          "protein": {
+            "value": 0.6,
+            "verification": "verified"
+          },
+          "fat": {
+            "value": 0.2,
+            "verification": "verified"
+          },
+          "carbohydrate_total": {
+            "value": 10.1,
+            "verification": "verified"
+          },
+          "fibre": {
+            "value": 2.4,
+            "verification": "verified"
+          },
+          "ash": {
+            "value": 0.6,
+            "verification": "verified"
+          },
+          "calcium": {
+            "value": 23,
+            "verification": "verified"
+          },
+          "iron": {
+            "value": 0.2,
+            "verification": "verified"
+          },
+          "zinc": {
+            "value": 0.07,
+            "verification": "verified"
+          },
+          "vitamin_c": {
+            "value": 92.3,
+            "verification": "verified"
+          }
+        }
+      },
+      "notes": [],
+      "flags": [],
+      "image": {
+        "file": "assets/img/crops/orange.webp",
+        "alt": "A whole orange, a halved orange and a peeled segment",
+        "width": 720,
+        "height": 480,
+        "credit": {
+          "title": "File:Oranges - whole-halved-segment.jpg",
+          "author": "Ivar Leidus",
+          "licence": "CC BY-SA 4.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Oranges_-_whole-halved-segment.jpg",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      }
+    },
+    {
+      "id": "avocado",
+      "names": {
+        "common": "Avocado",
+        "es": "Palta",
+        "alternative": [
+          "palta"
+        ]
+      },
+      "taxon": {
+        "genus": "Persea",
+        "species": "americana",
+        "authority": "Mill.",
+        "family": "Lauraceae",
+        "note": "Domesticated in Mesoamerica, not in the Andes; included at the maintainer's request as an important crop of the Bolivian Yungas and inter-Andean valleys (scope decision of version 0.14.0)."
+      },
+      "crop_group": "fruit",
+      "region": "andes",
+      "edible_part": "fruit",
+      "food": {
+        "description": "Fruit, fresh",
+        "condition": "fresh",
+        "note": "The same tables also list the Fuerte (C 131), Hass (C 161) and cocktail (C 160, 'Palta dedo o cocktail') avocados."
+      },
+      "composition": {
+        "source": "ins-2023-tpca",
+        "source_record": "C 55, 'Palta'",
+        "match": "direct",
+        "values": {
+          "energy": {
+            "value": 130,
+            "verification": "verified"
+          },
+          "water": {
+            "value": 79.2,
+            "verification": "verified"
+          },
+          "protein": {
+            "value": 1.7,
+            "verification": "verified"
+          },
+          "fat": {
+            "value": 12.5,
+            "verification": "verified"
+          },
+          "carbohydrate_total": {
+            "value": 5.6,
+            "verification": "verified"
+          },
+          "ash": {
+            "value": 1,
+            "verification": "verified"
+          },
+          "calcium": {
+            "value": 30,
+            "verification": "verified"
+          },
+          "iron": {
+            "value": 0.6,
+            "verification": "verified"
+          },
+          "zinc": {
+            "value": 0.64,
+            "verification": "verified"
+          },
+          "vitamin_c": {
+            "value": 6.8,
+            "verification": "verified"
+          }
+        }
+      },
+      "notes": [],
+      "flags": [],
+      "image": {
+        "file": "assets/img/crops/avocado.webp",
+        "alt": "Two ripe dark-skinned avocados hanging on the tree",
+        "width": 720,
+        "height": 900,
+        "credit": {
+          "title": "File:Persea americana fruit 2.JPG",
+          "author": "B.navez",
+          "licence": "CC BY-SA 3.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Persea_americana_fruit_2.JPG",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+        }
+      }
+    },
+    {
+      "id": "papaya",
+      "names": {
+        "common": "Papaya",
+        "es": "Papaya",
+        "alternative": [
+          "papaya"
+        ]
+      },
+      "taxon": {
+        "genus": "Carica",
+        "species": "papaya",
+        "authority": "L.",
+        "family": "Caricaceae",
+        "note": "Domesticated in Mesoamerica, not in the Andes; included at the maintainer's request as an important crop of the Bolivian Yungas and inter-Andean valleys (scope decision of version 0.14.0)."
+      },
+      "crop_group": "fruit",
+      "region": "andes",
+      "edible_part": "fruit",
+      "food": {
+        "description": "Fruit, fresh",
+        "condition": "fresh"
+      },
+      "composition": {
+        "source": "ins-2023-tpca",
+        "source_record": "C 59, 'Papaya'",
+        "match": "direct",
+        "values": {
+          "energy": {
+            "value": 25,
+            "verification": "verified"
+          },
+          "water": {
+            "value": 90.8,
+            "verification": "verified"
+          },
+          "protein": {
+            "value": 0.4,
+            "verification": "verified"
+          },
+          "fat": {
+            "value": 0.1,
+            "verification": "verified"
+          },
+          "carbohydrate_total": {
+            "value": 8.2,
+            "verification": "verified"
+          },
+          "fibre": {
+            "value": 1.8,
+            "verification": "verified"
+          },
+          "ash": {
+            "value": 0.5,
+            "verification": "verified"
+          },
+          "calcium": {
+            "value": 23,
+            "verification": "verified"
+          },
+          "iron": {
+            "value": 0.3,
+            "verification": "verified"
+          },
+          "zinc": {
+            "value": 0.07,
+            "verification": "verified"
+          },
+          "vitamin_c": {
+            "value": 47.7,
+            "verification": "verified"
+          }
+        }
+      },
+      "notes": [],
+      "flags": [],
+      "image": {
+        "file": "assets/img/crops/papaya.webp",
+        "alt": "A papaya cut lengthwise, showing orange flesh and black seeds",
+        "width": 720,
+        "height": 480,
+        "credit": {
+          "title": "File:Papaya - longitudinal section.jpg",
+          "author": "Ivar Leidus",
+          "licence": "CC BY-SA 4.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Papaya_-_longitudinal_section.jpg",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/"
         }
       }
     },
