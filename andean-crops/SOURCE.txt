@@ -1,4 +1,4 @@
 Andean Crops Nutrient Composition Explorer
-Copied from https://github.com/infpurewhite/andean-crops at commit 5f2c434 on 2026-12-11.
+Copied from https://github.com/infpurewhite/andean-crops at commit 0b5c071 on 2026-12-11.
 Do not edit these files here: change the source repository, then copy again with
   npm run site:copy -- <this directory>

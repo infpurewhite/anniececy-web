@@ -2,7 +2,7 @@
   "$schema": "./andean-crops.schema.json",
   "metadata": {
     "title": "Andean crops nutrient composition dataset",
-    "version": "0.10.0",
+    "version": "0.11.0",
     "date": "2026-12-11",
     "description": "Proximate composition, energy, selected minerals and vitamin C of Andean crops and of Amazonian foods eaten in Bolivia, with per-value provenance and verification status.",
     "basis": "All values are per 100 g edible portion of the food in the state described for each crop (for example dry seed, dried hypocotyl, fresh tuber or fresh fruit). Values are not comparable across these states without conversion.",
@@ -2499,7 +2499,20 @@
         }
       },
       "notes": [],
-      "flags": []
+      "flags": [],
+      "image": {
+        "file": "assets/img/crops/sweet-potato.webp",
+        "alt": "Sweet potato roots with pale pink and purple skins",
+        "width": 720,
+        "height": 539,
+        "credit": {
+          "title": "File:Ipomoea batatas - Tubers.jpg",
+          "author": "Filo gèn'",
+          "licence": "CC BY-SA 4.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Ipomoea_batatas_-_Tubers.jpg",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      }
     },
     {
       "id": "lima-bean",
@@ -2761,7 +2774,20 @@
         }
       },
       "notes": [],
-      "flags": []
+      "flags": [],
+      "image": {
+        "file": "assets/img/crops/nuna.webp",
+        "alt": "Ñuña (popping bean) seeds of several colours and patterns",
+        "width": 720,
+        "height": 540,
+        "credit": {
+          "title": "File:Popping beans (Phaseolus vulgaris).jpg",
+          "author": "Crops for the Future",
+          "licence": "CC BY-SA 3.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Popping_beans_(Phaseolus_vulgaris).jpg",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+        }
+      }
     },
     {
       "id": "peanut",
@@ -2936,7 +2962,20 @@
           "checked": true
         }
       ],
-      "flags": []
+      "flags": [],
+      "image": {
+        "file": "assets/img/crops/sacha-inchi.webp",
+        "alt": "Sacha inchi fruits, green, cut open and dried, with the seeds visible in the open capsules",
+        "width": 720,
+        "height": 960,
+        "credit": {
+          "title": "File:Plukenetia volubilis (Sacha Inchi) Euphorbiaceae Peru.png",
+          "author": "Michael Hermann",
+          "licence": "CC BY-SA 3.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Plukenetia_volubilis_(Sacha_Inchi)_Euphorbiaceae_Peru.png",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+        }
+      }
     },
     {
       "id": "brazil-nut",
@@ -3386,7 +3425,20 @@
         }
       },
       "notes": [],
-      "flags": []
+      "flags": [],
+      "image": {
+        "file": "assets/img/crops/soursop.webp",
+        "alt": "A soursop fruit with soft spines on the tree",
+        "width": 720,
+        "height": 480,
+        "credit": {
+          "title": "File:Annona muricata in Ste-Anne Guadeloupe (3).jpg",
+          "author": "Tournasol7",
+          "licence": "CC BY 4.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Annona_muricata_in_Ste-Anne_Guadeloupe_(3).jpg",
+          "licence_url": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      }
     },
     {
       "id": "lucuma",
@@ -3976,7 +4028,20 @@
           "checked": false
         }
       ],
-      "flags": []
+      "flags": [],
+      "image": {
+        "file": "assets/img/crops/camu-camu.webp",
+        "alt": "Ripe purplish-red camu-camu fruits on the shrub",
+        "width": 720,
+        "height": 1280,
+        "credit": {
+          "title": "File:Fruto de Myrciaria dubia.jpg",
+          "author": "Túllio F",
+          "licence": "CC BY-SA 4.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Fruto_de_Myrciaria_dubia.jpg",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      }
     },
     {
       "id": "aguaje",
@@ -4457,7 +4522,20 @@
         }
       },
       "notes": [],
-      "flags": []
+      "flags": [],
+      "image": {
+        "file": "assets/img/crops/caimito.webp",
+        "alt": "Ripe yellow caimito fruits on the tree",
+        "width": 720,
+        "height": 540,
+        "credit": {
+          "title": "File:Starr-140925-2018-Pouteria caimito-fruit-Pali o Waipio Huelo-Maui (24616024964).jpg",
+          "author": "Forest and Kim Starr",
+          "licence": "CC BY 3.0 US",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Starr-140925-2018-Pouteria_caimito-fruit-Pali_o_Waipio_Huelo-Maui_(24616024964).jpg",
+          "licence_url": "https://creativecommons.org/licenses/by/3.0/us/"
+        }
+      }
     },
     {
       "id": "huito",
@@ -4525,7 +4603,20 @@
         }
       },
       "notes": [],
-      "flags": []
+      "flags": [],
+      "image": {
+        "file": "assets/img/crops/huito.webp",
+        "alt": "A brown-skinned huito fruit on the tree",
+        "width": 720,
+        "height": 540,
+        "credit": {
+          "title": "File:Flickr - João de Deus Medeiros - Genipa americana.jpg",
+          "author": "João Medeiros",
+          "licence": "CC BY 2.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Flickr_-_Jo%C3%A3o_de_Deus_Medeiros_-_Genipa_americana.jpg",
+          "licence_url": "https://creativecommons.org/licenses/by/2.0/"
+        }
+      }
     },
     {
       "id": "passion-fruit",
@@ -4602,7 +4693,20 @@
         }
       },
       "notes": [],
-      "flags": []
+      "flags": [],
+      "image": {
+        "file": "assets/img/crops/passion-fruit.webp",
+        "alt": "A ripe purple passion fruit with wrinkled skin",
+        "width": 720,
+        "height": 540,
+        "credit": {
+          "title": "File:Passiflora Edulis Closed Fruit.jpg",
+          "author": "Alexander Klink",
+          "licence": "CC BY 3.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Passiflora_Edulis_Closed_Fruit.jpg",
+          "licence_url": "https://creativecommons.org/licenses/by/3.0/"
+        }
+      }
     },
     {
       "id": "pineapple",
@@ -4679,7 +4783,20 @@
         }
       },
       "notes": [],
-      "flags": []
+      "flags": [],
+      "image": {
+        "file": "assets/img/crops/pineapple.webp",
+        "alt": "A developing pineapple fruit with its crown, still on the plant",
+        "width": 720,
+        "height": 700,
+        "credit": {
+          "title": "File:Ananas comosus fruit.jpg",
+          "author": "Craig Franklin",
+          "licence": "CC BY-SA 3.0 AU",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Ananas_comosus_fruit.jpg",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/au/"
+        }
+      }
     },
     {
       "id": "guava",
@@ -4944,7 +5061,20 @@
           "checked": true
         }
       ],
-      "flags": []
+      "flags": [],
+      "image": {
+        "file": "assets/img/crops/tuna.webp",
+        "alt": "Ripe orange-red prickly pears on the cactus pads",
+        "width": 720,
+        "height": 491,
+        "credit": {
+          "title": "File:Hint inciri - Indian fig - Opuntia ficus-indica 01.JPG",
+          "author": "Zeynel Cebeci",
+          "licence": "CC BY-SA 4.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Hint_inciri_-_Indian_fig_-_Opuntia_ficus-indica_01.JPG",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      }
     },
     {
       "id": "pacay",
@@ -5460,7 +5590,20 @@
           "checked": true
         }
       ],
-      "flags": []
+      "flags": [],
+      "image": {
+        "file": "assets/img/crops/cushuro.webp",
+        "alt": "Fresh cushuro colonies in a bowl at the market in Huaraz, Peru",
+        "width": 720,
+        "height": 868,
+        "credit": {
+          "title": "File:Cushuro en Huaraz.jpg",
+          "author": "Cbrescia",
+          "licence": "CC BY-SA 4.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Cushuro_en_Huaraz.jpg",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      }
     }
   ]
 }
