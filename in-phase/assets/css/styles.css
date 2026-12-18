@@ -1,57 +1,57 @@
 /* In Phase / En fase
    One stylesheet, no build step. Colours are tokens on :root with a dark set
    that follows prefers-color-scheme, or a data-theme attribute when a host sets
-   one. The palette is rose, purple and white. Phase and chart colours are
+   one. The palette is pink, purple and white. Phase and chart colours are
    checked for colour-blind separation and contrast in both themes by
    tests/palette.test.js (see README). */
 
 :root {
   color-scheme: light;
 
-  --bg: #fcf7fa;
-  --bg-tint: #f6ecf4;
+  --bg: #fdf1f6;
+  --bg-tint: #fae3ee;
   --surface: #ffffff;
-  --ink: #2a1633;
-  --ink-2: #4e3958;
-  --ink-3: #6a5573;
-  --line: #eedfea;
-  --line-strong: #d7c0d3;
+  --ink: #2e1430;
+  --ink-2: #543652;
+  --ink-3: #6f4e6b;
+  --line: #f3d7e4;
+  --line-strong: #e3b7cb;
 
-  /* Phases run rose to purple round the wheel; lightness keeps neighbours apart. */
-  --menstrual: #8b1236;
-  --follicular: #e6507d;
-  --ovulatory: #9670ee;
-  --luteal: #3b2d8e;
+  /* Phases run pink to purple round the wheel; lightness keeps neighbours apart. */
+  --menstrual: #93013e;
+  --follicular: #e34b87;
+  --ovulatory: #a35fe0;
+  --luteal: #4c2385;
   --oestrogen: #cc3770;
   --progesterone: #4746b6;
 
-  --rose: #ad2259;
+  --rose: #c2185b;
   --accent: #6a2bb0;
-  --btn-bg: #4f1f7e;
+  --btn-bg: #c8246a;
   --btn-ink: #ffffff;
-  --danger-ink: #a11d48;
-  --urgent-bg: #fce9f0;
-  --urgent-line: #ad2259;
+  --danger-ink: #a8174a;
+  --urgent-bg: #fde4ee;
+  --urgent-line: #c2185b;
 
   /* Game answers: always shown with an icon and a word as well as colour. */
   --correct: #17694f;
-  --incorrect: #a11d48;
+  --incorrect: #a8174a;
 
   /* Evidence squares: darker means stronger; dots inside give the level too. */
-  --ev-strong: #3a1f4b;
+  --ev-strong: #4a1a45;
   --ev-strong-dot: #ffffff;
-  --ev-moderate: #8d7097;
+  --ev-moderate: #a3718f;
   --ev-moderate-dot: #ffffff;
-  --ev-limited: #eddcec;
-  --ev-limited-dot: #4e3958;
+  --ev-limited: #f6dbe8;
+  --ev-limited-dot: #543652;
 
   /* "Inside your body" diagram. */
-  --tissue: #f9e2eb;
-  --tissue-line: #dca4bb;
-  --lining: #c94a74;
+  --tissue: #fbdde9;
+  --tissue-line: #e3a2bd;
+  --lining: #d0487a;
 
-  --shadow: 0 1px 2px rgba(42, 22, 51, 0.05), 0 12px 32px rgba(42, 22, 51, 0.08);
-  --shadow-lift: 0 2px 4px rgba(42, 22, 51, 0.06), 0 18px 40px rgba(42, 22, 51, 0.11);
+  --shadow: 0 1px 2px rgba(46, 20, 48, 0.05), 0 12px 32px rgba(46, 20, 48, 0.08);
+  --shadow-lift: 0 2px 4px rgba(46, 20, 48, 0.06), 0 18px 40px rgba(46, 20, 48, 0.11);
   --radius: 18px;
   --radius-sm: 12px;
 
@@ -65,43 +65,43 @@
   :root:not([data-theme="light"]) {
     color-scheme: dark;
 
-    --bg: #170f1c;
-    --bg-tint: #1d1424;
-    --surface: #24182c;
-    --ink: #f9eef6;
-    --ink-2: #dccbd9;
-    --ink-3: #b7a2b8;
-    --line: #3b2a45;
-    --line-strong: #55405f;
+    --bg: #1d0e19;
+    --bg-tint: #241220;
+    --surface: #2e1729;
+    --ink: #fff0f6;
+    --ink-2: #ecd0df;
+    --ink-3: #c9a6ba;
+    --line: #4a2840;
+    --line-strong: #673b5a;
 
-    --menstrual: #f0607a;
-    --follicular: #fed5dc;
-    --ovulatory: #d68bfb;
-    --luteal: #6766d0;
-    --oestrogen: #f27aa6;
-    --progesterone: #8f97f5;
+    --menstrual: #f2648f;
+    --follicular: #ffd1e2;
+    --ovulatory: #dd92fc;
+    --luteal: #7b5fd6;
+    --oestrogen: #ff9fc8;
+    --progesterone: #7d7fe8;
 
-    --rose: #f59bbd;
-    --accent: #d9b0f7;
-    --btn-bg: #e4c2f8;
-    --btn-ink: #24102e;
-    --danger-ink: #ff9eb9;
-    --urgent-bg: #3a1828;
-    --urgent-line: #f0607a;
+    --rose: #ff9cc6;
+    --accent: #e2b0f7;
+    --btn-bg: #f7a8cb;
+    --btn-ink: #2b0d22;
+    --danger-ink: #ff9ebd;
+    --urgent-bg: #3f1530;
+    --urgent-line: #f2648f;
 
     --correct: #6fd3b2;
-    --incorrect: #ff9eb9;
+    --incorrect: #ff9ebd;
 
-    --ev-strong: #f2e4f1;
-    --ev-strong-dot: #170f1c;
-    --ev-moderate: #9d86a8;
-    --ev-moderate-dot: #170f1c;
-    --ev-limited: #3d2a46;
-    --ev-limited-dot: #dccbd9;
+    --ev-strong: #fbe3ef;
+    --ev-strong-dot: #1d0e19;
+    --ev-moderate: #b0849f;
+    --ev-moderate-dot: #1d0e19;
+    --ev-limited: #45243c;
+    --ev-limited-dot: #ecd0df;
 
-    --tissue: #3f2434;
-    --tissue-line: #714660;
-    --lining: #c75a7d;
+    --tissue: #482238;
+    --tissue-line: #7c4566;
+    --lining: #d05a85;
 
     --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 32px rgba(0, 0, 0, 0.28);
     --shadow-lift: 0 2px 4px rgba(0, 0, 0, 0.32), 0 18px 40px rgba(0, 0, 0, 0.36);
@@ -111,43 +111,43 @@
 :root[data-theme="dark"] {
   color-scheme: dark;
 
-  --bg: #170f1c;
-  --bg-tint: #1d1424;
-  --surface: #24182c;
-  --ink: #f9eef6;
-  --ink-2: #dccbd9;
-  --ink-3: #b7a2b8;
-  --line: #3b2a45;
-  --line-strong: #55405f;
+  --bg: #1d0e19;
+  --bg-tint: #241220;
+  --surface: #2e1729;
+  --ink: #fff0f6;
+  --ink-2: #ecd0df;
+  --ink-3: #c9a6ba;
+  --line: #4a2840;
+  --line-strong: #673b5a;
 
-  --menstrual: #f0607a;
-  --follicular: #fed5dc;
-  --ovulatory: #d68bfb;
-  --luteal: #6766d0;
-  --oestrogen: #f27aa6;
-  --progesterone: #8f97f5;
+  --menstrual: #f2648f;
+  --follicular: #ffd1e2;
+  --ovulatory: #dd92fc;
+  --luteal: #7b5fd6;
+  --oestrogen: #ff9fc8;
+  --progesterone: #7d7fe8;
 
-  --rose: #f59bbd;
-  --accent: #d9b0f7;
-  --btn-bg: #e4c2f8;
-  --btn-ink: #24102e;
-  --danger-ink: #ff9eb9;
-  --urgent-bg: #3a1828;
-  --urgent-line: #f0607a;
+  --rose: #ff9cc6;
+  --accent: #e2b0f7;
+  --btn-bg: #f7a8cb;
+  --btn-ink: #2b0d22;
+  --danger-ink: #ff9ebd;
+  --urgent-bg: #3f1530;
+  --urgent-line: #f2648f;
 
   --correct: #6fd3b2;
-  --incorrect: #ff9eb9;
+  --incorrect: #ff9ebd;
 
-  --ev-strong: #f2e4f1;
-  --ev-strong-dot: #170f1c;
-  --ev-moderate: #9d86a8;
-  --ev-moderate-dot: #170f1c;
-  --ev-limited: #3d2a46;
-  --ev-limited-dot: #dccbd9;
+  --ev-strong: #fbe3ef;
+  --ev-strong-dot: #1d0e19;
+  --ev-moderate: #b0849f;
+  --ev-moderate-dot: #1d0e19;
+  --ev-limited: #45243c;
+  --ev-limited-dot: #ecd0df;
 
-  --tissue: #3f2434;
-  --tissue-line: #714660;
-  --lining: #c75a7d;
+  --tissue: #482238;
+  --tissue-line: #7c4566;
+  --lining: #d05a85;
 
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 32px rgba(0, 0, 0, 0.28);
   --shadow-lift: 0 2px 4px rgba(0, 0, 0, 0.32), 0 18px 40px rgba(0, 0, 0, 0.36);
@@ -2982,7 +2982,7 @@ thead th {
   height: min(82vh, 780px);
   min-height: 620px;
   border: 0;
-  background: #fcf7fa;
+  background: #fdf1f6;
 }
 
 .atlas-note {
