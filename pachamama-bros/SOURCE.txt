@@ -1,20 +1,24 @@
 Pachamama Explorers / Exploradores de la Pachamama
 
 Built from https://github.com/infpurewhite/pachamama-bros
-at commit cf5fc06929e2acc67d76ca5e39f5bc9b75ec1f7b (main)
-on 2026-12-18 with Node 22.23.5 and:
-  npm ci && npm run check
+at commit aece9a8deb18acefb8c175fe2a9fcb9c0c6d78ec (main)
+on 2026-12-19 with Node 22.23.5 and:
+  npm ci && ANDEAN_CROPS_DIR=<andean-crops checkout> npm run check
 then dist/ copied into pachamama-bros/. It uses relative asset paths (./),
 so it needs no base path configuration. The folder keeps its old name so
 existing links still work. Fonts (Nunito, Press Start 2P) are bundled in
 assets/, with their licences in licenses/; nothing loads from another host.
+The food-card photos in crops/ come from Wikimedia Commons through the
+andean-crops dataset (v0.14.0, commit e5a58417aef4fb47cc05cb9ecf416f324e15a7b2);
+each card, and the Field Guide's "Sources and data" section, credits the
+photographer and licence.
 
 Result of npm run check: passed (exit 0).
   typecheck: passed
-  tests:     100 tests, 99 passed, 0 failed, 1 skipped (the andean-crops
-             cross-check, which runs only when ANDEAN_CROPS_DIR is set)
-  verify:    all checks passed, 1 warning: maracuya fibre amounts are not
-             yet mapped to an andean-crops record (unsourced)
+  tests:     135 tests, 135 passed, 0 failed, 0 skipped (the andean-crops
+             cross-check ran against the checkout above)
+  verify:    all checks passed, no warnings (12 of 13 foods mapped to
+             andean-crops records; asaí has no values in the dataset yet)
   build:     passed
 
 Do not edit these files here: change the source repository, run npm run check
