@@ -329,10 +329,8 @@ svg {
 .badge {
   flex: none;
   padding: 0.05rem 0.45rem;
-  font-size: 0.7rem;
+  font-size: 0.875rem;
   font-weight: 700;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
   line-height: 1.5;
   color: var(--btn-ink);
   background: var(--btn-bg);
@@ -467,10 +465,8 @@ svg {
 }
 
 .eyebrow {
-  font-size: 0.82rem;
+  font-size: 0.875rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   color: var(--rose);
   margin-bottom: 0.9rem;
 }
@@ -703,10 +699,8 @@ input[aria-invalid="true"] {
 }
 
 .result-kicker {
-  font-size: 0.82rem;
+  font-size: 0.875rem;
   font-weight: 700;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
   color: var(--ink-3);
 }
 
@@ -722,7 +716,7 @@ input[aria-invalid="true"] {
   background: var(--surface);
   color: var(--ink);
   font: inherit;
-  font-size: 0.85rem;
+  font-size: 0.875rem;
   font-weight: 700;
   cursor: pointer;
 }
@@ -800,10 +794,8 @@ input[aria-invalid="true"] {
 }
 
 .wheel-phase {
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
   fill: var(--ink-2);
 }
 
@@ -936,7 +928,7 @@ input[aria-invalid="true"] {
 
 .scrub-hint {
   margin-top: -0.4rem;
-  font-size: 0.82rem;
+  font-size: 0.875rem;
   color: var(--ink-3);
   text-align: center;
 }
@@ -1023,10 +1015,8 @@ input[aria-invalid="true"] {
 }
 
 .pill {
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
   color: var(--ink-2);
   border: 1px solid var(--line-strong);
   border-radius: 999px;
@@ -1058,10 +1048,8 @@ input[aria-invalid="true"] {
 
 .today-title {
   font-family: var(--font-sans);
-  font-size: 0.8rem;
+  font-size: 0.875rem;
   font-weight: 700;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
   color: var(--ink-3);
   margin-top: 0.25rem;
 }
@@ -1075,7 +1063,7 @@ input[aria-invalid="true"] {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  font-size: 0.82rem;
+  font-size: 0.875rem;
   font-weight: 700;
   color: var(--ink-3);
 }
@@ -1127,7 +1115,7 @@ input[aria-invalid="true"] {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  font-size: 0.78rem;
+  font-size: 0.875rem;
   font-weight: 700;
   color: var(--ink-2);
   border: 1px solid var(--line-strong);
@@ -1322,10 +1310,8 @@ input[aria-invalid="true"] {
 }
 
 .body-label dt {
-  font-size: 0.78rem;
+  font-size: 0.875rem;
   font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
   color: var(--ink-3);
 }
 
@@ -1466,7 +1452,7 @@ input[aria-invalid="true"] {
   pointer-events: none;
   min-width: 10.5rem;
   padding: 0.55rem 0.7rem;
-  font-size: 0.85rem;
+  font-size: 0.875rem;
   background: var(--surface);
   border: 1px solid var(--line-strong);
   border-radius: 10px;
@@ -1533,9 +1519,7 @@ td {
 }
 
 thead th {
-  font-size: 0.8rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  font-size: 0.875rem;
   color: var(--ink-3);
 }
 
@@ -1799,10 +1783,8 @@ thead th {
 }
 
 .game-label {
-  font-size: 0.8rem;
+  font-size: 0.875rem;
   font-weight: 700;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
   color: var(--ink-3);
 }
 
@@ -1881,7 +1863,7 @@ thead th {
   margin-top: auto;
   padding-top: 0.75rem;
   border-top: 1px dashed var(--line-strong);
-  font-size: 0.85rem;
+  font-size: 0.875rem;
   color: var(--ink-3);
   text-align: center;
 }
@@ -1951,10 +1933,8 @@ thead th {
 }
 
 .game-evidence-label {
-  font-size: 0.78rem;
+  font-size: 0.875rem;
   font-weight: 700;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
   color: var(--ink-3);
 }
 
@@ -2054,10 +2034,8 @@ thead th {
 .game-recap-title {
   margin-top: 0.4rem;
   font-family: var(--font-sans);
-  font-size: 0.8rem;
+  font-size: 0.875rem;
   font-weight: 700;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
   color: var(--ink-3);
 }
 
@@ -2190,7 +2168,7 @@ thead th {
 
 .stat-unit {
   margin-top: 0.3rem;
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   color: var(--ink-3);
   text-align: center;
 }
@@ -2341,7 +2319,7 @@ thead th {
 .unit[data-level="limited"] b { background: var(--ev-limited-dot); }
 
 .strength-total {
-  font-size: 0.85rem;
+  font-size: 0.875rem;
   color: var(--ink-3);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
@@ -2353,7 +2331,7 @@ thead th {
   display: flex;
   flex-wrap: wrap;
   gap: 0.4rem 1.1rem;
-  font-size: 0.85rem;
+  font-size: 0.875rem;
   color: var(--ink-2);
 }
 
@@ -2462,7 +2440,7 @@ thead th {
 }
 
 .tab-days {
-  font-size: 0.85rem;
+  font-size: 0.875rem;
   color: var(--ink-3);
   font-variant-numeric: tabular-nums;
 }
@@ -2506,10 +2484,8 @@ thead th {
 }
 
 .phase-days {
-  font-size: 0.82rem;
+  font-size: 0.875rem;
   font-weight: 700;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
   color: var(--ink-2);
   margin-bottom: 0.35rem;
   font-variant-numeric: tabular-nums;
@@ -2528,10 +2504,8 @@ thead th {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  font-size: 0.78rem;
+  font-size: 0.875rem;
   font-weight: 700;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
   padding: 0.3rem 0.7rem;
   background: var(--btn-bg);
   color: var(--btn-ink);
@@ -2561,10 +2535,8 @@ thead th {
   align-items: center;
   gap: 0.5rem;
   font-family: var(--font-sans);
-  font-size: 0.8rem;
+  font-size: 0.875rem;
   font-weight: 700;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
   color: var(--ink-3);
   margin-bottom: 0.55rem;
 }
@@ -2779,10 +2751,8 @@ thead th {
 
 .source-kind {
   display: block;
-  font-size: 0.74rem;
+  font-size: 0.875rem;
   font-weight: 700;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
   color: var(--ink-3);
 }
 
@@ -3033,5 +3003,678 @@ thead th {
 
   .section {
     padding-block: 1.5rem;
+  }
+}
+
+/* ==========================================================================
+   All-ages layer
+   Built around how people take in new information: a map before the detail,
+   one idea per card, the gist first with the full text on request ("More
+   detail"), plain names next to the science names, larger type, no small
+   capitals, and large targets. "Bigger text" scales everything set in rem.
+   ========================================================================== */
+
+body {
+  font-size: 1.125rem;
+  line-height: 1.65;
+}
+
+html[data-text="large"] {
+  font-size: 120%;
+}
+
+.lead,
+.section-intro,
+.gist,
+.more-body p,
+.key-idea-text,
+.phase-tagline {
+  max-width: 68ch;
+}
+
+/* ---------- Header: text size and language ---------- */
+
+.header-tools {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-left: auto;
+}
+
+.header-tools .lang-switch {
+  margin-left: 0;
+}
+
+@media (min-width: 1100px) {
+  .header-tools {
+    margin-left: 0.5rem;
+  }
+}
+
+.lang-btn {
+  padding: 0.65rem 0.85rem;
+}
+
+.text-size {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.75rem;
+  min-width: 2.75rem;
+  justify-content: center;
+  padding: 0.3rem 0.85rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.text-size:hover {
+  border-color: var(--accent);
+}
+
+.text-size[aria-pressed="true"] {
+  background: var(--btn-bg);
+  border-color: var(--btn-bg);
+  color: var(--btn-ink);
+}
+
+.text-size-mark {
+  font-family: var(--font-serif);
+  font-size: 0.9rem;
+  letter-spacing: 0.02em;
+}
+
+.text-size-mark span {
+  font-size: 1.35em;
+}
+
+@media (max-width: 620px) {
+  .text-size {
+    padding-inline: 0.6rem;
+  }
+
+  .text-size-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+/* ---------- Hero: promise, two actions and the map ---------- */
+
+.hero-stack {
+  display: grid;
+  gap: clamp(2rem, 5vw, 3rem);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.9rem 1.2rem;
+  margin-top: 1.6rem;
+}
+
+.hero-actions .game-cta {
+  margin-top: 0;
+}
+
+.btn-big {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.85rem 1.5rem;
+  min-height: 3.25rem;
+  font-size: 1.1rem;
+  text-decoration: none;
+}
+
+.hero-help {
+  margin-top: 1.1rem;
+  font-weight: 600;
+}
+
+.hero-help a {
+  display: inline-block;
+  padding-block: 0.6rem;
+}
+
+.map-title {
+  font-size: clamp(1.35rem, 2.6vw, 1.6rem);
+  margin-bottom: 1rem;
+}
+
+.cycle-map {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+@media (min-width: 640px) {
+  .cycle-map {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1000px) {
+  .cycle-map {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.map-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+  height: 100%;
+  padding: 1rem 1.1rem 1.1rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-top: 6px solid var(--phase);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.map-step:hover {
+  color: var(--ink);
+  border-color: var(--phase);
+  box-shadow: var(--shadow-lift);
+}
+
+.map-emblem {
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+}
+
+.map-text {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.map-days {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.map-name {
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.map-science {
+  font-size: 0.9rem;
+  color: var(--ink-3);
+}
+
+.map-desc {
+  margin-top: 0.35rem;
+  color: var(--ink-2);
+}
+
+.map-note {
+  margin-top: 0.9rem;
+  color: var(--ink-2);
+  font-size: 0.95rem;
+}
+
+/* ---------- Numbered steps through the page ---------- */
+
+.section-head.with-step {
+  position: relative;
+  padding-left: 3.75rem;
+}
+
+.step-num {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background: var(--btn-bg);
+  color: var(--btn-ink);
+  font-weight: 800;
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+@media (max-width: 480px) {
+  .section-head.with-step {
+    padding-left: 0;
+  }
+
+  .step-num {
+    position: static;
+    margin-bottom: 0.75rem;
+  }
+}
+
+/* ---------- How it works ---------- */
+
+.how-grid {
+  display: grid;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+@media (min-width: 940px) {
+  .how-grid {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+  }
+
+  .words {
+    position: sticky;
+    top: 5.5rem;
+  }
+}
+
+.how-main {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.key-idea {
+  padding: 1.15rem 1.35rem;
+  background: var(--surface);
+  border: 2px solid var(--accent);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.key-idea-label {
+  font-weight: 800;
+  color: var(--accent);
+  margin-bottom: 0.35rem;
+}
+
+.key-idea-text {
+  font-size: clamp(1.15rem, 2.2vw, 1.3rem);
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.loop-card h3 {
+  margin-bottom: 1.1rem;
+}
+
+.loop {
+  list-style: none;
+  padding: 0;
+  display: grid;
+}
+
+.loop-step {
+  position: relative;
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr);
+  gap: 1rem;
+  padding-bottom: 1.15rem;
+}
+
+.loop-step::before {
+  content: "";
+  position: absolute;
+  left: calc(1.5rem - 1px);
+  top: 3rem;
+  bottom: 0;
+  width: 2px;
+  background: var(--line-strong);
+}
+
+.loop-step:last-child {
+  padding-bottom: 0.5rem;
+}
+
+.loop-step:last-child::before {
+  display: none;
+}
+
+.loop-icon {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 2px solid var(--line-strong);
+}
+
+.loop-glyph {
+  width: 1.75rem;
+  height: 1.75rem;
+  stroke: var(--accent);
+  stroke-width: 1.6;
+}
+
+.loop-emblem {
+  width: 1.9rem;
+  height: 1.9rem;
+}
+
+.loop-step p {
+  padding-top: 0.5rem;
+}
+
+.how-facts {
+  display: grid;
+  gap: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .how-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.fact-card h3 {
+  font-size: 1.25rem;
+  margin-bottom: 0.6rem;
+}
+
+.fact-card p {
+  color: var(--ink-2);
+}
+
+.fact-card .gist {
+  color: var(--ink);
+}
+
+.words h3 {
+  margin-bottom: 0.35rem;
+}
+
+.words-intro {
+  color: var(--ink-2);
+  margin-bottom: 1rem;
+}
+
+.words-list {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.word {
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.word:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.word dt {
+  font-weight: 700;
+}
+
+.word dd {
+  color: var(--ink-2);
+}
+
+/* ---------- Two layers: the gist, then "More detail" ---------- */
+
+.layered {
+  display: grid;
+  gap: 0.55rem;
+  justify-items: start;
+}
+
+.gist {
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.block .gist,
+.tip .gist,
+.basic .gist,
+.fit-item .gist {
+  color: var(--ink);
+}
+
+.more {
+  width: 100%;
+}
+
+.more > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.25rem 0.1rem;
+  font-weight: 700;
+  color: var(--accent);
+  cursor: pointer;
+  list-style: none;
+}
+
+.more > summary::-webkit-details-marker {
+  display: none;
+}
+
+.more > summary::before {
+  content: "";
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-inline: 0.15rem 0.1rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(-45deg);
+}
+
+.more[open] > summary::before {
+  transform: rotate(45deg);
+}
+
+.more > summary:hover .more-label {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.more-body {
+  display: grid;
+  gap: 0.75rem;
+  padding: 0.15rem 0 0.35rem;
+}
+
+.more-body p {
+  font-size: 1rem;
+  color: var(--ink-2);
+}
+
+/* ---------- Where are you ---------- */
+
+.tool-grid {
+  display: grid;
+  gap: clamp(1.5rem, 4vw, 2.5rem);
+  align-items: start;
+}
+
+@media (min-width: 940px) {
+  .tool-grid {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  }
+}
+
+.tool {
+  margin-top: 0;
+}
+
+.field label {
+  font-weight: 700;
+}
+
+.field .hint {
+  margin-top: 0;
+  font-size: 0.95rem;
+}
+
+input[type="date"],
+input[type="number"] {
+  font-size: 1.1rem;
+}
+
+.fit-note {
+  margin-top: 1.5rem;
+  padding: 0.95rem 1.15rem;
+  max-width: 60rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+}
+
+.fit-note a {
+  font-weight: 700;
+}
+
+.today-name {
+  display: grid;
+  gap: 0.1rem;
+}
+
+.today-science {
+  font-size: 0.9rem;
+  color: var(--ink-3);
+}
+
+/* ---------- Inside your body ---------- */
+
+.panels-pair {
+  align-items: start;
+}
+
+@media (min-width: 940px) {
+  .panels-pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ---------- Phases ---------- */
+
+.phase-key {
+  display: grid;
+  gap: 0.6rem;
+  max-width: 46rem;
+  margin-bottom: 1.4rem;
+}
+
+.phase-key-note {
+  color: var(--ink-2);
+}
+
+.phase-key-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.key-more .key-list {
+  padding-top: 0.4rem;
+}
+
+.phase-science {
+  margin-top: 0.25rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--ink-3);
+}
+
+.help-head {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 600;
+  margin-bottom: -0.6rem;
+}
+
+.tip p,
+.phase-note {
+  font-size: 1rem;
+}
+
+.phase-tab .tab-name {
+  line-height: 1.25;
+}
+
+/* ---------- Help ---------- */
+
+.help-young {
+  margin-top: 1.25rem;
+  padding: 0.95rem 1.15rem;
+  background: var(--surface);
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+}
+
+/* ---------- Game and research ---------- */
+
+.game-gist {
+  font-weight: 700;
+  font-size: 1.1rem;
+  line-height: 1.45;
+}
+
+.finding .more {
+  margin-top: 0.25rem;
+}
+
+#evidence .strength {
+  margin-top: 1.5rem;
+}
+
+@media print {
+  .header-tools,
+  .hero-actions,
+  .hero-help,
+  .more > summary {
+    display: none !important;
+  }
+
+  .map-step {
+    box-shadow: none;
+  }
+}
+
+.gist .chip {
+  vertical-align: 0.1em;
+  white-space: nowrap;
+}
+
+.more > summary {
+  font-size: 1rem;
+}
+
+/* Wide screens: the promise on the left, the map of the four parts on the right. */
+@media (min-width: 1000px) {
+  .hero-stack {
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    align-items: center;
+  }
+
+  .hero-stack .cycle-map {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

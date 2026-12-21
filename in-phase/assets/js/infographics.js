@@ -149,7 +149,7 @@
             drawVisual(visual),
             visual.unit ? el('p', { class: 'stat-unit', text: ui('stat.unit.' + visual.unit) }) : null
           ]),
-          UI.paragraph(item, { class: 'finding-text' })
+          UI.more(item)
         ])
       );
     });
