@@ -226,7 +226,8 @@
               text: ui('quiz.verdict.' + card.answer)
             })
           ]),
-          el('p', { class: 'game-explanation' }, [tr(card.explanation), UI.cite(card.sources)]),
+          el('p', { class: 'game-gist', text: tr(card.gist) }),
+          UI.more({ text: card.explanation, sources: card.sources }),
           el('div', { class: 'game-evidence' }, [
             el('span', { class: 'game-evidence-label', text: ui('quiz.evidence') }),
             UI.chip(card.evidence)

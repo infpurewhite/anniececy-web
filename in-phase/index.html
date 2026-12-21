@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>In Phase · Understand your cycle, phase by phase</title>
-  <meta name="description" content="A plain-language guide to the menstrual cycle in English and Spanish: what your hormones are doing, how mood can change, and what the evidence says about nutrition, exercise and productivity in each phase.">
+  <title>In Phase · Your cycle, made simple</title>
+  <meta name="description" content="A simple guide to the menstrual cycle for all ages, in English and Spanish: what happens in each phase, what can help, and when to get help. Every tip shows how strong the research is.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#ffeef6" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#140910" media="(prefers-color-scheme: dark)">
@@ -12,8 +12,8 @@
   <!-- Everything is served from this folder: no analytics, fonts or scripts from other sites. -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; frame-src 'self'; base-uri 'self'; form-action 'none'">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="In Phase · Understand your cycle, phase by phase">
-  <meta property="og:description" content="An evidence-labelled guide to mood, nutrition, exercise and productivity across the menstrual cycle, with a cycle explorer and a myth-or-fact game. English and Spanish.">
+  <meta property="og:title" content="In Phase · Your cycle, made simple">
+  <meta property="og:description" content="A simple, evidence-labelled guide to the menstrual cycle for all ages, with a cycle explorer and a myth-or-fact quiz. English and Spanish.">
   <link rel="alternate" hreflang="en" href="?lang=en">
   <link rel="alternate" hreflang="es" href="?lang=es">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
@@ -34,53 +34,108 @@
         <span data-i18n="site.name">In Phase</span>
       </a>
       <nav class="site-nav" aria-label="Sections" data-i18n-attr="aria-label:nav.label">
-        <a href="#tool" data-i18n="nav.today">Your cycle today</a>
-        <a href="#hormones" data-i18n="nav.hormones">Hormones</a>
-        <a href="#atlas" data-i18n="nav.atlas">3D Atlas</a>
-        <a href="#quiz" data-i18n="nav.quiz">Myth or fact?</a>
+        <a href="#how" data-i18n="nav.how">How it works</a>
+        <a href="#tool" data-i18n="nav.today">Your cycle</a>
         <a href="#phases" data-i18n="nav.phases">Phases</a>
-        <a href="#help" data-i18n="nav.help">When to get help</a>
+        <a href="#help" data-i18n="nav.help">Get help</a>
+        <a href="#quiz" data-i18n="nav.quiz">Myth or fact?</a>
+        <a href="#atlas" data-i18n="nav.atlas">3D model</a>
         <a href="#sources" data-i18n="nav.sources">Sources</a>
       </nav>
-      <div class="lang-switch" role="group" aria-label="Language" data-i18n-attr="aria-label:lang.label">
-        <button type="button" class="lang-btn" data-lang="en" lang="en" aria-pressed="true">English</button>
-        <button type="button" class="lang-btn" data-lang="es" lang="es" aria-pressed="false">Español</button>
+      <div class="header-tools">
+        <button type="button" class="text-size" id="text-size" aria-pressed="false">
+          <span class="text-size-mark" aria-hidden="true">A<span>A</span></span>
+          <span class="text-size-label" data-i18n="text.bigger">Bigger text</span>
+        </button>
+        <div class="lang-switch" role="group" aria-label="Language" data-i18n-attr="aria-label:lang.label">
+          <button type="button" class="lang-btn" data-lang="en" lang="en" aria-pressed="true">English</button>
+          <button type="button" class="lang-btn" data-lang="es" lang="es" aria-pressed="false">Español</button>
+        </div>
       </div>
     </div>
   </header>
 
   <main id="main">
     <section class="hero" id="top" aria-labelledby="hero-title">
-      <div class="container hero-grid">
+      <div class="container hero-stack">
         <div class="hero-copy">
-          <p class="eyebrow" data-i18n="hero.eyebrow">A plain-language guide with evidence labels</p>
-          <h1 id="hero-title" data-i18n="hero.title">Understand your cycle, phase by phase</h1>
-          <p class="lead" data-i18n="hero.lead">What your hormones are doing, how that can affect your mood and energy, and what is worth trying for food, movement and work in each phase. Every recommendation says how strong the research behind it is.</p>
-          <a class="game-cta" href="#quiz">
-            <span class="game-cta-cards" aria-hidden="true"><span></span><span></span></span>
-            <span data-i18n="hero.ctaGame">Myth or fact? Take the 2-minute test</span>
-          </a>
+          <p class="eyebrow" data-i18n="hero.eyebrow">A simple guide for all ages</p>
+          <h1 id="hero-title" data-i18n="hero.title">Your cycle, made simple</h1>
+          <p class="lead" data-i18n="hero.lead">Your cycle is a monthly rhythm in your body, and your period is one part of it. Learn what happens in each part, what can help, and when to get help.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-big" href="#tool" data-i18n="hero.ctaTool">Find where you are today</a>
+            <a class="game-cta" href="#quiz">
+              <span class="game-cta-cards" aria-hidden="true"><span></span><span></span></span>
+              <span data-i18n="hero.ctaGame">Myth or fact? Try the 2-minute quiz</span>
+            </a>
+          </div>
+          <p class="hero-help"><a href="#help" data-i18n="help.title">When should you get help?</a></p>
+        </div>
 
-          <form class="card tool" id="tool" novalidate aria-labelledby="tool-title">
-            <h2 class="tool-title" id="tool-title" data-i18n="tool.title">Where are you today?</h2>
+        <div class="map" role="group" aria-labelledby="map-title">
+          <h2 class="map-title" id="map-title" data-i18n="map.title">Your cycle in 4 parts</h2>
+          <ol class="cycle-map" id="cycle-map"></ol>
+          <p class="map-note" id="map-note"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="how" aria-labelledby="how-title">
+      <div class="container">
+        <div class="section-head with-step">
+          <span class="step-num" aria-hidden="true">1</span>
+          <h2 id="how-title" data-i18n="how.title">How does your cycle work?</h2>
+        </div>
+        <div class="how-grid">
+          <div class="how-main">
+            <div class="key-idea">
+              <p class="key-idea-label" data-i18n="how.keyLabel">The big idea</p>
+              <p class="key-idea-text" id="how-key"></p>
+            </div>
+            <div class="card loop-card">
+              <h3 data-i18n="how.loopTitle">It starts in your brain</h3>
+              <ol class="loop" id="how-loop"></ol>
+              <div id="how-loop-more"></div>
+            </div>
+            <div class="how-facts">
+              <article class="card fact-card" id="how-length"></article>
+              <article class="card fact-card" id="how-brain"></article>
+            </div>
+          </div>
+          <div class="card words" role="group" aria-labelledby="words-title">
+            <h3 id="words-title" data-i18n="how.wordsTitle">Words to know</h3>
+            <p class="words-intro" id="words-intro"></p>
+            <dl class="words-list" id="words-list"></dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tinted" id="tool" aria-labelledby="tool-title">
+      <div class="container">
+        <div class="section-head with-step">
+          <span class="step-num" aria-hidden="true">2</span>
+          <h2 id="tool-title" data-i18n="tool.title">Where are you in your cycle?</h2>
+          <p class="section-intro" data-i18n="tool.intro">Answer three questions to see your day and phase. Your answers stay in this browser.</p>
+        </div>
+        <div class="tool-grid">
+          <form class="card tool" id="tool-form" novalidate aria-labelledby="tool-title">
             <div class="field">
-              <label for="last-start" data-i18n="tool.lastStart">First day of your last period</label>
+              <label for="last-start" data-i18n="tool.lastStart">When did your last period start?</label>
               <input type="date" id="last-start" name="lastStart" autocomplete="off" aria-describedby="last-start-error">
               <p class="field-error" id="last-start-error" hidden></p>
             </div>
-            <div class="field-row">
-              <div class="field">
-                <label for="cycle-length" data-i18n="tool.cycleLength">Cycle length (days)</label>
-                <input type="number" id="cycle-length" name="cycleLength" inputmode="numeric" min="21" max="35" step="1" value="28" autocomplete="off" aria-describedby="cycle-length-hint cycle-length-error">
-                <p class="field-error" id="cycle-length-error" hidden></p>
-              </div>
-              <div class="field">
-                <label for="period-length" data-i18n="tool.periodLength">Days of bleeding</label>
-                <input type="number" id="period-length" name="periodLength" inputmode="numeric" min="2" max="8" step="1" value="5" autocomplete="off" aria-describedby="period-length-error">
-                <p class="field-error" id="period-length-error" hidden></p>
-              </div>
+            <div class="field">
+              <label for="cycle-length" data-i18n="tool.cycleLength">How many days is your cycle?</label>
+              <p class="hint" id="cycle-length-hint" data-i18n="tool.cycleHint">Count from the first day of one period to the day before the next. Not sure? Leave it at 28.</p>
+              <input type="number" id="cycle-length" name="cycleLength" inputmode="numeric" min="21" max="35" step="1" value="28" autocomplete="off" aria-describedby="cycle-length-hint cycle-length-error">
+              <p class="field-error" id="cycle-length-error" hidden></p>
             </div>
-            <p class="hint" id="cycle-length-hint" data-i18n="tool.cycleHint">From the first day of one period to the day before the next. Not sure? Use 28.</p>
+            <div class="field">
+              <label for="period-length" data-i18n="tool.periodLength">How many days does your period last?</label>
+              <input type="number" id="period-length" name="periodLength" inputmode="numeric" min="2" max="8" step="1" value="5" autocomplete="off" aria-describedby="period-length-error">
+              <p class="field-error" id="period-length-error" hidden></p>
+            </div>
             <label class="check" for="remember">
               <input type="checkbox" id="remember" name="remember">
               <span data-i18n="tool.remember">Remember this on this device</span>
@@ -94,45 +149,47 @@
               <span data-i18n="tool.privacy">Your dates never leave this browser. No account, no tracking, no cookies.</span>
             </p>
           </form>
-        </div>
 
-        <div class="hero-result">
-          <div class="card result" id="result">
-            <div class="result-top">
-              <p class="result-kicker" id="result-kicker"></p>
-              <button type="button" class="btn-chip" id="back-today" hidden>
-                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.6"/></svg>
-                <span data-i18n="explore.backToday">Back to today</span>
-              </button>
+          <div class="tool-result">
+            <div class="card result" id="result">
+              <div class="result-top">
+                <p class="result-kicker" id="result-kicker"></p>
+                <button type="button" class="btn-chip" id="back-today" hidden>
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.6"/></svg>
+                  <span data-i18n="explore.backToday">Back to today</span>
+                </button>
+              </div>
+              <div class="wheel" id="wheel"></div>
+              <div class="scrub">
+                <button type="button" class="step" id="day-prev" aria-label="Previous day" data-i18n-attr="aria-label:explore.prev">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.5 6l-6 6 6 6"/></svg>
+                </button>
+                <label class="visually-hidden" for="day-slider" data-i18n="explore.slider">Explore the cycle, day by day</label>
+                <input type="range" class="day-slider" id="day-slider" min="1" max="28" step="1" value="1">
+                <button type="button" class="step" id="day-next" aria-label="Next day" data-i18n-attr="aria-label:explore.next">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.5 6l6 6-6 6"/></svg>
+                </button>
+              </div>
+              <p class="scrub-hint" data-i18n="explore.hint">Drag the dot round the ring, tap a phase or use the slider.</p>
+              <ul class="legend" id="wheel-legend"></ul>
+              <div class="today" id="today-panel"></div>
+              <p class="note" id="tool-note"></p>
             </div>
-            <div class="wheel" id="wheel"></div>
-            <div class="scrub">
-              <button type="button" class="step" id="day-prev" aria-label="Previous day" data-i18n-attr="aria-label:explore.prev">
-                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.5 6l-6 6 6 6"/></svg>
-              </button>
-              <label class="visually-hidden" for="day-slider" data-i18n="explore.slider">Explore the cycle, day by day</label>
-              <input type="range" class="day-slider" id="day-slider" min="1" max="28" step="1" value="1">
-              <button type="button" class="step" id="day-next" aria-label="Next day" data-i18n-attr="aria-label:explore.next">
-                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.5 6l6 6-6 6"/></svg>
-              </button>
-            </div>
-            <p class="scrub-hint" data-i18n="explore.hint">Drag the dot round the ring, tap a phase or use the slider.</p>
-            <ul class="legend" id="wheel-legend"></ul>
-            <div class="today" id="today-panel"></div>
-            <p class="note" id="tool-note"></p>
+            <p class="visually-hidden" id="result-status" role="status" aria-live="polite"></p>
           </div>
-          <p class="visually-hidden" id="result-status" role="status" aria-live="polite"></p>
         </div>
+        <p class="fit-note"><span data-i18n="tool.fitNote">This works best for natural cycles of 21 to 35 days.</span> <a href="#fit" data-i18n="tool.fitLink">Using hormonal contraception, new to periods or near menopause? See if this guide fits you.</a></p>
       </div>
     </section>
 
     <section class="section" id="hormones" aria-labelledby="hormones-title">
-      <div class="container split">
-        <div class="split-copy">
-          <h2 id="hormones-title" data-i18n="hormones.title">What your hormones are doing</h2>
-          <div class="prose" id="hormones-prose"></div>
+      <div class="container">
+        <div class="section-head with-step">
+          <span class="step-num" aria-hidden="true">3</span>
+          <h2 id="hormones-title" data-i18n="hormones.title">What is happening inside your body?</h2>
+          <p class="section-intro" id="hormones-intro"></p>
         </div>
-        <div class="panels">
+        <div class="panels panels-pair">
           <figure class="card body-card" id="body-card" aria-labelledby="body-title">
             <div class="panel-head">
               <h3 class="panel-title" id="body-title" data-i18n="body.title">Inside your body</h3>
@@ -173,95 +230,40 @@
       </div>
     </section>
 
-    <section class="section section-tinted atlas-section" id="atlas" aria-labelledby="atlas-title">
+    <section class="section section-tinted" id="phases" aria-labelledby="phases-title">
       <div class="container">
-        <div class="atlas-head">
-          <div class="section-head">
-            <p class="eyebrow" data-i18n="atlas.eyebrow">Interactive 3D model</p>
-            <h2 id="atlas-title" data-i18n="atlas.title">Cycle Atlas — 3D reproductive anatomy</h2>
-            <p class="section-intro" data-i18n="atlas.intro">Rotate the 3D model, switch between cutaway, exterior and X-ray views, scrub through hormones day by day, or compare a standard cycle with fertilization.</p>
-          </div>
-          <a class="btn btn-quiet atlas-open" id="atlas-open" href="cycle-atlas/index.html" target="_blank" rel="noopener noreferrer" data-i18n="atlas.openFull">Open full screen</a>
-        </div>
-        <div class="card atlas-card">
-          <iframe class="atlas-frame" id="atlas-frame" src="cycle-atlas/index.html" title="Cycle Atlas — Interactive 3D reproductive anatomy" data-i18n-attr="title:atlas.frameTitle" loading="lazy"></iframe>
-        </div>
-        <p class="atlas-note" data-i18n="atlas.note">Educational model only; runs entirely in your browser with no external requests.</p>
-      </div>
-    </section>
-
-    <section class="section section-game" id="quiz" aria-labelledby="quiz-title">
-      <div class="container game-grid">
-        <div class="section-head game-head">
-          <p class="eyebrow" data-i18n="quiz.eyebrow">2-minute test</p>
-          <h2 id="quiz-title" data-i18n="quiz.title">Myth or fact?</h2>
-          <p class="section-intro" data-i18n="quiz.intro">Ten claims you may have seen online. Decide which ones hold up, then see what the research says.</p>
-          <p class="game-note" data-i18n="quiz.note">Every answer is based on the sources listed at the end of this page.</p>
-        </div>
-        <div class="game" id="game"></div>
-        <p class="visually-hidden" id="game-status" role="status" aria-live="polite"></p>
-      </div>
-    </section>
-
-    <section class="section section-tinted" id="evidence" aria-labelledby="evidence-title">
-      <div class="container">
-        <div class="section-head">
-          <h2 id="evidence-title" data-i18n="evidence.title">The short version</h2>
-          <p class="section-intro" data-i18n="evidence.intro">Much online advice about “syncing” food, training and work with your cycle goes further than the research does. This is what studies support so far.</p>
-        </div>
-        <div class="findings" id="findings"></div>
-        <div class="evidence-panel">
-          <figure class="card strength" id="strength"></figure>
-          <div class="key" aria-labelledby="key-title">
-            <div class="key-head">
-              <h3 id="key-title" data-i18n="key.title">How to read the labels</h3>
-              <p data-i18n="key.intro">Each recommendation below carries one of three labels.</p>
-            </div>
-            <dl class="key-list" id="evidence-key"></dl>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="phases" aria-labelledby="phases-title">
-      <div class="container">
-        <div class="section-head">
-          <h2 id="phases-title" data-i18n="phases.title">The four phases</h2>
+        <div class="section-head with-step">
+          <span class="step-num" aria-hidden="true">4</span>
+          <h2 id="phases-title" data-i18n="phases.title">What happens in each phase?</h2>
           <p class="section-intro" id="phases-intro"></p>
         </div>
+        <div class="phase-key" id="phase-key"></div>
         <div class="phase-tabs" id="phase-tabs" role="tablist" aria-label="Choose a phase" data-i18n-attr="aria-label:phases.nav"></div>
         <div class="phase-list" id="phase-list"></div>
       </div>
     </section>
 
-    <section class="section section-tinted" id="basics" aria-labelledby="basics-title">
+    <section class="section" id="basics" aria-labelledby="basics-title">
       <div class="container">
-        <div class="section-head">
-          <h2 id="basics-title" data-i18n="basics.title">The basics, whatever the phase</h2>
-          <p class="section-intro" data-i18n="basics.intro">These have stronger evidence behind them than any phase-specific tip, so put them in place first.</p>
+        <div class="section-head with-step">
+          <span class="step-num" aria-hidden="true">5</span>
+          <h2 id="basics-title" data-i18n="basics.title">What helps in every phase?</h2>
+          <p class="section-intro" data-i18n="basics.intro">These habits have stronger research behind them than any tip for one phase. Start with these.</p>
         </div>
         <div class="basics" id="basics-list"></div>
-      </div>
-    </section>
-
-    <section class="section" id="fit" aria-labelledby="fit-title">
-      <div class="container">
-        <div class="section-head">
-          <h2 id="fit-title" data-i18n="fit.title">If this guide does not fit you</h2>
-          <p class="section-intro" data-i18n="fit.intro">The four phases describe a natural cycle of 21 to 35 days. They are a poor fit in these situations.</p>
-        </div>
-        <div class="fit" id="fit-list"></div>
       </div>
     </section>
 
     <section class="section section-tinted" id="help" aria-labelledby="help-title">
       <div class="container help-grid">
         <div>
-          <div class="section-head">
-            <h2 id="help-title" data-i18n="help.title">When to talk to a health professional</h2>
-            <p class="section-intro" data-i18n="help.intro">Painful, heavy or distressing periods are common, but that does not mean you have to put up with them. Book an appointment if any of these apply.</p>
+          <div class="section-head with-step">
+            <span class="step-num" aria-hidden="true">6</span>
+            <h2 id="help-title" data-i18n="help.title">When should you get help?</h2>
+            <p class="section-intro" data-i18n="help.intro">Painful, heavy or upsetting periods are common, but you do not have to put up with them. See a doctor or nurse if any of these apply.</p>
           </div>
           <ul class="help-list" id="help-list"></ul>
+          <p class="help-young" data-i18n="help.young">Under 18? You can also talk to a parent, carer, school nurse or another adult you trust.</p>
           <p class="help-treatments" id="help-treatments"></p>
         </div>
         <aside class="urgent" aria-labelledby="urgent-title">
@@ -271,11 +273,63 @@
       </div>
     </section>
 
+    <section class="section section-game" id="quiz" aria-labelledby="quiz-title">
+      <div class="container game-grid">
+        <div class="section-head game-head with-step">
+          <span class="step-num" aria-hidden="true">7</span>
+          <p class="eyebrow" data-i18n="quiz.eyebrow">Check what you know</p>
+          <h2 id="quiz-title" data-i18n="quiz.title">Myth or fact?</h2>
+          <p class="section-intro" data-i18n="quiz.intro">Ten things people say about periods and cycles. Is each one a myth or a fact? Then see what the research says.</p>
+          <p class="game-note" data-i18n="quiz.note">Every answer is based on the sources listed at the end of this page.</p>
+        </div>
+        <div class="game" id="game"></div>
+        <p class="visually-hidden" id="game-status" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="section section-tinted atlas-section" id="atlas" aria-labelledby="atlas-title">
+      <div class="container">
+        <div class="atlas-head">
+          <div class="section-head">
+            <p class="eyebrow" data-i18n="atlas.eyebrow">Interactive 3D model</p>
+            <h2 id="atlas-title" data-i18n="atlas.title">See inside the body in 3D</h2>
+            <p class="section-intro" data-i18n="atlas.intro">Turn the model, look inside, and move through the cycle day by day. You can also compare a usual cycle with what happens when an egg is fertilised.</p>
+          </div>
+          <a class="btn btn-quiet atlas-open" id="atlas-open" href="cycle-atlas/index.html" target="_blank" rel="noopener noreferrer" data-i18n="atlas.openFull">Open full screen</a>
+        </div>
+        <div class="card atlas-card">
+          <iframe class="atlas-frame" id="atlas-frame" src="cycle-atlas/index.html" title="Cycle Atlas — Interactive 3D reproductive anatomy" data-i18n-attr="title:atlas.frameTitle" loading="lazy"></iframe>
+        </div>
+        <p class="atlas-note" data-i18n="atlas.note">A learning model only. It runs in your browser and sends nothing anywhere.</p>
+      </div>
+    </section>
+
+    <section class="section" id="evidence" aria-labelledby="evidence-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="evidence-title" data-i18n="evidence.title">What does the research say?</h2>
+          <p class="section-intro" data-i18n="evidence.intro">A lot of online advice says to match food, exercise and work to your cycle. The research is less sure. This is what studies show so far.</p>
+        </div>
+        <div class="findings" id="findings"></div>
+        <figure class="card strength" id="strength"></figure>
+      </div>
+    </section>
+
+    <section class="section section-tinted" id="fit" aria-labelledby="fit-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="fit-title" data-i18n="fit.title">Does this guide fit you?</h2>
+          <p class="section-intro" data-i18n="fit.intro">The four parts describe a natural cycle of 21 to 35 days. This is what to know if your situation is different.</p>
+        </div>
+        <div class="fit" id="fit-list"></div>
+      </div>
+    </section>
+
     <section class="section" id="sources" aria-labelledby="sources-title">
       <div class="container">
         <div class="section-head">
           <h2 id="sources-title" data-i18n="sources.title">Sources</h2>
-          <p class="section-intro" data-i18n="sources.intro">Sources were last checked in November 2026. Every study and review cited here was carried out in women, except the World Health Organization activity guideline, which covers all adults. Many studies did not confirm cycle phase with hormone tests, which is one reason much of the evidence is rated moderate or limited. Where studies disagree or are weak, this guide says so.</p>
+          <p class="section-intro" data-i18n="sources.intro">Sources were last checked in November 2026. Every study and review cited here was carried out in women, except the World Health Organization activity guideline, which covers everyone aged 5 and over. Many studies did not confirm cycle phase with hormone tests, which is one reason many tips have only some or little evidence. Where studies disagree or are weak, this guide says so.</p>
         </div>
         <ol class="source-list" id="source-list"></ol>
       </div>
@@ -285,9 +339,9 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <p class="footer-strong" data-i18n="footer.disclaimer">This page offers general information and is not medical advice. It does not replace a consultation with a health professional.</p>
-      <p data-i18n="footer.audience">Written for women.</p>
+      <p data-i18n="footer.audience">Written for girls and women of all ages.</p>
       <p data-i18n="footer.privacy">This page makes no external requests and sets no cookies.</p>
-      <p data-i18n="footer.reviewed">Last reviewed: November 2026</p>
+      <p data-i18n="footer.reviewed">Last updated: December 2026</p>
     </div>
   </footer>
 

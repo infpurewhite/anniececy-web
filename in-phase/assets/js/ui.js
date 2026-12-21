@@ -47,7 +47,13 @@
       ['circle', { cx: 12, cy: 12, r: 8 }],
       ['circle', { cx: 12, cy: 12, r: 2.6 }]
     ],
-    spark: [['path', { d: 'M12 3.5l1.9 5.1 5.1 1.9-5.1 1.9-1.9 5.1-1.9-5.1L5 10.5l5.1-1.9z' }]]
+    spark: [['path', { d: 'M12 3.5l1.9 5.1 5.1 1.9-5.1 1.9-1.9 5.1-1.9-5.1L5 10.5l5.1-1.9z' }]],
+    brain: [
+      ['path', { d: 'M12 5.2a3 3 0 0 0-5.3-.9 3.2 3.2 0 0 0-2.9 4.2 3.4 3.4 0 0 0 .2 5.6 3.3 3.3 0 0 0 3.6 4.4A2.9 2.9 0 0 0 12 19.6z' }],
+      ['path', { d: 'M12 5.2a3 3 0 0 1 5.3-.9 3.2 3.2 0 0 1 2.9 4.2 3.4 3.4 0 0 1-.2 5.6 3.3 3.3 0 0 1-3.6 4.4A2.9 2.9 0 0 1 12 19.6z' }],
+      ['path', { d: 'M8.6 9.2c1.3.1 2.2.8 2.6 2M15.4 9.2c-1.3.1-2.2.8-2.6 2M8.4 14.6c1.2-.6 2.4-.4 3.3.6M15.6 14.6c-1.2-.6-2.4-.4-3.3.6' }]
+    ],
+    loop: [['path', { d: 'M19.5 12a7.5 7.5 0 1 1-2.2-5.3M19.5 4.5v4h-4' }]]
   };
 
   /**
@@ -270,6 +276,39 @@
     return el('p', attrs || {}, [tr(item.text), cite(item.sources)]);
   }
 
+  /**
+   * "More detail": a closed disclosure holding the full text (with its
+   * citations) of one or more items. Keeps the first view short.
+   */
+  function more(items) {
+    var list = Array.isArray(items) ? items : [items];
+    return el('details', { class: 'more' }, [
+      el('summary', {}, [el('span', { class: 'more-label', text: ui('more.summary') })]),
+      el(
+        'div',
+        { class: 'more-body' },
+        list.map(function (item) {
+          return paragraph(item);
+        })
+      )
+    ]);
+  }
+
+  /**
+   * Two layers: the gist (one short, plain sentence or two) first, then the full
+   * text behind "More detail". Items without a gist are short already and are
+   * shown whole. `extra` (such as an evidence chip) follows the first layer, inline.
+   */
+  function layered(item, extra) {
+    if (!item.gist) {
+      return el('div', { class: 'layered' }, [paragraph(item), extra || null]);
+    }
+    return el('div', { class: 'layered' }, [
+      el('p', { class: 'gist' }, [tr(item.gist), extra ? ' ' : null, extra || null]),
+      more(item)
+    ]);
+  }
+
   /* ------------------------------------------------------------------ */
   /* Icons, emblems and chips                                            */
   /* ------------------------------------------------------------------ */
@@ -400,6 +439,8 @@
     registerCitations: registerCitations,
     cite: cite,
     paragraph: paragraph,
+    more: more,
+    layered: layered,
     icon: icon,
     emblem: emblem,
     emblemGroup: emblemGroup,

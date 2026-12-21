@@ -523,7 +523,10 @@
       panel.appendChild(
         el('div', { class: 'today-phase' }, [
           UI.emblem(phase.id, 'today-emblem'),
-          el('h3', { text: tr(phase.name) }),
+          el('div', { class: 'today-name' }, [
+            el('h3', { text: tr(phase.name) }),
+            el('p', { class: 'today-science', text: tr(phase.science) })
+          ]),
           isToday ? el('span', { class: 'pill pill-strong', text: ui('wheel.today') }) : null,
           status ? el('span', { class: 'pill', text: ui('result.estimated') }) : null,
           info.premenstrual ? el('span', { class: 'pill', text: ui('legend.premenstrual') }) : null

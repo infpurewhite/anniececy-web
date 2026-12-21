@@ -24,7 +24,7 @@
   var tr = UI.tr;
   var ui = UI.ui;
 
-  var STORAGE_KEYS = { lang: 'inphase.lang', cycle: 'inphase.cycle' };
+  var STORAGE_KEYS = { lang: 'inphase.lang', cycle: 'inphase.cycle', text: 'inphase.text' };
   var CATEGORIES = ['nutrition', 'exercise', 'productivity'];
   var HORMONES = ['oestrogen', 'progesterone'];
   var ERROR_FIELDS = {
@@ -134,14 +134,77 @@
   }
 
   /* ------------------------------------------------------------------ */
-  /* Hormones: prose, chart legend and table (the chart is the explorer's) */
+  /* Hero map: the four parts in order, each linking to its phase tab      */
+  /* ------------------------------------------------------------------ */
+
+  function renderMap() {
+    var list = clear(byId('cycle-map'));
+    var ranges = segmentMap();
+    C.phases.forEach(function (phase) {
+      list.appendChild(
+        el('li', { 'data-phase': phase.id }, [
+          el('a', { class: 'map-step', href: '#phase-' + phase.id }, [
+            UI.emblem(phase.id, 'map-emblem'),
+            el('span', { class: 'map-text' }, [
+              el('span', { class: 'map-days', text: UI.daysLabel(ranges[phase.id]) }),
+              el('span', { class: 'map-name', text: tr(phase.name) }),
+              el('span', { class: 'map-science', text: tr(phase.science) }),
+              el('span', { class: 'map-desc', text: tr(phase.tagline) })
+            ])
+          ])
+        ])
+      );
+    });
+    byId('map-note').textContent = state.status
+      ? ui('map.noteYours', { length: state.status.cycleLength })
+      : ui('map.note');
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* How it works: the brain-ovary loop, two facts and words to know      */
+  /* ------------------------------------------------------------------ */
+
+  /** Step icons: the brain is drawn as an icon, the rest reuse the phase emblems. */
+  var STEP_EMBLEMS = { ovary: 'follicular', egg: 'ovulatory', drop: 'menstrual' };
+
+  function stepIcon(name) {
+    return STEP_EMBLEMS[name] ? UI.emblem(STEP_EMBLEMS[name], 'loop-emblem') : UI.icon(name, 'loop-glyph');
+  }
+
+  function renderFact(host, item) {
+    append(clear(host), [el('h3', { text: tr(item.title) }), UI.layered(item)]);
+  }
+
+  function renderHow() {
+    byId('how-key').textContent = tr(C.how.key);
+
+    var loop = clear(byId('how-loop'));
+    C.how.steps.forEach(function (step) {
+      loop.appendChild(
+        el('li', { class: 'loop-step', 'data-icon': step.icon }, [
+          el('span', { class: 'loop-icon' }, [stepIcon(step.icon)]),
+          el('p', { text: tr(step.text) })
+        ])
+      );
+    });
+    append(clear(byId('how-loop-more')), [UI.more([C.how.detail, C.how.twoPhases])]);
+
+    renderFact(byId('how-length'), C.how.length);
+    renderFact(byId('how-brain'), C.how.brain);
+
+    append(clear(byId('words-intro')), [ui('how.wordsIntro'), UI.cite(C.how.words.sources)]);
+    var words = clear(byId('words-list'));
+    C.how.words.items.forEach(function (word) {
+      words.appendChild(el('div', { class: 'word' }, [el('dt', { text: tr(word.term) }), el('dd', { text: tr(word.meaning) })]));
+    });
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Hormones: intro, chart legend and table (the chart is the explorer's) */
   /* ------------------------------------------------------------------ */
 
   function renderHormones() {
-    var prose = clear(byId('hormones-prose'));
-    C.hormones.paragraphs.forEach(function (item) {
-      prose.appendChild(UI.paragraph(item));
-    });
+    append(clear(byId('hormones-intro')), [tr(C.hormones.intro.text), UI.cite(C.hormones.intro.sources)]);
 
     var legend = clear(byId('chart-legend'));
     HORMONES.forEach(function (hormone) {
@@ -188,21 +251,33 @@
     append(clear(byId('body-caption')), [tr(C.anatomy.caption.text), UI.cite(C.anatomy.caption.sources)]);
   }
 
-  function renderEvidenceKey() {
-    var key = clear(byId('evidence-key'));
+  /** What the evidence dots mean: one line, the three chips, and the full key on request. */
+  function renderPhaseKey() {
+    var host = clear(byId('phase-key'));
+    var list = el('dl', { class: 'key-list' });
     C.EVIDENCE_LEVELS.forEach(function (level) {
-      key.appendChild(
+      list.appendChild(
         el('div', {}, [el('dt', {}, [UI.chip(level)]), el('dd', { text: tr(C.evidence[level].description) })])
       );
     });
+    append(host, [
+      el('p', { class: 'phase-key-note', text: ui('phases.keyNote') }),
+      el('p', { class: 'phase-key-chips' }, C.EVIDENCE_LEVELS.map(function (level) {
+        return UI.chip(level);
+      })),
+      el('details', { class: 'more key-more' }, [
+        el('summary', {}, [el('span', { class: 'more-label', text: ui('key.title') })]),
+        el('div', { class: 'more-body' }, [list])
+      ])
+    ]);
   }
 
   /* ------------------------------------------------------------------ */
   /* Phases: tabs and panels                                             */
   /* ------------------------------------------------------------------ */
 
-  function label(iconName, text) {
-    return el('h4', { class: 'label' }, [UI.icon(iconName), text]);
+  function label(iconName, text, tag) {
+    return el(tag || 'h4', { class: 'label' }, [UI.icon(iconName), text]);
   }
 
   function renderPhase(phase, range, isToday) {
@@ -211,37 +286,34 @@
       el('div', { class: 'phase-head-text' }, [
         el('p', { class: 'phase-days', text: UI.daysLabel(range) }),
         el('h3', { text: tr(phase.name) }),
+        el('p', { class: 'phase-science', text: tr(phase.science) }),
         el('p', { class: 'phase-tagline', text: tr(phase.tagline) })
       ]),
       isToday ? el('span', { class: 'here', text: ui('phase.here') }) : null
     ]);
 
     var intro = el('div', { class: 'phase-intro' }, [
-      el('div', { class: 'block' }, [label('happening', ui('phase.happening')), UI.paragraph(phase.happening)]),
+      el('div', { class: 'block' }, [label('happening', ui('phase.happening')), UI.layered(phase.happening)]),
       el('div', { class: 'block' }, [
         label('mood', ui('phase.feel')),
-        UI.paragraph(phase.feel),
-        UI.chip(phase.feel.evidence)
+        UI.layered(phase.feel, UI.chip(phase.feel.evidence))
       ])
     ]);
 
-    var note = phase.note
-      ? el('aside', { class: 'phase-note' }, [tr(phase.note.text), UI.cite(phase.note.sources)])
-      : null;
+    var note = phase.note ? el('aside', { class: 'phase-note' }, [UI.layered(phase.note)]) : null;
 
     var columns = el(
       'div',
       { class: 'phase-cols' },
       CATEGORIES.map(function (category) {
         return el('section', { class: 'block' }, [
-          label(category, ui('cat.' + category)),
+          label(category, ui('cat.' + category), 'h5'),
           el(
             'ul',
             { class: 'tips' },
             phase[category].map(function (item) {
               return el('li', { class: 'tip', 'data-level': item.evidence }, [
-                UI.paragraph(item),
-                UI.chip(item.evidence)
+                UI.layered(item, UI.chip(item.evidence))
               ]);
             })
           )
@@ -258,7 +330,15 @@
         role: 'tabpanel',
         'aria-labelledby': 'tab-' + phase.id
       },
-      [head, el('div', { class: 'phase-body' }, [intro, note, columns])]
+      [
+        head,
+        el('div', { class: 'phase-body' }, [
+          intro,
+          note,
+          el('h4', { class: 'help-head', text: ui('phase.help') }),
+          columns
+        ])
+      ]
     );
   }
 
@@ -410,8 +490,7 @@
         el('article', { class: 'basic', 'data-level': item.evidence }, [
           el('span', { class: 'basic-icon' }, [UI.icon(item.icon)]),
           el('h3', { text: tr(item.title) }),
-          UI.paragraph(item),
-          UI.chip(item.evidence)
+          UI.layered(item, UI.chip(item.evidence))
         ])
       );
     });
@@ -420,7 +499,7 @@
   function renderFit() {
     var host = clear(byId('fit-list'));
     C.fit.forEach(function (item) {
-      host.appendChild(el('article', { class: 'fit-item' }, [el('h3', { text: tr(item.title) }), UI.paragraph(item)]));
+      host.appendChild(el('article', { class: 'fit-item' }, [el('h3', { text: tr(item.title) }), UI.layered(item)]));
     });
   }
 
@@ -674,6 +753,8 @@
     var cycle = currentCycle();
     UI.resetCitations();
     renderStatic();
+    renderMap();
+    renderHow();
     explorer.render({
       cycleLength: cycle.cycleLength,
       periodLength: cycle.periodLength,
@@ -683,19 +764,50 @@
     renderToolNote();
     renderHormones();
     renderBodyCaption();
+    renderPhaseKey();
+    renderPhases();
+    renderBasics();
+    renderHelp();
     UI.registerCitations(game.sourceIds());
     game.render({ quiet: true });
     root.InPhaseInfographics.renderFindings(byId('findings'));
     root.InPhaseInfographics.renderStrength(byId('strength'));
-    renderEvidenceKey();
-    renderPhases();
-    renderBasics();
     renderFit();
-    renderHelp();
     renderSources();
     renderErrors();
     byId('forget').hidden = !state.inputs;
     syncAtlas(false);
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Reading aids: bigger text, and every "More detail" open in print     */
+  /* ------------------------------------------------------------------ */
+
+  function applyTextSize(large) {
+    document.documentElement.setAttribute('data-text', large ? 'large' : 'normal');
+    byId('text-size').setAttribute('aria-pressed', String(large));
+  }
+
+  function bindReadingAids() {
+    applyTextSize(UI.store.read(STORAGE_KEYS.text) === 'large');
+    byId('text-size').addEventListener('click', function () {
+      var large = byId('text-size').getAttribute('aria-pressed') !== 'true';
+      applyTextSize(large);
+      UI.store.write(STORAGE_KEYS.text, large ? 'large' : 'normal');
+    });
+
+    root.addEventListener('beforeprint', function () {
+      Array.prototype.forEach.call(document.querySelectorAll('details:not([open])'), function (details) {
+        details.setAttribute('data-print-open', '');
+        details.open = true;
+      });
+    });
+    root.addEventListener('afterprint', function () {
+      Array.prototype.forEach.call(document.querySelectorAll('details[data-print-open]'), function (details) {
+        details.removeAttribute('data-print-open');
+        details.open = false;
+      });
+    });
   }
 
   function init() {
@@ -704,11 +816,12 @@
     byId('last-start').setAttribute('max', Cycle.localTodayISO());
     restoreSaved();
     goToToday();
+    bindReadingAids();
 
     explorer = root.InPhaseExplorer.create({ onDayChange: onDayChange });
     game = root.InPhaseGame.create(byId('game'), { announce: announceGame });
 
-    byId('tool').addEventListener('submit', onSubmit);
+    byId('tool-form').addEventListener('submit', onSubmit);
     byId('forget').addEventListener('click', onForget);
     Array.prototype.forEach.call(document.querySelectorAll('.lang-btn'), function (button) {
       button.addEventListener('click', function () {
