@@ -1,11 +1,10 @@
 In Phase · En fase (bilingual menstrual cycle guide)
-Copied from https://github.com/infpurewhite/Pomodoro at commit 64b023c
-(branch redesign/all-ages, pull request #4) on 2026-12-21.
-If that pull request is squash-merged, replace 64b023c with the merge commit.
+Copied from https://github.com/infpurewhite/Pomodoro at commit 5a028a2
+(branch atlas/plain-names, pull request #5) on 2026-12-23.
 
 cycle-atlas/
-  Built from https://github.com/infpurewhite/cycle-atlas at commit f15f9cb
-  (merged into main) on 2026-12-18 with:
+  Built from https://github.com/infpurewhite/cycle-atlas at commit 8420828
+  (branch plain-names/all-ages, pull request #5) on 2026-12-23 with:
     npm ci && npm run build
   then dist/ copied into cycle-atlas/.
 
