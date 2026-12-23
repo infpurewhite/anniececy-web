@@ -1,58 +1,41 @@
 <!DOCTYPE html>
-<html lang="es" class="scroll-smooth">
+<html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title id="page-title">Annie Cecy Espinoza Arispe | Líder QHSE, Investigadora PhD & Ingeniera Industrial</title>
-  <meta name="description" id="page-desc" content="Portafolio ejecutivo y académico de Annie Cecy Espinoza Arispe. Ingeniera Industrial, MSc (University of Birmingham), Investigadora PhD en Descarbonización de Infraestructura Vial y Sistemas QHSE." />
-  <meta name="author" content="Annie Cecy Espinoza Arispe" />
-  <link rel="canonical" href="https://anniececy.com/" />
-  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=2" />
-  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=2" />
-  <link rel="shortcut icon" href="favicon.ico?v=2" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Annie Cecy Espinoza Arispe | Investigadora PhD, líder QHSE e ingeniera industrial</title>
+  <meta name="description" content="Annie Cecy Espinoza Arispe: ingeniera industrial, MSc (University of Birmingham) e investigadora PhD en descarbonización de infraestructura vial y sistemas QHSE.">
+  <meta name="author" content="Annie Cecy Espinoza Arispe">
+  <link rel="canonical" href="https://anniececy.com/">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=2">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=2">
+  <link rel="shortcut icon" href="favicon.ico?v=2">
 
-  <!-- Open Graph Metadata (Protected: No direct raw photo URL exposed) -->
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://anniececy.com/" />
-  <meta property="og:title" content="Annie Cecy Espinoza Arispe | QHSE, Decarbonization & Industrial Engineering" />
-  <meta property="og:description" content="Ingeniería de Excelencia en Seguridad, Calidad, Medio Ambiente (QHSE) y Descarbonización de Infraestructura Basada en Datos." />
+  <!-- The share image deliberately leaves out the portrait. -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://anniececy.com/">
+  <meta property="og:title" content="Annie Cecy Espinoza Arispe | Road infrastructure decarbonisation and QHSE">
+  <meta property="og:description" content="Industrial engineer, PhD researcher and QHSE lead. Embodied carbon, cost and time in road projects.">
+  <meta property="og:image" content="https://anniececy.com/assets/img/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Annie Cecy Espinoza Arispe, with a cross-section of a road pavement">
+  <meta name="twitter:card" content="summary_large_image">
 
-  <!-- Google Fonts: Inter, Plus Jakarta Sans & JetBrains Mono -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preload" href="assets/fonts/overpass-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/site.css">
   <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            display: ['Plus Jakarta Sans', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace'],
-          },
-          colors: {
-            brand: {
-              50: '#f0fdfa',
-              100: '#ccfbf1',
-              500: '#14b8a6',
-              600: '#0d9488',
-              700: '#0f766e',
-              900: '#134e4a',
-            }
-          }
-        }
-      }
-    }
+    // Set the theme before first paint, so the page does not flash.
+    (function () {
+      document.documentElement.classList.add('js');
+      var theme = null;
+      try { theme = localStorage.getItem('annie_theme'); } catch (e) { /* storage blocked */ }
+      var dark = theme ? theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.classList.toggle('dark', dark);
+    })();
   </script>
+  <script src="assets/js/site.js" defer></script>
 
-  <!-- Lucide Icons -->
-  <script src="https://unpkg.com/lucide@latest"></script>
-
-  <!-- Structured Data (JSON-LD) with Verified Professional Profiles -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -63,929 +46,297 @@
       "https://www.linkedin.com/in/annie-espinoza-3ab89686/",
       "https://github.com/Anniececy"
     ],
-    "jobTitle": "QHSE Leader, Industrial Engineer & PhD Researcher in Infrastructure Decarbonization",
+    "jobTitle": "QHSE lead, industrial engineer and PhD researcher in infrastructure decarbonisation",
     "alumniOf": [
-      {
-        "@type": "CollegeOrUniversity",
-        "name": "University of Birmingham"
-      }
+      { "@type": "CollegeOrUniversity", "name": "University of Birmingham" }
     ],
     "knowsAbout": [
-      "QHSE Management Systems",
+      "QHSE management systems",
       "ISO 9001",
       "ISO 14001",
       "ISO 45001",
       "PAS 2080",
-      "EN 15978",
-      "Transport Infrastructure Decarbonization",
-      "Embodied Carbon Accounting (A1-A3)",
+      "EN 17472",
+      "Transport infrastructure decarbonisation",
+      "Embodied carbon accounting (A1-A3)",
       "Inventory of Carbon and Energy (ICE Database)",
-      "Industrial Engineering",
-      "Python Data Pipelines",
-      "Machine Learning & NLP"
+      "Industrial engineering",
+      "Python data pipelines",
+      "Machine learning and NLP"
     ]
   }
   </script>
-
-  <style>
-    .glass-nav {
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-    }
-    .grid-bg {
-      background-size: 32px 32px;
-      background-image: 
-        linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
-    }
-    /* Anti-Download Interaction Locks */
-    .img-shield {
-      -webkit-touch-callout: none !important;
-      -webkit-user-select: none !important;
-      -khtml-user-select: none !important;
-      -moz-user-select: none !important;
-      -ms-user-select: none !important;
-      user-select: none !important;
-      -webkit-user-drag: none !important;
-      pointer-events: none !important;
-    }
-    /* Face Centering Precision */
-    .face-centered {
-      object-fit: cover;
-      object-position: 50% 25%;
-    }
-  </style>
 </head>
 
-<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-brand-600 selection:text-white transition-colors duration-200 grid-bg">
+<!-- Spanish text lives in this file; English text lives in assets/js/site.js under the same data-i18n keys. -->
+<body>
+  <a class="skip" href="#main" data-i18n="skip">Ir al contenido</a>
 
-  <!-- TOP NAVIGATION -->
-  <header class="sticky top-0 z-50 glass-nav bg-white/85 dark:bg-slate-900/85 border-b border-slate-200/80 dark:border-slate-800">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-      <!-- Brand Identity -->
-      <a href="#" class="flex items-center gap-3 group">
-        <div class="relative w-10 h-10 rounded-lg bg-slate-900 dark:bg-brand-600 text-white flex items-center justify-center font-display font-bold text-lg tracking-tight shadow-sm overflow-hidden select-none" oncontextmenu="return false;">
-          <!-- Transparent Shield Layer -->
-          <div class="absolute inset-0 z-10 cursor-default"></div>
-          <img id="nav-avatar" src="Annie%20Photo.jpg" alt="" draggable="false" class="img-shield face-centered w-full h-full" onerror="this.style.display='none'; document.getElementById('nav-initials').style.display='flex';" />
-          <span id="nav-initials" class="hidden w-full h-full items-center justify-center">AE</span>
-        </div>
-        <div>
-          <span class="font-display font-bold text-base sm:text-lg tracking-tight block leading-none text-slate-900 dark:text-white">
-            Annie Cecy Espinoza Arispe
-          </span>
-          <span class="font-mono text-xs text-slate-500 dark:text-slate-400 block mt-1" data-i18n="nav.subtitle">
-            MSc · Investigadora PhD · Líder QHSE
-          </span>
-        </div>
-      </a>
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" href="#top">Annie Cecy Espinoza Arispe</a>
 
-      <!-- Desktop Links -->
-      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
-        <a href="#pillars" class="inline-flex items-center gap-1.5 hover:text-brand-600 dark:hover:text-brand-500 transition-colors">
-          <i data-lucide="shield-check" class="w-4 h-4 text-brand-600 dark:text-brand-500"></i>
-          <span data-i18n="nav.pillars">Pilares</span>
-        </a>
-        <a href="#research" class="inline-flex items-center gap-1.5 hover:text-brand-600 dark:hover:text-brand-500 transition-colors">
-          <i data-lucide="cpu" class="w-4 h-4 text-brand-600 dark:text-brand-500"></i>
-          <span data-i18n="nav.research">Investigación & IA</span>
-        </a>
-        <a href="#iso-matrix" class="inline-flex items-center gap-1.5 hover:text-brand-600 dark:hover:text-brand-500 transition-colors">
-          <i data-lucide="file-check-2" class="w-4 h-4 text-brand-600 dark:text-brand-500"></i>
-          <span data-i18n="nav.iso">Sistemas ISO</span>
-        </a>
-        <a href="#trajectory" class="inline-flex items-center gap-1.5 hover:text-brand-600 dark:hover:text-brand-500 transition-colors">
-          <i data-lucide="compass" class="w-4 h-4 text-brand-600 dark:text-brand-500"></i>
-          <span data-i18n="nav.trajectory">Trayectoria</span>
-        </a>
-        <a href="#contact" class="inline-flex items-center gap-1.5 hover:text-brand-600 dark:hover:text-brand-500 transition-colors">
-          <i data-lucide="mail" class="w-4 h-4 text-brand-600 dark:text-brand-500"></i>
-          <span data-i18n="nav.contact">Contacto</span>
-        </a>
+      <button class="menu-button" id="menu-button" type="button" aria-expanded="false" aria-controls="site-nav" data-i18n="nav.menu">Menú</button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Secciones" data-i18n-label="nav.label">
+        <a href="#research" data-i18n="nav.research">Investigación</a>
+        <a href="#projects" data-i18n="nav.projects">Proyectos</a>
+        <a href="#standards" data-i18n="nav.standards">Normas</a>
+        <a href="#career" data-i18n="nav.career">Trayectoria</a>
+        <a href="#contact" data-i18n="nav.contact">Contacto</a>
       </nav>
 
-      <!-- Controls: Language + Theme -->
-      <div class="flex items-center gap-2.5">
-        <button id="lang-toggle" type="button" aria-label="Toggle Language"
-          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono font-semibold border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 hover:border-brand-600 dark:hover:border-brand-500 transition-all">
-          <i data-lucide="globe" class="w-3.5 h-3.5 text-brand-600 dark:text-brand-500"></i>
-          <span id="lang-indicator">ES | EN</span>
-        </button>
-
-        <button id="theme-toggle" type="button" aria-label="Toggle Dark Mode"
-          class="p-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:border-brand-600 transition-all">
-          <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
-          <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-amber-400"></i>
+      <div class="controls">
+        <div class="lang" role="group" aria-label="Idioma" data-i18n-label="lang.label">
+          <button type="button" data-lang="es" lang="es" aria-label="ES, español" aria-pressed="true">ES</button>
+          <button type="button" data-lang="en" lang="en" aria-label="EN, English" aria-pressed="false">EN</button>
+        </div>
+        <button class="theme" id="theme-toggle" type="button" aria-pressed="false" aria-label="Modo oscuro" data-i18n-label="theme.label">
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2.5 12h2M19.5 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
         </button>
       </div>
     </div>
   </header>
 
-  <!-- HERO SECTION -->
-  <section class="relative pt-14 pb-20 lg:pt-24 lg:pb-28 overflow-hidden border-b border-slate-200 dark:border-slate-800/80">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-        
-        <!-- Left Column: Executive Pitch -->
-        <div class="lg:col-span-7 space-y-6">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-50 dark:bg-brand-900/40 border border-brand-200 dark:border-brand-700/60 text-brand-700 dark:text-brand-300 text-xs font-mono font-medium">
-            <span class="w-2 h-2 rounded-full bg-brand-600 animate-pulse"></span>
-            <span data-i18n="hero.badge">Reino Unido · Gobernanza QHSE, Descarbonización & Ciencia de Datos</span>
-          </div>
-
-          <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.12]">
-            <span data-i18n="hero.title.part1">Ingeniería de Excelencia en</span>
-            <span class="text-brand-600 dark:text-brand-500 block mt-1" data-i18n="hero.title.part2">Seguridad, Calidad, Medio Ambiente y Descarbonización.</span>
-          </h1>
-
-          <p class="text-lg sm:text-xl text-slate-600 dark:text-slate-300 max-w-3xl leading-relaxed" data-i18n="hero.subtitle">
-            Ingeniera Industrial con Maestría (MSc) por la Universidad de Birmingham (con Distinción al Mérito) e Investigadora Doctoral (PhD) en descarbonización de infraestructura de transporte. Especialista en cumplimiento normativo crítico (aviación y energía), sistemas integrados ISO y modelado computacional de emisiones de carbono (A1–A3).
-          </p>
-
-          <!-- Primary CTAs -->
-          <div class="pt-2 flex flex-wrap items-center gap-4">
-            <a href="#contact" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-slate-900 dark:bg-brand-600 text-white font-display font-semibold text-sm hover:bg-brand-600 dark:hover:bg-brand-500 shadow-sm transition-all">
-              <span data-i18n="hero.cta.primary">Colaboración Estratégica</span>
-              <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
-            </a>
-            <a href="#research" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 font-display font-semibold text-sm hover:border-brand-600 dark:hover:border-brand-500 transition-all">
-              <i data-lucide="cpu" class="w-4 h-4 text-brand-600 dark:text-brand-500"></i>
-              <span data-i18n="hero.cta.secondary">Explorar Investigación & Software</span>
-            </a>
-          </div>
-        </div>
-
-        <!-- Right Column: Compact Protected Profile Card with Centered Face -->
-        <div class="lg:col-span-5">
-          <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 sm:p-7 border border-slate-200/90 dark:border-slate-800 shadow-xl shadow-slate-200/40 dark:shadow-none space-y-6">
-            
-            <!-- Compact Header with Small Centered Portrait -->
-            <div class="flex items-center gap-4 pb-5 border-b border-slate-100 dark:border-slate-800">
-              
-              <!-- Small Protected Portrait Frame (w-20 h-20 / 80x80px) -->
-              <div class="relative shrink-0 w-20 h-20 rounded-xl overflow-hidden border-2 border-brand-600/40 dark:border-brand-500/40 shadow-sm bg-slate-100 dark:bg-slate-800 flex items-center justify-center select-none"
-                   oncontextmenu="return false;"
-                   onselectstart="return false;"
-                   ondragstart="return false;">
-                
-                <!-- Transparent Shield: Blocks click, hold, drag, and context menu -->
-                <div class="absolute inset-0 z-20 bg-transparent select-none cursor-default"></div>
-
-                <!-- Protected Small Image Asset Centered at Facial Level -->
-                <img id="annie-portrait"
-                     src="Annie%20Photo.jpg"
-                     alt="Annie Cecy Espinoza Arispe"
-                     draggable="false"
-                     class="img-shield face-centered relative z-10 w-full h-full"
-                     onerror="this.style.display='none'; document.getElementById('portrait-fallback').style.display='flex';" />
-
-                <!-- Fallback Initials -->
-                <div id="portrait-fallback" class="hidden flex-col items-center justify-center text-center p-1">
-                  <span class="font-display font-bold text-xl text-brand-600">AE</span>
-                </div>
-              </div>
-
-              <!-- Executive Credentials Header -->
-              <div class="min-w-0">
-                <p class="font-mono text-xs uppercase tracking-wider text-brand-600 dark:text-brand-400 font-semibold" data-i18n="card.header">Perfil Ejecutivo</p>
-                <h2 class="font-display font-bold text-lg text-slate-900 dark:text-white truncate mt-0.5">Annie Cecy Espinoza Arispe</h2>
-                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5" data-i18n="card.role">Arquitectura QHSE · Investigadora PhD · MSc</p>
-                
-                <!-- Social Profile Badges -->
-                <div class="flex items-center gap-2 mt-2">
-                  <a href="https://www.linkedin.com/in/annie-espinoza-3ab89686/" target="_blank" rel="noopener noreferrer"
-                     class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-mono font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 transition-colors">
-                    <i data-lucide="linkedin" class="w-3 h-3 text-[#0a66c2]"></i>
-                    <span>LinkedIn</span>
-                  </a>
-                  <a href="https://github.com/Anniececy" target="_blank" rel="noopener noreferrer"
-                     class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-mono font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 transition-colors">
-                    <i data-lucide="github" class="w-3 h-3"></i>
-                    <span>GitHub</span>
-                  </a>
-                </div>
-              </div>
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="wrap hero-grid">
+        <div class="hero-text">
+          <div class="identity">
+            <div class="portrait" id="portrait">
+              <img src="Annie%20Photo.jpg" width="632" height="783" alt="Retrato de Annie Cecy Espinoza Arispe" data-i18n-alt="hero.portrait" draggable="false">
             </div>
+            <p>
+              <strong>Annie Cecy Espinoza Arispe</strong>
+              <span data-i18n="hero.role">Ingeniera industrial, MSc. Investigadora PhD y líder QHSE en el Reino Unido.</span>
+            </p>
+          </div>
 
-            <!-- Credentials List -->
-            <ul class="space-y-3.5 text-sm">
-              <li class="flex items-start gap-3">
-                <i data-lucide="graduation-cap" class="w-5 h-5 text-brand-600 shrink-0 mt-0.5"></i>
-                <div>
-                  <strong class="block text-slate-900 dark:text-white" data-i18n="card.item1.title">Investigadora PhD (Reino Unido)</strong>
-                  <span class="text-slate-600 dark:text-slate-400 text-xs sm:text-sm" data-i18n="card.item1.desc">Benchmarking de fiabilidad en costo, carbono y plazo en obras viales.</span>
-                </div>
-              </li>
-              <li class="flex items-start gap-3">
-                <i data-lucide="award" class="w-5 h-5 text-brand-600 shrink-0 mt-0.5"></i>
-                <div>
-                  <strong class="block text-slate-900 dark:text-white" data-i18n="card.item2.title">MSc University of Birmingham</strong>
-                  <span class="text-slate-600 dark:text-slate-400 text-xs sm:text-sm" data-i18n="card.item2.desc">Graduada con Distinción al Mérito · Ingeniería Industrial.</span>
-                </div>
-              </li>
-              <li class="flex items-start gap-3">
-                <i data-lucide="layers" class="w-5 h-5 text-brand-600 shrink-0 mt-0.5"></i>
-                <div>
-                  <strong class="block text-slate-900 dark:text-white" data-i18n="card.item3.title">Liderazgo Multisectorial QHSE</strong>
-                  <span class="text-slate-600 dark:text-slate-400 text-xs sm:text-sm" data-i18n="card.item3.desc">Sistemas integrados ISO 9001, ISO 14001 e ISO 45001 en aviación y energía.</span>
-                </div>
-              </li>
-              <li class="flex items-start gap-3">
-                <i data-lucide="terminal" class="w-5 h-5 text-brand-600 shrink-0 mt-0.5"></i>
-                <div>
-                  <strong class="block text-slate-900 dark:text-white" data-i18n="card.item4.title">Ingeniería Computacional & IA</strong>
-                  <span class="text-slate-600 dark:text-slate-400 text-xs sm:text-sm" data-i18n="card.item4.desc">Python, NLP, PyTorch, GCP Vertex AI y automatización de carbono embebido.</span>
-                </div>
-              </li>
-            </ul>
+          <h1 data-i18n="hero.title">Mido lo que cuestan las carreteras en dinero, carbono y tiempo.</h1>
+          <p class="lede" data-i18n="hero.lede">Mi investigación doctoral busca convertir los presupuestos de obra vial en estimaciones de carbono embebido que permitan comparar proyectos en los mismos términos. Se apoya en mi experiencia industrial con sistemas ISO de calidad, ambiente y seguridad en aviación y energía.</p>
+
+          <div class="actions">
+            <a class="button" href="#research" data-i18n="hero.cta.research">Ver la investigación</a>
+            <a class="button quiet" href="#contact" data-i18n="hero.cta.contact">Contactar</a>
           </div>
         </div>
 
+        <figure class="pavement">
+          <ol>
+            <li class="surface"><strong data-i18n="road.surface">Capa de rodadura</strong><span data-i18n="road.surface.mat">Asfalto</span></li>
+            <li class="binder"><strong data-i18n="road.binder">Capa intermedia</strong><span data-i18n="road.binder.mat">Asfalto</span></li>
+            <li class="base"><strong data-i18n="road.base">Base</strong><span data-i18n="road.base.mat">Asfalto</span></li>
+            <li class="subbase"><strong data-i18n="road.subbase">Subbase</strong><span data-i18n="road.subbase.mat">Árido sin ligar</span></li>
+            <li class="subgrade"><strong data-i18n="road.subgrade">Subrasante</strong><span data-i18n="road.subgrade.mat">Terreno existente</span></li>
+          </ol>
+          <figcaption data-i18n="road.caption">Un pavimento flexible, sin escala. Cada capa construida aparece en el presupuesto como partidas con cantidad y unidad: de ahí parte el cálculo de carbono.</figcaption>
+        </figure>
       </div>
+    </section>
 
-      <!-- Key Metrics Bar -->
-      <div class="mt-14 pt-10 border-t border-slate-200/80 dark:border-slate-800 grid grid-cols-2 lg:grid-cols-4 gap-6">
-        <div class="bg-white/70 dark:bg-slate-900/60 p-5 rounded-xl border border-slate-200/60 dark:border-slate-800">
-          <p class="font-mono text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">ISO 3x</p>
-          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1" data-i18n="metrics.m1">Auditoría e Implementación ISO 9001 · 14001 · 45001</p>
+    <section id="research">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 data-i18n="research.title">Del presupuesto de obra a la cifra de carbono</h2>
+          <p data-i18n="research.intro">Dos líneas de trabajo conectadas: una herramienta que estima el carbono de los materiales y una tesis que lo compara con el costo y el plazo.</p>
         </div>
-        <div class="bg-white/70 dark:bg-slate-900/60 p-5 rounded-xl border border-slate-200/60 dark:border-slate-800">
-          <p class="font-mono text-2xl sm:text-3xl font-bold text-brand-600 dark:text-brand-500">A1–A3</p>
-          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1" data-i18n="metrics.m2">Modelado Automatizado de Carbono Embebido (ICE Database)</p>
-        </div>
-        <div class="bg-white/70 dark:bg-slate-900/60 p-5 rounded-xl border border-slate-200/60 dark:border-slate-800">
-          <p class="font-mono text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">PRISMA</p>
-          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1" data-i18n="metrics.m3">Síntesis Metodológica Rigurosa y Benchmarking Empírico</p>
-        </div>
-        <div class="bg-white/70 dark:bg-slate-900/60 p-5 rounded-xl border border-slate-200/60 dark:border-slate-800">
-          <p class="font-mono text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">ES / EN</p>
-          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1" data-i18n="metrics.m4">Ejecución Técnica Bilingüe en Entornos Internacionales</p>
-        </div>
+
+        <article class="study">
+          <header>
+            <h3>boq2carbon</h3>
+            <p class="status" data-i18n="boq.status">Prototipo en desarrollo</p>
+          </header>
+          <p class="study-intro" data-i18n="boq.intro">Herramienta modular en Python que lee presupuestos de obra (Bills of Quantities) y estima el carbono embebido de sus materiales, dejando un rastro que se puede auditar.</p>
+
+          <ol class="steps">
+            <li>
+              <h4 data-i18n="boq.s1.title">Leer</h4>
+              <p data-i18n="boq.s1.body">Extrae cada partida, cantidad y unidad de archivos PDF u hojas de cálculo.</p>
+            </li>
+            <li>
+              <h4 data-i18n="boq.s2.title">Normalizar</h4>
+              <p data-i18n="boq.s2.body">Unifica descripciones y unidades con un diccionario de datos.</p>
+            </li>
+            <li>
+              <h4 data-i18n="boq.s3.title">Vincular</h4>
+              <p data-i18n="boq.s3.body">Asocia cada material con un factor de la base de datos ICE.</p>
+            </li>
+            <li>
+              <h4 data-i18n="boq.s4.title">Calcular</h4>
+              <p data-i18n="boq.s4.body">Multiplica cantidad por factor y conserva el vínculo con la partida original.</p>
+            </li>
+          </ol>
+
+          <p class="note" data-i18n="boq.scope">Alcance: módulos A1–A3, es decir, materias primas, transporte a fábrica y fabricación. No incluye construcción, uso ni fin de vida.</p>
+        </article>
+
+        <article class="study">
+          <header>
+            <h3 data-i18n="phd.title">Costo, carbono y plazo, comparados en conjunto</h3>
+            <p class="status" data-i18n="phd.status">Investigación doctoral en curso</p>
+          </header>
+          <p class="study-intro" data-i18n="phd.body">Estudio cómo evaluar a la vez los sobrecostos, los retrasos y la intensidad de carbono de los proyectos viales, y qué tan fiables son esas comparaciones. Combina revisiones sistemáticas según PRISMA con modelos predictivos para apoyar decisiones en las primeras etapas de diseño.</p>
+        </article>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- CORE PILLARS SECTION -->
-  <section id="pillars" class="py-20 border-b border-slate-200 dark:border-slate-800">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="max-w-3xl mb-14">
-        <p class="font-mono text-xs uppercase tracking-widest text-brand-600 dark:text-brand-500 font-semibold" data-i18n="pillars.kicker">Arquitectura de Competencias</p>
-        <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-2" data-i18n="pillars.title">
-          Tres Dimensiones de Impacto Técnico
-        </h2>
-        <p class="text-slate-600 dark:text-slate-400 mt-3 text-base sm:text-lg" data-i18n="pillars.desc">
-          Integración de gobernanza operativa industrial, rigor metodológico doctoral e ingeniería de software orientada a datos.
-        </p>
+    <section id="projects" class="tinted">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 data-i18n="projects.title">Herramientas abiertas de alimentación y salud</h2>
+          <p data-i18n="projects.intro">Proyectos web gratuitos, en español e inglés, para acercar datos y evidencia a más personas.</p>
+        </div>
+
+        <div class="projects">
+          <article class="project lead">
+            <img src="assets/img/andean-es.webp" data-shot="andean" width="960" height="600" loading="lazy" alt="">
+            <div>
+              <p class="status" data-i18n="andean.status">Prototipo con datos abiertos</p>
+              <h3><a href="andean-crops/" data-i18n="andean.title">Explorador nutricional de cultivos andinos</a></h3>
+              <p data-i18n="andean.body">57 alimentos andinos y amazónicos, 55 de ellos con composición nutricional. Cada valor indica su fuente, el estado del alimento y su nivel de verificación. Se puede comparar por materia seca o por 100 kcal.</p>
+              <span class="go" aria-hidden="true" data-i18n="andean.go">Abrir el explorador</span>
+            </div>
+          </article>
+
+          <article class="project">
+            <img src="assets/img/phase-es.webp" data-shot="phase" width="960" height="600" loading="lazy" alt="">
+            <div>
+              <p class="status" data-i18n="phase.status">Publicado</p>
+              <h3><a href="in-phase/" data-i18n="phase.title">En fase: guía del ciclo menstrual</a></h3>
+              <p data-i18n="phase.body">Explica el ciclo fase por fase para todas las edades, con modelo 3D y cuestionario. Cada consejo muestra qué tan sólida es su evidencia. No es consejo médico.</p>
+              <span class="go" aria-hidden="true" data-i18n="phase.go">Abrir la guía</span>
+            </div>
+          </article>
+
+          <article class="project">
+            <img src="assets/img/plato-es.webp" data-shot="plato" width="960" height="600" loading="lazy" alt="">
+            <div>
+              <p class="status" data-i18n="plato.status">Prototipo, pendiente de revisión nutricional</p>
+              <h3><a href="plato-andino/">Plato Andino</a></h3>
+              <p data-i18n="plato.body">Juego para armar un plato con alimentos andinos y ver su energía, proteína, fibra, hierro y calcio frente a ingestas de referencia FAO/OMS. No es consejo dietético.</p>
+              <span class="go" aria-hidden="true" data-i18n="plato.go">Abrir el juego</span>
+            </div>
+          </article>
+
+          <article class="project">
+            <img src="assets/img/pacha-es.webp" data-shot="pacha" width="960" height="600" loading="lazy" alt="">
+            <div>
+              <p class="status" data-i18n="pacha.status">Publicado</p>
+              <h3><a href="pachamama-bros/" data-i18n="pacha.title">Exploradores de la Pachamama</a></h3>
+              <p data-i18n="pacha.body">Aventura de plataformas de la Amazonía al Altiplano, con lecciones breves y práctica espaciada sobre 13 alimentos sudamericanos. No es consejo dietético.</p>
+              <span class="go" aria-hidden="true" data-i18n="pacha.go">Jugar en línea</span>
+            </div>
+          </article>
+        </div>
+        <p class="note" data-i18n="projects.credits">Los créditos y licencias de las fotografías de alimentos figuran dentro de cada herramienta.</p>
       </div>
+    </section>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-        <!-- Pillar 1 -->
-        <div class="bg-white dark:bg-slate-900 rounded-2xl p-8 border border-slate-200 dark:border-slate-800 hover:border-brand-600/60 transition-all flex flex-col justify-between">
-          <div>
-            <div class="w-12 h-12 rounded-xl bg-slate-900 dark:bg-slate-800 text-white flex items-center justify-center mb-6">
-              <i data-lucide="shield" class="w-6 h-6 text-brand-500"></i>
-            </div>
-            <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white mb-3" data-i18n="pillars.p1.title">
-              1. Gobernanza QHSE & Cumplimiento Industrial
-            </h3>
-            <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-6" data-i18n="pillars.p1.body">
-              Diseño, auditoría y optimización de Sistemas Integrados de Gestión (Calidad, Seguridad y Salud Ocupacional, y Medio Ambiente) en sectores de alta criticidad como aviación y energía. Mitigación operativa de riesgos y cultura de cero incidentes.
-            </p>
-          </div>
-          <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex flex-wrap gap-2">
-            <span class="px-2.5 py-1 text-xs font-mono bg-slate-100 dark:bg-slate-800 rounded-md">ISO 9001</span>
-            <span class="px-2.5 py-1 text-xs font-mono bg-slate-100 dark:bg-slate-800 rounded-md">ISO 14001</span>
-            <span class="px-2.5 py-1 text-xs font-mono bg-slate-100 dark:bg-slate-800 rounded-md">ISO 45001</span>
-            <span class="px-2.5 py-1 text-xs font-mono bg-slate-100 dark:bg-slate-800 rounded-md">Risk Bowtie</span>
-          </div>
+    <section id="standards">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 data-i18n="std.title">Normas con las que trabajo</h2>
+          <p data-i18n="std.intro">Diseño, auditoría y mejora de sistemas integrados de gestión en sectores de alta criticidad, y contabilidad de carbono en infraestructura.</p>
         </div>
 
-        <!-- Pillar 2 -->
-        <div class="bg-white dark:bg-slate-900 rounded-2xl p-8 border border-slate-200 dark:border-slate-800 hover:border-brand-600/60 transition-all flex flex-col justify-between">
-          <div>
-            <div class="w-12 h-12 rounded-xl bg-slate-900 dark:bg-slate-800 text-white flex items-center justify-center mb-6">
-              <i data-lucide="scale" class="w-6 h-6 text-brand-500"></i>
-            </div>
-            <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white mb-3" data-i18n="pillars.p2.title">
-              2. Descarbonización de Infraestructura (PhD)
-            </h3>
-            <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-6" data-i18n="pillars.p2.body">
-              Desarrollo de marcos de fiabilidad empírica para evaluar compensaciones entre costo, emisiones de carbono y cronograma en proyectos de construcción vial. Contabilidad de carbono embebido (etapas A1–A3) alineada con estándares internacionales PAS 2080, EN 15978 y factores de la base de datos ICE.
-            </p>
-          </div>
-          <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex flex-wrap gap-2">
-            <span class="px-2.5 py-1 text-xs font-mono bg-slate-100 dark:bg-slate-800 rounded-md">LCA A1–A3</span>
-            <span class="px-2.5 py-1 text-xs font-mono bg-slate-100 dark:bg-slate-800 rounded-md">ICE Database</span>
-            <span class="px-2.5 py-1 text-xs font-mono bg-slate-100 dark:bg-slate-800 rounded-md">PRISMA SLR</span>
-            <span class="px-2.5 py-1 text-xs font-mono bg-slate-100 dark:bg-slate-800 rounded-md">PAS 2080</span>
-          </div>
-        </div>
-
-        <!-- Pillar 3 -->
-        <div class="bg-white dark:bg-slate-900 rounded-2xl p-8 border border-slate-200 dark:border-slate-800 hover:border-brand-600/60 transition-all flex flex-col justify-between">
-          <div>
-            <div class="w-12 h-12 rounded-xl bg-slate-900 dark:bg-slate-800 text-white flex items-center justify-center mb-6">
-              <i data-lucide="code-2" class="w-6 h-6 text-brand-500"></i>
-            </div>
-            <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white mb-3" data-i18n="pillars.p3.title">
-              3. Pipelines de Datos, NLP & IA Aplicada
-            </h3>
-            <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-6" data-i18n="pillars.p3.body">
-              Arquitectura de herramientas computacionales en Python para extracción automatizada de entidades en presupuestos de obra (BoQ), mapeo semántico de factores de emisión y despliegue de agentes inteligentes sobre infraestructura Google Cloud (Vertex AI / Cloud Run).
-            </p>
-          </div>
-          <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex flex-wrap gap-2">
-            <span class="px-2.5 py-1 text-xs font-mono bg-slate-100 dark:bg-slate-800 rounded-md">Python / PyTorch</span>
-            <span class="px-2.5 py-1 text-xs font-mono bg-slate-100 dark:bg-slate-800 rounded-md">spaCy / Transformers</span>
-            <span class="px-2.5 py-1 text-xs font-mono bg-slate-100 dark:bg-slate-800 rounded-md">XGBoost</span>
-            <span class="px-2.5 py-1 text-xs font-mono bg-slate-100 dark:bg-slate-800 rounded-md">Vertex AI</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- RESEARCH & COMPUTATIONAL SYSTEMS SECTION -->
-  <section id="research" class="py-20 bg-white dark:bg-slate-900/50 border-b border-slate-200 dark:border-slate-800">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
-        <div class="max-w-2xl">
-          <p class="font-mono text-xs uppercase tracking-widest text-brand-600 dark:text-brand-500 font-semibold" data-i18n="research.kicker">I+D+i & Ingeniería de Software</p>
-          <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-2" data-i18n="research.title">
-            Proyectos de Investigación y Sistemas Computacionales
-          </h2>
-        </div>
-        <p class="font-mono text-xs text-slate-500 dark:text-slate-400" data-i18n="research.note">
-          Metodología empírica · Validación reproducible
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-        <!-- Project 1: boq2carbon -->
-        <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 p-8 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between gap-4 mb-4">
-              <span class="px-3 py-1 rounded-full text-xs font-mono font-semibold bg-brand-100 dark:bg-brand-900/50 text-brand-700 dark:text-brand-300">
-                Python Pipeline · Embodied Carbon
-              </span>
-              <span class="font-mono text-xs text-slate-400">ICE Database · A1–A3</span>
-            </div>
-            <h3 class="font-display text-2xl font-bold text-slate-900 dark:text-white mb-3" data-i18n="research.p1.title">
-              boq2carbon: Inventario Automatizado de Carbono Embebido
-            </h3>
-            <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-6" data-i18n="research.p1.desc">
-              Pipeline modular en Python diseñado para ingerir presupuestos de construcción (Bill of Quantities en PDF y hojas de cálculo), normalizar unidades mediante diccionarios de datos estandarizados y vincular partidas con factores de emisión del Inventory of Carbon and Energy (ICE Database) para cuantificar emisiones A1–A3 con trazabilidad auditable.
-            </p>
-          </div>
-          <div class="pt-4 border-t border-slate-200/70 dark:border-slate-800 flex items-center justify-between text-xs font-mono text-slate-500">
-            <span>Stack: Python · NLP Entity Mapping · Pandas</span>
-            <span class="text-brand-600 dark:text-brand-400 font-semibold" data-i18n="research.p1.status">Prototipo Validado</span>
-          </div>
-        </div>
-
-        <!-- Project 2: PhD Reliability Framework -->
-        <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 p-8 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between gap-4 mb-4">
-              <span class="px-3 py-1 rounded-full text-xs font-mono font-semibold bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-slate-200">
-                Doctoral Research · PRISMA
-              </span>
-              <span class="font-mono text-xs text-slate-400">Cost · Carbon · Time</span>
-            </div>
-            <h3 class="font-display text-2xl font-bold text-slate-900 dark:text-white mb-3" data-i18n="research.p2.title">
-              Marco de Fiabilidad para Infraestructura de Transporte
-            </h3>
-            <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-6" data-i18n="research.p2.desc">
-              Investigación doctoral enfocada en el benchmarking simultáneo de desviaciones de costo, cronograma e intensidad de carbono en proyectos viales. Incluye revisiones sistemáticas de literatura bajo directrices PRISMA y modelado predictivo para la toma de decisiones en etapas tempranas de diseño.
-            </p>
-          </div>
-          <div class="pt-4 border-t border-slate-200/70 dark:border-slate-800 flex items-center justify-between text-xs font-mono text-slate-500">
-            <span>Methods: Econometrics · ML · PRISMA</span>
-            <span class="text-brand-600 dark:text-brand-400 font-semibold" data-i18n="research.p2.status">Investigación en Curso</span>
-          </div>
-        </div>
-
-        <!-- Project 3: Andean Crops Nutrient Composition Explorer (static copy in /andean-crops/) -->
-        <div class="lg:col-span-2 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 p-8 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between gap-4 mb-4">
-              <span class="px-3 py-1 rounded-full text-xs font-mono font-semibold bg-brand-100 dark:bg-brand-900/50 text-brand-700 dark:text-brand-300">
-                Open Data · Food Composition
-              </span>
-              <span class="font-mono text-xs text-slate-400">FAO/INFOODS · JSON Schema</span>
-            </div>
-            <h3 class="font-display text-2xl font-bold text-slate-900 dark:text-white mb-3" data-i18n="research.p3.title">
-              Explorador de Composición Nutricional de Cultivos Andinos
-            </h3>
-            <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-6" data-i18n="research.p3.desc">
-              Conjunto de datos curado y visor web de 30 cultivos andinos (granos, raíces y tubérculos, leguminosas, frutas y ajíes), con fotografías y, por ahora para 15 de ellos, composición proximal, energía y minerales seleccionados. Cada valor documenta su fuente, el estado del alimento y su nivel de verificación; permite comparar por materia seca o por 100 kcal e incluye controles automáticos de calidad de datos.
-            </p>
-            <a href="andean-crops/" class="inline-flex items-center gap-2 px-5 py-2.5 mb-6 rounded-xl bg-slate-900 dark:bg-brand-600 text-white font-display font-semibold text-sm hover:bg-brand-600 dark:hover:bg-brand-500 shadow-sm transition-all">
-              <span data-i18n="research.p3.link">Abrir el explorador</span>
-              <i data-lucide="arrow-up-right" class="w-4 h-4" aria-hidden="true"></i>
-            </a>
-          </div>
-          <div class="pt-4 border-t border-slate-200/70 dark:border-slate-800 flex items-center justify-between text-xs font-mono text-slate-500">
-            <span>Stack: JavaScript · JSON Schema · node:test</span>
-            <span class="text-brand-600 dark:text-brand-400 font-semibold" data-i18n="research.p3.status">Prototipo · Datos en verificación</span>
-          </div>
-        </div>
-
-        <!-- Project 4: In Phase · En fase (static copy in /in-phase/) -->
-        <div class="lg:col-span-2 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 p-8 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between gap-4 mb-4">
-              <span class="px-3 py-1 rounded-full text-xs font-mono font-semibold bg-brand-100 dark:bg-brand-900/50 text-brand-700 dark:text-brand-300">
-                Health Information · Bilingual
-              </span>
-              <span class="font-mono text-xs text-slate-400">ES · EN · Evidence labels</span>
-            </div>
-            <h3 class="font-display text-2xl font-bold text-slate-900 dark:text-white mb-3" data-i18n="research.p4.title">
-              En fase: guía del ciclo menstrual
-            </h3>
-            <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-6" data-i18n="research.p4.desc">
-              Guía web bilingüe (español e inglés) que explica el ciclo menstrual fase por fase: hormonas, ánimo, alimentación, ejercicio y productividad. Incluye una calculadora de fase, una gráfica hormonal ilustrativa y una etiqueta de evidencia con fuente numerada en cada recomendación. Información general, no un consejo médico.
-            </p>
-            <a href="in-phase/" class="inline-flex items-center gap-2 px-5 py-2.5 mb-6 rounded-xl bg-slate-900 dark:bg-brand-600 text-white font-display font-semibold text-sm hover:bg-brand-600 dark:hover:bg-brand-500 shadow-sm transition-all">
-              <span data-i18n="research.p4.link">Abrir la guía</span>
-              <i data-lucide="arrow-up-right" class="w-4 h-4" aria-hidden="true"></i>
-            </a>
-          </div>
-          <div class="pt-4 border-t border-slate-200/70 dark:border-slate-800 flex items-center justify-between text-xs font-mono text-slate-500">
-            <span>Stack: HTML · CSS · JavaScript · node:test</span>
-            <span class="text-brand-600 dark:text-brand-400 font-semibold" data-i18n="research.p4.status">Publicado</span>
-          </div>
-        </div>
-
-        <!-- Project 5: Plato Andino (static copy in /plato-andino/; two versions) -->
-        <div class="lg:col-span-2 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 p-8 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between gap-4 mb-4">
-              <span class="px-3 py-1 rounded-full text-xs font-mono font-semibold bg-brand-100 dark:bg-brand-900/50 text-brand-700 dark:text-brand-300">
-                Educational Game · Bilingual
-              </span>
-              <span class="font-mono text-xs text-slate-400">ES · EN · Two versions</span>
-            </div>
-            <h3 class="font-display text-2xl font-bold text-slate-900 dark:text-white mb-3" data-i18n="research.p5.title">
-              Plato Andino: juego para armar un plato equilibrado
-            </h3>
-            <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-6" data-i18n="research.p5.desc">
-              Prototipo de juego web bilingüe (español e inglés) en el que se arma un plato con alimentos andinos y se evalúa en energía, proteína, fibra, hierro y calcio frente a ingestas de referencia FAO/OMS, con datos del explorador de cultivos andinos. Se conservan dos versiones independientes de la misma especificación. Para investigación y enseñanza; no es un consejo dietético ni médico.
-            </p>
-            <a href="plato-andino/" class="inline-flex items-center gap-2 px-5 py-2.5 mb-6 rounded-xl bg-slate-900 dark:bg-brand-600 text-white font-display font-semibold text-sm hover:bg-brand-600 dark:hover:bg-brand-500 shadow-sm transition-all">
-              <span data-i18n="research.p5.link">Abrir el juego</span>
-              <i data-lucide="arrow-up-right" class="w-4 h-4" aria-hidden="true"></i>
-            </a>
-          </div>
-          <div class="pt-4 border-t border-slate-200/70 dark:border-slate-800 flex items-center justify-between text-xs font-mono text-slate-500">
-            <span>Stack: TypeScript · Preact · Vite · Vitest</span>
-            <span class="text-brand-600 dark:text-brand-400 font-semibold" data-i18n="research.p5.status">Prototipo · Pendiente de revisión nutricional</span>
-          </div>
-        </div>
-
-        <!-- Project 6: Pachamama Explorers / Exploradores de la Pachamama (static copy in /pachamama-bros/) -->
-        <div class="lg:col-span-2 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 p-8 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between gap-4 mb-4">
-              <span class="px-3 py-1 rounded-full text-xs font-mono font-semibold bg-brand-100 dark:bg-brand-900/50 text-brand-700 dark:text-brand-300">
-                Educational Game · Bilingual
-              </span>
-              <span class="font-mono text-xs text-slate-400">ES · EN · 4 Elevation Zones</span>
-            </div>
-            <h3 class="font-display text-2xl font-bold text-slate-900 dark:text-white mb-3" data-i18n="research.p6.title">
-              Exploradores de la Pachamama: aventura de superalimentos sudamericanos
-            </h3>
-            <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-6" data-i18n="research.p6.desc">
-              Juego web bilingüe (español e inglés) que combina ocho niveles de plataformas en 16 bits —ascendiendo desde la Amazonía hasta el Altiplano andino— con lecciones interactivas breves de nutrición sobre 13 alimentos endémicos sudamericanos (camu camu, açaí, yuca, lúcuma, cacao, chirimoya, ají amarillo, aguaymanto, maracuyá, quinua, maca, maíz morado y papas nativas). Incluye guía de campo y práctica con repetición espaciada. Para divulgación y enseñanza; no constituye consejo médico ni dietético.
-            </p>
-            <a href="pachamama-bros/" class="inline-flex items-center gap-2 px-5 py-2.5 mb-6 rounded-xl bg-slate-900 dark:bg-brand-600 text-white font-display font-semibold text-sm hover:bg-brand-600 dark:hover:bg-brand-500 shadow-sm transition-all">
-              <span data-i18n="research.p6.link">Jugar en línea</span>
-              <i data-lucide="arrow-up-right" class="w-4 h-4" aria-hidden="true"></i>
-            </a>
-          </div>
-          <div class="pt-4 border-t border-slate-200/70 dark:border-slate-800 flex items-center justify-between text-xs font-mono text-slate-500">
-            <span>Stack: TypeScript · React · Canvas 2D · Web Audio · Vite</span>
-            <span class="text-brand-600 dark:text-brand-400 font-semibold" data-i18n="research.p6.status">Publicado · Jugable en navegador</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ISO & GOVERNANCE MATRIX SECTION -->
-  <section id="iso-matrix" class="py-20 border-b border-slate-200 dark:border-slate-800">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="max-w-3xl mb-12">
-        <p class="font-mono text-xs uppercase tracking-widest text-brand-600 dark:text-brand-500 font-semibold" data-i18n="iso.kicker">Estándares Internacionales</p>
-        <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-2" data-i18n="iso.title">
-          Matriz de Gobernanza QHSE y Descarbonización
-        </h2>
-      </div>
-
-      <div class="overflow-x-auto bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
-        <table class="w-full text-left border-collapse">
+        <table>
           <thead>
-            <tr class="border-b border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-800/50 text-xs font-mono uppercase text-slate-500 dark:text-slate-400">
-              <th class="py-4 px-6" data-i18n="iso.col1">Norma / Marco</th>
-              <th class="py-4 px-6" data-i18n="iso.col2">Dominio Operativo</th>
-              <th class="py-4 px-6" data-i18n="iso.col3">Aplicación Estratégica y Entregables</th>
+            <tr>
+              <th scope="col" data-i18n="std.col1">Norma</th>
+              <th scope="col" data-i18n="std.col2">Ámbito</th>
+              <th scope="col" data-i18n="std.col3">Aplicación</th>
             </tr>
           </thead>
-          <tbody class="divide-y divide-slate-200 dark:divide-slate-800 text-sm">
-            <tr class="hover:bg-slate-50/60 dark:hover:bg-slate-800/30 transition-colors">
-              <td class="py-4 px-6 font-mono font-semibold text-brand-600 dark:text-brand-400 whitespace-nowrap">ISO 9001</td>
-              <td class="py-4 px-6 font-medium text-slate-900 dark:text-white" data-i18n="iso.r1.domain">Gestión de Calidad y Procesos</td>
-              <td class="py-4 px-6 text-slate-600 dark:text-slate-400" data-i18n="iso.r1.app">Estandarización de procesos críticos, control estadístico, auditorías internas/externas y mejora continua (Lean / Six Sigma).</td>
+          <tbody>
+            <tr>
+              <th scope="row">ISO 9001</th>
+              <td data-i18n="std.r1.area">Calidad y procesos</td>
+              <td data-i18n="std.r1.use">Estandarización de procesos críticos, control estadístico, auditorías internas y externas, y mejora continua (Lean, Six Sigma).</td>
             </tr>
-            <tr class="hover:bg-slate-50/60 dark:hover:bg-slate-800/30 transition-colors">
-              <td class="py-4 px-6 font-mono font-semibold text-brand-600 dark:text-brand-400 whitespace-nowrap">ISO 14001</td>
-              <td class="py-4 px-6 font-medium text-slate-900 dark:text-white" data-i18n="iso.r2.domain">Desempeño Ambiental</td>
-              <td class="py-4 px-6 text-slate-600 dark:text-slate-400" data-i18n="iso.r2.app">Evaluación de impacto de ciclo de vida, matrices de aspectos ambientales, control de residuos y cumplimiento legal en energía e infraestructura.</td>
+            <tr>
+              <th scope="row">ISO 14001</th>
+              <td data-i18n="std.r2.area">Gestión ambiental</td>
+              <td data-i18n="std.r2.use">Matrices de aspectos ambientales, control de residuos y cumplimiento legal en energía e infraestructura.</td>
             </tr>
-            <tr class="hover:bg-slate-50/60 dark:hover:bg-slate-800/30 transition-colors">
-              <td class="py-4 px-6 font-mono font-semibold text-brand-600 dark:text-brand-400 whitespace-nowrap">ISO 45001</td>
-              <td class="py-4 px-6 font-medium text-slate-900 dark:text-white" data-i18n="iso.r3.domain">Seguridad y Salud Ocupacional</td>
-              <td class="py-4 px-6 text-slate-600 dark:text-slate-400" data-i18n="iso.r3.app">Identificación de peligros (IPERC), análisis de causa raíz (RCA), gestión de contratistas y protocolos de seguridad operacional en aviación e industria.</td>
+            <tr>
+              <th scope="row">ISO 45001</th>
+              <td data-i18n="std.r3.area">Seguridad y salud en el trabajo</td>
+              <td data-i18n="std.r3.use">Identificación de peligros y evaluación de riesgos (IPERC), análisis de causa raíz, gestión de contratistas y seguridad operacional en aviación e industria.</td>
             </tr>
-            <tr class="hover:bg-slate-50/60 dark:hover:bg-slate-800/30 transition-colors">
-              <td class="py-4 px-6 font-mono font-semibold text-brand-600 dark:text-brand-400 whitespace-nowrap">PAS 2080 / EN 15978</td>
-              <td class="py-4 px-6 font-medium text-slate-900 dark:text-white" data-i18n="iso.r4.domain">Carbono en Infraestructura</td>
-              <td class="py-4 px-6 text-slate-600 dark:text-slate-400" data-i18n="iso.r4.app">Cuantificación de carbono embebido (A1–A3), integración de factores de la base de datos ICE y evaluación de líneas base de descarbonización en obras civiles.</td>
+            <tr>
+              <th scope="row">PAS 2080, EN 17472</th>
+              <td data-i18n="std.r4.area">Carbono en infraestructura</td>
+              <td data-i18n="std.r4.use">Cuantificación del carbono embebido en la etapa de producto (A1–A3) con factores de la base de datos ICE, y líneas base para obras civiles.</td>
             </tr>
           </tbody>
         </table>
-      </div>
-    </div>
-  </section>
 
-  <!-- ACADEMIC & CAREER TRAJECTORY -->
-  <section id="trajectory" class="py-20 bg-white dark:bg-slate-900/50 border-b border-slate-200 dark:border-slate-800">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="max-w-3xl mb-14">
-        <p class="font-mono text-xs uppercase tracking-widest text-brand-600 dark:text-brand-500 font-semibold" data-i18n="traj.kicker">Evolución Profesional y Académica</p>
-        <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-2" data-i18n="traj.title">
-          Trayectoria Internacional
-        </h2>
-      </div>
-
-      <div class="relative border-l-2 border-brand-600/40 dark:border-brand-500/40 ml-4 sm:ml-6 pl-8 space-y-12">
-        <!-- Milestone 1 -->
-        <div class="relative">
-          <div class="absolute -left-[41px] top-1 w-5 h-5 rounded-full bg-brand-600 border-4 border-white dark:border-slate-950"></div>
-          <span class="font-mono text-xs uppercase tracking-wider text-brand-600 dark:text-brand-400 font-semibold" data-i18n="traj.t1.date">Actualidad · Reino Unido</span>
-          <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white mt-1" data-i18n="traj.t1.role">
-            Investigadora Doctoral (PhD) — Descarbonización y Fiabilidad de Infraestructura Vial
-          </h3>
-          <p class="text-slate-600 dark:text-slate-400 text-sm mt-2 max-w-3xl leading-relaxed" data-i18n="traj.t1.desc">
-            Desarrollo de modelos empíricos y herramientas computacionales para evaluar el desempeño conjunto de costo, tiempo y carbono embebido en proyectos de infraestructura de transporte.
-          </p>
-        </div>
-
-        <!-- Milestone 2 -->
-        <div class="relative">
-          <div class="absolute -left-[41px] top-1 w-5 h-5 rounded-full bg-slate-400 dark:bg-slate-600 border-4 border-white dark:border-slate-950"></div>
-          <span class="font-mono text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold" data-i18n="traj.t2.date">Reino Unido · Posgrado de Excelencia</span>
-          <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white mt-1" data-i18n="traj.t2.role">
-            Maestría en Ciencias (MSc) — University of Birmingham (Distinción al Mérito)
-          </h3>
-          <p class="text-slate-600 dark:text-slate-400 text-sm mt-2 max-w-3xl leading-relaxed" data-i18n="traj.t2.desc">
-            Especialización avanzada en gestión de ingeniería, optimización de sistemas complejos, análisis de riesgos y sostenibilidad industrial.
-          </p>
-        </div>
-
-        <!-- Milestone 3 -->
-        <div class="relative">
-          <div class="absolute -left-[41px] top-1 w-5 h-5 rounded-full bg-slate-400 dark:bg-slate-600 border-4 border-white dark:border-slate-950"></div>
-          <span class="font-mono text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold" data-i18n="traj.t3.date">Experiencia Industrial · Aviación & Energía</span>
-          <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white mt-1" data-i18n="traj.t3.role">
-            Liderazgo en Sistemas QHSE e Ingeniería Industrial
-          </h3>
-          <p class="text-slate-600 dark:text-slate-400 text-sm mt-2 max-w-3xl leading-relaxed" data-i18n="traj.t3.desc">
-            Dirección y aseguramiento de cumplimiento normativo, auditorías trinorma (ISO 9001, ISO 14001, ISO 45001), gestión de riesgos operacionales y mejora continua en operaciones críticas del sector energético y aeronáutico.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- STRATEGIC CONTACT / CTA WITH VERIFIED PROFILES -->
-  <section id="contact" class="py-20">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="rounded-3xl bg-slate-900 dark:bg-slate-900 border border-slate-800 p-8 sm:p-14 text-white shadow-2xl relative overflow-hidden">
-        <div class="relative z-10 max-w-2xl space-y-5">
-          <span class="font-mono text-xs uppercase tracking-widest text-brand-400" data-i18n="contact.kicker">Colaboración Estratégica Inmediata</span>
-          <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight" data-i18n="contact.title">
-            ¿Listo para transformar la gestión QHSE o descarbonizar proyectos de infraestructura?
-          </h2>
-          <p class="text-slate-300 text-base leading-relaxed" data-i18n="contact.desc">
-            Disponible para colaboraciones de investigación académica, consultoría en sistemas integrados ISO, auditorías técnicas y desarrollo de soluciones analíticas de carbono.
-          </p>
-          <div class="pt-4 flex flex-wrap gap-4">
-            <a href="https://www.linkedin.com/in/annie-espinoza-3ab89686/" target="_blank" rel="noopener noreferrer"
-              class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-display font-semibold text-sm transition-all shadow-sm">
-              <i data-lucide="linkedin" class="w-4 h-4"></i>
-              <span data-i18n="contact.linkedin">Conectar en LinkedIn</span>
-            </a>
-            <a href="https://github.com/Anniececy" target="_blank" rel="noopener noreferrer"
-              class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-100 font-display font-semibold text-sm transition-all shadow-sm">
-              <i data-lucide="github" class="w-4 h-4"></i>
-              <span data-i18n="contact.github">Repositorios en GitHub</span>
-            </a>
+        <dl class="tools">
+          <div>
+            <dt data-i18n="tools.risk">Riesgo y mejora</dt>
+            <dd data-i18n="tools.risk.list">Bowtie, IPERC, análisis de causa raíz, Lean, Six Sigma</dd>
           </div>
+          <div>
+            <dt data-i18n="tools.data">Datos y aprendizaje automático</dt>
+            <dd>Python, pandas, PyTorch, spaCy, Transformers, XGBoost</dd>
+          </div>
+          <div>
+            <dt data-i18n="tools.cloud">Despliegue</dt>
+            <dd>Google Cloud (Vertex AI, Cloud Run)</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section id="career" class="tinted">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 data-i18n="career.title">Trayectoria</h2>
+        </div>
+        <ol class="career">
+          <li>
+            <p class="when" data-i18n="career.c1.when">Actualidad, Reino Unido</p>
+            <div>
+              <h3 data-i18n="career.c1.role">Investigadora doctoral (PhD) en descarbonización de infraestructura vial</h3>
+              <p data-i18n="career.c1.body">Modelos empíricos y herramientas computacionales para evaluar en conjunto el costo, el plazo y el carbono embebido de los proyectos de transporte.</p>
+            </div>
+          </li>
+          <li>
+            <p class="when" data-i18n="career.c2.when">Posgrado, Reino Unido</p>
+            <div>
+              <h3 data-i18n="career.c2.role">Maestría (MSc), University of Birmingham</h3>
+              <p data-i18n="career.c2.body">Gestión de ingeniería, optimización de sistemas complejos, análisis de riesgos y sostenibilidad industrial.</p>
+            </div>
+          </li>
+          <li>
+            <p class="when" data-i18n="career.c3.when">Industria, aviación y energía</p>
+            <div>
+              <h3 data-i18n="career.c3.role">Líder de sistemas QHSE e ingeniera industrial</h3>
+              <p data-i18n="career.c3.body">Cumplimiento normativo, auditorías trinorma (ISO 9001, 14001 y 45001), gestión de riesgos operacionales y mejora continua en operaciones críticas.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
+      <div class="wrap">
+        <h2 data-i18n="contact.title">Conversemos</h2>
+        <p data-i18n="contact.body">Estoy disponible para colaborar en investigación, consultoría en sistemas ISO, auditorías técnicas y análisis de carbono en infraestructura.</p>
+        <div class="actions">
+          <a class="button" href="https://www.linkedin.com/in/annie-espinoza-3ab89686/" target="_blank" rel="noopener noreferrer" data-i18n="contact.linkedin">Escribirme en LinkedIn</a>
+          <a class="button quiet" href="https://github.com/Anniececy" target="_blank" rel="noopener noreferrer" data-i18n="contact.github">Ver mi GitHub</a>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
-  <!-- FOOTER -->
-  <footer class="py-10 border-t border-slate-200 dark:border-slate-800 text-center text-xs text-slate-500 dark:text-slate-400">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+  <footer class="site-footer">
+    <div class="wrap">
       <p data-i18n="footer.rights">© 2026 Annie Cecy Espinoza Arispe. Todos los derechos reservados.</p>
-      <div class="flex items-center gap-4 font-mono">
-        <a href="https://www.linkedin.com/in/annie-espinoza-3ab89686/" target="_blank" rel="noopener noreferrer" class="hover:text-brand-600 transition-colors">LinkedIn</a>
-        <span>·</span>
-        <a href="https://github.com/Anniececy" target="_blank" rel="noopener noreferrer" class="hover:text-brand-600 transition-colors">GitHub</a>
-      </div>
+      <a href="#top" data-i18n="footer.top">Volver arriba</a>
     </div>
   </footer>
-
-  <!-- BILINGUAL I18N, PHOTO RESOLVER & THEME ENGINE -->
-  <script>
-    (function initCompactProtectedPhoto() {
-      const candidates = [
-        'Annie%20Photo.jpg',
-        'Annie%20photo.jpg',
-        'Annie%20Photo.jpeg',
-        'Annie%20Photo.JPG',
-        'Annie%20Photo.png',
-        'images/Annie%20Photo.jpg',
-        'assets/Annie%20Photo.jpg'
-      ];
-
-      const portraitImg = document.getElementById('annie-portrait');
-      const portraitFallback = document.getElementById('portrait-fallback');
-      const navAvatar = document.getElementById('nav-avatar');
-      const navInitials = document.getElementById('nav-initials');
-
-      let resolved = false;
-
-      candidates.forEach(candidateUrl => {
-        const tester = new Image();
-        tester.onload = function() {
-          if (resolved) return;
-          resolved = true;
-
-          portraitImg.src = candidateUrl;
-          portraitImg.style.display = 'block';
-          if (portraitFallback) portraitFallback.style.display = 'none';
-
-          if (navAvatar) {
-            navAvatar.src = candidateUrl;
-            navAvatar.style.display = 'block';
-          }
-          if (navInitials) navInitials.style.display = 'none';
-        };
-        tester.src = candidateUrl;
-      });
-    })();
-
-    const translations = {
-      es: {
-        metaTitle: "Annie Cecy Espinoza Arispe | Líder QHSE, Investigadora PhD & Ingeniera Industrial",
-        metaDesc: "Portafolio ejecutivo y académico de Annie Cecy Espinoza Arispe. Ingeniera Industrial, MSc (University of Birmingham), Investigadora PhD en Descarbonización de Infraestructura Vial y Sistemas QHSE.",
-        "nav.subtitle": "MSc · Investigadora PhD · Líder QHSE",
-        "nav.pillars": "Pilares",
-        "nav.research": "Investigación & IA",
-        "nav.iso": "Sistemas ISO",
-        "nav.trajectory": "Trayectoria",
-        "nav.contact": "Contacto",
-        "hero.badge": "Reino Unido · Gobernanza QHSE, Descarbonización & Ciencia de Datos",
-        "hero.title.part1": "Ingeniería de Excelencia en",
-        "hero.title.part2": "Seguridad, Calidad, Medio Ambiente y Descarbonización.",
-        "hero.subtitle": "Ingeniera Industrial con Maestría (MSc) por la Universidad de Birmingham (con Distinción al Mérito) e Investigadora Doctoral (PhD) en descarbonización de infraestructura de transporte. Especialista en cumplimiento normativo crítico (aviación y energía), sistemas integrados ISO y modelado computacional de emisiones de carbono (A1–A3).",
-        "hero.cta.primary": "Colaboración Estratégica",
-        "hero.cta.secondary": "Explorar Investigación & Software",
-        "card.header": "Perfil Ejecutivo",
-        "card.role": "Arquitectura QHSE · Investigadora PhD · MSc",
-        "card.item1.title": "Investigadora PhD (Reino Unido)",
-        "card.item1.desc": "Benchmarking de fiabilidad en costo, carbono y plazo en obras viales.",
-        "card.item2.title": "MSc University of Birmingham",
-        "card.item2.desc": "Graduada con Distinción al Mérito · Ingeniería Industrial.",
-        "card.item3.title": "Liderazgo Multisectorial QHSE",
-        "card.item3.desc": "Sistemas integrados ISO 9001, ISO 14001 e ISO 45001 en aviación y energía.",
-        "card.item4.title": "Ingeniería Computacional & IA",
-        "card.item4.desc": "Python, NLP, PyTorch, GCP Vertex AI y automatización de carbono embebido.",
-        "metrics.m1": "Auditoría e Implementación ISO 9001 · 14001 · 45001",
-        "metrics.m2": "Modelado Automatizado de Carbono Embebido (ICE Database)",
-        "metrics.m3": "Síntesis Metodológica Rigurosa y Benchmarking Empírico",
-        "metrics.m4": "Ejecución Técnica Bilingüe en Entornos Internacionales",
-        "pillars.kicker": "Arquitectura de Competencias",
-        "pillars.title": "Tres Dimensiones de Impacto Técnico",
-        "pillars.desc": "Integración de gobernanza operativa industrial, rigor metodológico doctoral e ingeniería de software orientada a datos.",
-        "pillars.p1.title": "1. Gobernanza QHSE & Cumplimiento Industrial",
-        "pillars.p1.body": "Diseño, auditoría y optimización de Sistemas Integrados de Gestión (Calidad, Seguridad y Salud Ocupacional, y Medio Ambiente) en sectores de alta criticidad como aviación y energía. Mitigación operativa de riesgos y cultura de cero incidentes.",
-        "pillars.p2.title": "2. Descarbonización de Infraestructura (PhD)",
-        "pillars.p2.body": "Desarrollo de marcos de fiabilidad empírica para evaluar compensaciones entre costo, emisiones de carbono y cronograma en proyectos de construcción vial. Contabilidad de carbono embebido (etapas A1–A3) alineada con estándares internacionales PAS 2080, EN 15978 y factores de la base de datos ICE.",
-        "pillars.p3.title": "3. Pipelines de Datos, NLP & IA Aplicada",
-        "pillars.p3.body": "Arquitectura de herramientas computacionales en Python para extracción automatizada de entidades en presupuestos de obra (BoQ), mapeo semántico de factores de emisión y despliegue de agentes inteligentes sobre infraestructura Google Cloud (Vertex AI / Cloud Run).",
-        "research.kicker": "I+D+i & Ingeniería de Software",
-        "research.title": "Proyectos de Investigación y Sistemas Computacionales",
-        "research.note": "Metodología empírica · Validación reproducible",
-        "research.p1.title": "boq2carbon: Inventario Automatizado de Carbono Embebido",
-        "research.p1.desc": "Pipeline modular en Python diseñado para ingerir presupuestos de construcción (Bill of Quantities en PDF y hojas de cálculo), normalizar unidades mediante diccionarios de datos estandarizados y vincular partidas con factores de emisión del Inventory of Carbon and Energy (ICE Database) para cuantificar emisiones A1–A3 con trazabilidad auditable.",
-        "research.p1.status": "Prototipo Validado",
-        "research.p2.title": "Marco de Fiabilidad para Infraestructura de Transporte",
-        "research.p2.desc": "Investigación doctoral enfocada en el benchmarking simultáneo de desviaciones de costo, cronograma e intensidad de carbono en proyectos viales. Incluye revisiones sistemáticas de literatura bajo directrices PRISMA y modelado predictivo para la toma de decisiones en etapas tempranas de diseño.",
-        "research.p2.status": "Investigación en Curso",
-        "research.p3.title": "Explorador de Composición Nutricional de Cultivos Andinos",
-        "research.p3.desc": "Conjunto de datos curado y visor web de 30 cultivos andinos (granos, raíces y tubérculos, leguminosas, frutas y ajíes), con fotografías y, por ahora para 15 de ellos, composición proximal, energía y minerales seleccionados. Cada valor documenta su fuente, el estado del alimento y su nivel de verificación; permite comparar por materia seca o por 100 kcal e incluye controles automáticos de calidad de datos.",
-        "research.p3.link": "Abrir el explorador",
-        "research.p3.status": "Prototipo · Datos en verificación",
-        "research.p4.title": "En fase: guía del ciclo menstrual",
-        "research.p4.desc": "Guía web bilingüe (español e inglés) que explica el ciclo menstrual fase por fase: hormonas, ánimo, alimentación, ejercicio y productividad. Incluye una calculadora de fase, una gráfica hormonal ilustrativa y una etiqueta de evidencia con fuente numerada en cada recomendación. Información general, no un consejo médico.",
-        "research.p4.link": "Abrir la guía",
-        "research.p4.status": "Publicado",
-        "research.p5.title": "Plato Andino: juego para armar un plato equilibrado",
-        "research.p5.desc": "Prototipo de juego web bilingüe (español e inglés) en el que se arma un plato con alimentos andinos y se evalúa en energía, proteína, fibra, hierro y calcio frente a ingestas de referencia FAO/OMS, con datos del explorador de cultivos andinos. Se conservan dos versiones independientes de la misma especificación. Para investigación y enseñanza; no es un consejo dietético ni médico.",
-        "research.p5.link": "Abrir el juego",
-        "research.p5.status": "Prototipo · Pendiente de revisión nutricional",
-        "research.p6.title": "Exploradores de la Pachamama: aventura de superalimentos sudamericanos",
-        "research.p6.desc": "Juego web bilingüe (español e inglés) que combina ocho niveles de plataformas en 16 bits —ascendiendo desde la Amazonía hasta el Altiplano andino— con lecciones interactivas breves de nutrición sobre 13 alimentos endémicos sudamericanos (camu camu, açaí, yuca, lúcuma, cacao, chirimoya, ají amarillo, aguaymanto, maracuyá, quinua, maca, maíz morado y papas nativas). Incluye guía de campo y práctica con repetición espaciada. Para divulgación y enseñanza; no constituye consejo médico ni dietético.",
-        "research.p6.link": "Jugar en línea",
-        "research.p6.status": "Publicado · Jugable en navegador",
-        "iso.kicker": "Estándares Internacionales",
-        "iso.title": "Matriz de Gobernanza QHSE y Descarbonización",
-        "iso.col1": "Norma / Marco",
-        "iso.col2": "Dominio Operativo",
-        "iso.col3": "Aplicación Estratégica y Entregables",
-        "iso.r1.domain": "Gestión de Calidad y Procesos",
-        "iso.r1.app": "Estandarización de procesos críticos, control estadístico, auditorías internas/externas y mejora continua (Lean / Six Sigma).",
-        "iso.r2.domain": "Desempeño Ambiental",
-        "iso.r2.app": "Evaluación de impacto de ciclo de vida, matrices de aspectos ambientales, control de residuos y cumplimiento legal en energía e infraestructura.",
-        "iso.r3.domain": "Seguridad y Salud Ocupacional",
-        "iso.r3.app": "Identificación de peligros (IPERC), análisis de causa raíz (RCA), gestión de contratistas y protocolos de seguridad operacional en aviación e industria.",
-        "iso.r4.domain": "Carbono en Infraestructura",
-        "iso.r4.app": "Cuantificación de carbono embebido (A1–A3), integración de factores de la base de datos ICE y evaluación de líneas base de descarbonización en obras civiles.",
-        "traj.kicker": "Evolución Profesional y Académica",
-        "traj.title": "Trayectoria Internacional",
-        "traj.t1.date": "Actualidad · Reino Unido",
-        "traj.t1.role": "Investigadora Doctoral (PhD) — Descarbonización y Fiabilidad de Infraestructura Vial",
-        "traj.t1.desc": "Desarrollo de modelos empíricos y herramientas computacionales para evaluar el desempeño conjunto de costo, tiempo y carbono embebido en proyectos de infraestructura de transporte.",
-        "traj.t2.date": "Reino Unido · Posgrado de Excelencia",
-        "traj.t2.role": "Maestría en Ciencias (MSc) — University of Birmingham (Distinción al Mérito)",
-        "traj.t2.desc": "Especialización avanzada en gestión de ingeniería, optimización de sistemas complejos, análisis de riesgos y sostenibilidad industrial.",
-        "traj.t3.date": "Experiencia Industrial · Aviación & Energía",
-        "traj.t3.role": "Liderazgo en Sistemas QHSE e Ingeniería Industrial",
-        "traj.t3.desc": "Dirección y aseguramiento de cumplimiento normativo, auditorías trinorma (ISO 9001, ISO 14001, ISO 45001), gestión de riesgos operacionales y mejora continua en operaciones críticas del sector energético y aeronáutico.",
-        "contact.kicker": "Colaboración Estratégica Inmediata",
-        "contact.title": "¿Listo para transformar la gestión QHSE o descarbonizar proyectos de infraestructura?",
-        "contact.desc": "Disponible para colaboraciones de investigación académica, consultoría en sistemas integrados ISO, auditorías técnicas y desarrollo de soluciones analíticas de carbono.",
-        "contact.linkedin": "Conectar en LinkedIn",
-        "contact.github": "Repositorios en GitHub",
-        "footer.rights": "© 2026 Annie Cecy Espinoza Arispe. Todos los derechos reservados."
-      },
-      en: {
-        metaTitle: "Annie Cecy Espinoza Arispe | QHSE Leader, PhD Researcher & Industrial Engineer",
-        metaDesc: "Executive and academic portfolio of Annie Cecy Espinoza Arispe. Industrial Engineer, MSc (University of Birmingham, Distinction), PhD Researcher in Transport Infrastructure Decarbonization & QHSE Systems.",
-        "nav.subtitle": "MSc · PhD Researcher · QHSE Leader",
-        "nav.pillars": "Core Pillars",
-        "nav.research": "Research & AI",
-        "nav.iso": "ISO Matrix",
-        "nav.trajectory": "Trajectory",
-        "nav.contact": "Contact",
-        "hero.badge": "United Kingdom · QHSE Governance, Decarbonization & Data Science",
-        "hero.title.part1": "Engineering Excellence in",
-        "hero.title.part2": "Health, Safety, Quality, Environment & Decarbonization.",
-        "hero.subtitle": "Industrial Engineer holding an MSc from the University of Birmingham (with Merit/Distinction) and Doctoral Researcher (PhD) in transport infrastructure decarbonization. Specialist in high-consequence regulatory compliance (aviation and energy), integrated ISO management systems, and computational embodied carbon modeling (A1–A3).",
-        "hero.cta.primary": "Strategic Collaboration",
-        "hero.cta.secondary": "Explore Research & Software",
-        "card.header": "Executive Profile",
-        "card.role": "QHSE Architecture · PhD Researcher · MSc",
-        "card.item1.title": "PhD Researcher (United Kingdom)",
-        "card.item1.desc": "Reliability benchmarking across cost, carbon, and schedule metrics in road construction.",
-        "card.item2.title": "MSc University of Birmingham",
-        "card.item2.desc": "Graduated with Distinction/Merit · Industrial Engineering.",
-        "card.item3.title": "Cross-Sector QHSE Leadership",
-        "card.item3.desc": "Integrated ISO 9001, ISO 14001, and ISO 45001 governance across aviation and energy sectors.",
-        "card.item4.title": "Computational Engineering & AI",
-        "card.item4.desc": "Python, NLP, PyTorch, GCP Vertex AI, and automated embodied carbon accounting.",
-        "metrics.m1": "ISO 9001 · 14001 · 45001 Auditing & Implementation",
-        "metrics.m2": "Automated Embodied Carbon Accounting (ICE Database)",
-        "metrics.m3": "Systematic Evidence Synthesis & Empirical Benchmarking",
-        "metrics.m4": "Bilingual Technical Execution in Global Environments",
-        "pillars.kicker": "Competency Architecture",
-        "pillars.title": "Three Dimensions of Technical Impact",
-        "pillars.desc": "Synthesizing industrial operational governance, doctoral methodological rigor, and data-driven software engineering.",
-        "pillars.p1.title": "1. QHSE Governance & Industrial Compliance",
-        "pillars.p1.body": "Design, auditing, and optimization of Integrated Management Systems (Quality, Occupational Health & Safety, and Environment) in safety-critical aviation and energy operations. Proactive risk mitigation and zero-incident operational culture.",
-        "pillars.p2.title": "2. Infrastructure Decarbonization (PhD)",
-        "pillars.p2.body": "Developing empirical reliability frameworks to evaluate trade-offs between capital cost, carbon emissions, and schedule performance in highway infrastructure. Product-stage embodied carbon accounting (A1–A3) aligned with PAS 2080, EN 15978, and ICE Database factors.",
-        "pillars.p3.title": "3. Data Pipelines, NLP & Applied AI",
-        "pillars.p3.body": "Architecting Python computational pipelines for automated entity extraction from Bill of Quantities (BoQ), semantic emission-factor mapping, and deploying intelligent agent workflows on Google Cloud Platform (Vertex AI / Cloud Run).",
-        "research.kicker": "R&D & Software Engineering",
-        "research.title": "Research Projects & Computational Systems",
-        "research.note": "Empirical methodology · Reproducible validation",
-        "research.p1.title": "boq2carbon: Automated Embodied Carbon Inventorying",
-        "research.p1.desc": "Modular Python data pipeline engineered to parse construction Bills of Quantities (PDFs and spreadsheets), standardize measurement units via structured data dictionaries, and map line items to Inventory of Carbon and Energy (ICE Database) factors for auditable A1–A3 carbon accounting.",
-        "research.p1.status": "Validated Prototype",
-        "research.p2.title": "Transport Infrastructure Reliability Framework",
-        "research.p2.desc": "Doctoral research benchmarking simultaneous cost overruns, schedule slippage, and carbon intensity in road construction projects. Incorporates PRISMA-compliant systematic literature reviews and predictive modeling for early-stage design governance.",
-        "research.p2.status": "Active Research",
-        "research.p3.title": "Andean Crops Nutrient Composition Explorer",
-        "research.p3.desc": "Curated dataset and web explorer for 30 Andean crops (grains, roots and tubers, legumes, fruits and chilli peppers), with photographs and, for 15 of them so far, proximate composition, energy and selected minerals. Every value records its source, food state and verification level; values can be compared per 100 g dry matter or per 100 kcal, with automated data-quality checks.",
-        "research.p3.link": "Open the explorer",
-        "research.p3.status": "Prototype · Data under verification",
-        "research.p4.title": "In Phase: a menstrual cycle guide",
-        "research.p4.desc": "Bilingual (English and Spanish) web guide that explains the menstrual cycle phase by phase: hormones, mood, nutrition, exercise and productivity. It includes a phase calculator, an illustrative hormone chart and an evidence label with a numbered source on every recommendation. General information, not medical advice.",
-        "research.p4.link": "Open the guide",
-        "research.p4.status": "Published",
-        "research.p5.title": "Plato Andino: a balanced-plate game",
-        "research.p5.desc": "Bilingual (Spanish and English) web game prototype in which players build a plate from Andean foods, scored on energy, protein, fibre, iron and calcium against FAO/WHO reference intakes, using data from the Andean crops explorer. Two independent versions of the same specification are kept side by side. For research and teaching, not dietary or medical advice.",
-        "research.p5.link": "Open the game",
-        "research.p5.status": "Prototype · Awaiting nutritionist review",
-        "research.p6.title": "Pachamama Explorers: South American superfoods adventure",
-        "research.p6.desc": "Bilingual (Spanish and English) web game combining eight 16-bit platformer stages—climbing from the Amazon lowlands to the Andean Altiplano—with short interactive nutrition lessons covering 13 endemic South American foods (camu camu, açaí, cassava, lúcuma, cacao, cherimoya, ají amarillo, goldenberry, passionfruit, quinoa, maca, purple corn and native potatoes). Includes a field guide and spaced-repetition practice. For outreach and teaching, not dietary or medical advice.",
-        "research.p6.link": "Play online",
-        "research.p6.status": "Published · Playable in browser",
-        "iso.kicker": "International Standards",
-        "iso.title": "QHSE & Decarbonization Governance Matrix",
-        "iso.col1": "Standard / Framework",
-        "iso.col2": "Operational Domain",
-        "iso.col3": "Strategic Application & Deliverables",
-        "iso.r1.domain": "Quality & Process Governance",
-        "iso.r1.app": "Critical process standardization, statistical process control, internal/external auditing, and continuous improvement (Lean / Six Sigma).",
-        "iso.r2.domain": "Environmental Management",
-        "iso.r2.app": "Life-cycle environmental aspect matrices, waste minimization, regulatory compliance, and operational sustainability across energy and civil assets.",
-        "iso.r3.domain": "Occupational Health & Safety",
-        "iso.r3.app": "Hazard identification and risk assessment (HIRA), root cause analysis (RCA), contractor safety governance, and aviation/industrial safety protocols.",
-        "iso.r4.domain": "Infrastructure Carbon Management",
-        "iso.r4.app": "Cradle-to-gate embodied carbon quantification (A1–A3), ICE Database factor integration, and whole-life decarbonization baselining in civil works.",
-        "traj.kicker": "Academic & Executive Progression",
-        "traj.title": "International Trajectory",
-        "traj.t1.date": "Present · United Kingdom",
-        "traj.t1.role": "Doctoral Researcher (PhD) — Road Infrastructure Decarbonization & Reliability",
-        "traj.t1.desc": "Developing empirical frameworks and automated software pipelines to benchmark cost, schedule, and embodied carbon performance in transport infrastructure.",
-        "traj.t2.date": "United Kingdom · Postgraduate Distinction",
-        "traj.t2.role": "Master of Science (MSc) — University of Birmingham (With Merit/Distinction)",
-        "traj.t2.desc": "Advanced specialization in engineering management, complex systems optimization, risk governance, and industrial sustainability.",
-        "traj.t3.date": "Industrial Experience · Aviation & Energy",
-        "traj.t3.role": "QHSE Management Systems Leader & Industrial Engineer",
-        "traj.t3.desc": "Directed regulatory compliance, tri-standard ISO auditing (ISO 9001, ISO 14001, ISO 45001), operational risk management, and process excellence across high-reliability aviation and energy operations.",
-        "contact.kicker": "Immediate Strategic Collaboration",
-        "contact.title": "Ready to elevate QHSE governance or decarbonize infrastructure delivery?",
-        "contact.desc": "Available for academic research partnerships, integrated ISO management consultancy, technical audits, and computational carbon analytics.",
-        "contact.linkedin": "Connect on LinkedIn",
-        "contact.github": "GitHub Repositories",
-        "footer.rights": "© 2026 Annie Cecy Espinoza Arispe. All rights reserved."
-      }
-    };
-
-    // Initialize Lucide Icons
-    lucide.createIcons();
-
-    // Language State Management
-    const urlParams = new URLSearchParams(window.location.search);
-    let currentLang = urlParams.get('lang') || localStorage.getItem('annie_lang') || 'es';
-    if (!['es', 'en'].includes(currentLang)) currentLang = 'es';
-
-    const langToggleBtn = document.getElementById('lang-toggle');
-    const langIndicator = document.getElementById('lang-indicator');
-
-    function applyLanguage(lang) {
-      document.documentElement.lang = lang;
-      document.getElementById('page-title').textContent = translations[lang].metaTitle;
-      document.getElementById('page-desc').setAttribute('content', translations[lang].metaDesc);
-
-      document.querySelectorAll('[data-i18n]').forEach(el => {
-        const key = el.getAttribute('data-i18n');
-        if (translations[lang][key]) {
-          el.textContent = translations[lang][key];
-        }
-      });
-
-      langIndicator.textContent = lang === 'es' ? 'ES active · EN' : 'EN active · ES';
-      localStorage.setItem('annie_lang', lang);
-    }
-
-    langToggleBtn.addEventListener('click', () => {
-      currentLang = currentLang === 'es' ? 'en' : 'es';
-      applyLanguage(currentLang);
-    });
-
-    applyLanguage(currentLang);
-
-    // Dark / Light Theme Persistence
-    const themeToggleBtn = document.getElementById('theme-toggle');
-    const storedTheme = localStorage.getItem('annie_theme');
-    if (storedTheme === 'dark' || (!storedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-      document.documentElement.classList.add('dark');
-    }
-
-    themeToggleBtn.addEventListener('click', () => {
-      document.documentElement.classList.toggle('dark');
-      const isDark = document.documentElement.classList.contains('dark');
-      localStorage.setItem('annie_theme', isDark ? 'dark' : 'light');
-    });
-  </script>
 </body>
 </html>
