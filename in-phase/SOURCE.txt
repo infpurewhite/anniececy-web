@@ -7,6 +7,9 @@ cycle-atlas/
   (branch plain-names/all-ages, pull request #5) on 2026-12-23 with:
     npm ci && npm run build
   then dist/ copied into cycle-atlas/.
+  Patched by hand after the build (assets/index-Bvu93CDA.js): the hormone chart
+  header and the hormone cards wrap on narrow screens. Make the same change in
+  the cycle-atlas source before the next build, or it is lost.
 
 Do not edit these files here: change the source repositories, then copy
 index.html, assets/ and cycle-atlas/ into this directory again.
