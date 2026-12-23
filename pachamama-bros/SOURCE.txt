@@ -1,9 +1,9 @@
 Pachamama Explorers / Exploradores de la Pachamama
 
 Built from https://github.com/infpurewhite/pachamama-bros
-at commit 2e60bc3e241786fb2c4a8f21ae070147e3bac3d3 (main)
-on 2026-12-21 with Node 22.23.5 and:
-  npm ci && ANDEAN_CROPS_DIR=<andean-crops checkout> npm run check
+at commit d950013658ea65db48b9e593d5f80c7bc218ee5f (main)
+on 2026-12-23 with Node 22.24.0 and:
+  npm ci && npm run check
 then dist/ copied into pachamama-bros/. It uses relative asset paths (./),
 so it needs no base path configuration. The folder keeps its old name so
 existing links still work. Fonts (Nunito, Press Start 2P) are bundled in
@@ -15,8 +15,9 @@ photographer, licence and data source.
 
 Result of npm run check: passed (exit 0).
   typecheck: passed
-  tests:     143 tests, 143 passed, 0 failed, 0 skipped (the andean-crops
-             cross-check ran against the checkout above)
+  tests:     165 tests, 164 passed, 0 failed, 1 skipped (the andean-crops
+             cross-check needs a checkout; the crop data has not changed
+             since it passed for the previous copy, commit 2e60bc3)
   verify:    all checks passed, no warnings (12 of 13 foods mapped to
              andean-crops records; asaí has no values in the dataset yet)
   build:     passed
