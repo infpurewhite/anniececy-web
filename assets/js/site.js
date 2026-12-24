@@ -99,7 +99,7 @@
     'career.c1.role': 'Doctoral researcher (PhD) in road infrastructure decarbonisation',
     'career.c1.body': 'Empirical models and computational tools to assess the cost, time and embodied carbon of transport projects together.',
     'career.c2.when': 'Postgraduate, United Kingdom',
-    'career.c2.role': 'Master of Science (MSc), University of Birmingham',
+    'career.c2.role': 'Master of Science (MSc) with Merit, University of Birmingham',
     'career.c2.body': 'Engineering management, optimisation of complex systems, risk analysis and industrial sustainability.',
     'career.c3.when': 'Industry, aviation and energy',
     'career.c3.role': 'QHSE systems lead and industrial engineer',
