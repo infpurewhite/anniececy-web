@@ -109,12 +109,12 @@
             </div>
             <p>
               <strong>Annie Cecy Espinoza Arispe</strong>
-              <span data-i18n="hero.role">Ingeniera industrial, MSc. Investigadora PhD y líder QHSE en el Reino Unido.</span>
+              <span data-i18n="hero.role">Ingeniera industrial e investigadora doctoral en el Reino Unido.</span>
             </p>
           </div>
 
           <h1 data-i18n="hero.title">Mido lo que cuestan las carreteras en dinero, carbono y tiempo.</h1>
-          <p class="lede" data-i18n="hero.lede">Mi investigación doctoral busca convertir los presupuestos de obra vial en estimaciones de carbono embebido que permitan comparar proyectos en los mismos términos. Se apoya en mi experiencia industrial con sistemas ISO de calidad, ambiente y seguridad en aviación y energía.</p>
+          <p class="lede" data-i18n="hero.lede">Investigo cómo comparar obras viales de forma justa, según el dinero, el carbono y el tiempo que requiere cada una. También aporto experiencia en gestión de seguridad, calidad y medio ambiente en aviación y energía.</p>
 
           <div class="actions">
             <a class="button" href="#research" data-i18n="hero.cta.research">Ver la investigación</a>
@@ -130,7 +130,7 @@
             <li class="subbase"><strong data-i18n="road.subbase">Subbase</strong><span data-i18n="road.subbase.mat">Árido sin ligar</span></li>
             <li class="subgrade"><strong data-i18n="road.subgrade">Subrasante</strong><span data-i18n="road.subgrade.mat">Terreno existente</span></li>
           </ol>
-          <figcaption data-i18n="road.caption">Un pavimento flexible, sin escala. Cada capa construida aparece en el presupuesto como partidas con cantidad y unidad: de ahí parte el cálculo de carbono.</figcaption>
+          <figcaption data-i18n="road.caption">Una carretera vista en corte, sin escala. Los materiales de cada capa construida figuran en los documentos de la obra. Con esa lista empieza el cálculo de carbono.</figcaption>
         </figure>
       </div>
     </section>
@@ -138,8 +138,8 @@
     <section id="research">
       <div class="wrap">
         <div class="section-head">
-          <h2 data-i18n="research.title">Del presupuesto de obra a la cifra de carbono</h2>
-          <p data-i18n="research.intro">Dos líneas de trabajo conectadas: una herramienta que estima el carbono de los materiales y una tesis que lo compara con el costo y el plazo.</p>
+          <h2 data-i18n="research.title">Cómo estimo el carbono de una carretera</h2>
+          <p data-i18n="research.intro">Fabricar asfalto, concreto y acero libera carbono antes de que la carretera se abra. Se llama carbono embebido. Lo estimo y lo comparo con lo que cuesta la carretera y lo que tarda en construirse.</p>
         </div>
 
         <article class="study">
@@ -147,28 +147,28 @@
             <h3>boq2carbon</h3>
             <p class="status" data-i18n="boq.status">Prototipo en desarrollo</p>
           </header>
-          <p class="study-intro" data-i18n="boq.intro">Herramienta modular en Python que lee presupuestos de obra (Bills of Quantities) y estima el carbono embebido de sus materiales, dejando un rastro que se puede auditar.</p>
+          <p class="study-intro" data-i18n="boq.intro">Cada obra vial tiene una larga lista de sus materiales y trabajos: el presupuesto de obra. boq2carbon es un programa que lee esa lista y estima el carbono que se libera al fabricar los materiales.</p>
 
           <ol class="steps">
             <li>
               <h4 data-i18n="boq.s1.title">Leer</h4>
-              <p data-i18n="boq.s1.body">Extrae cada partida, cantidad y unidad de archivos PDF u hojas de cálculo.</p>
+              <p data-i18n="boq.s1.body">Encuentra cada material y su cantidad en los archivos de la obra.</p>
             </li>
             <li>
-              <h4 data-i18n="boq.s2.title">Normalizar</h4>
-              <p data-i18n="boq.s2.body">Unifica descripciones y unidades con un diccionario de datos.</p>
+              <h4 data-i18n="boq.s2.title">Ordenar</h4>
+              <p data-i18n="boq.s2.body">Da el mismo nombre y unidad a los materiales descritos de formas distintas.</p>
             </li>
             <li>
-              <h4 data-i18n="boq.s3.title">Vincular</h4>
-              <p data-i18n="boq.s3.body">Asocia cada material con un factor de la base de datos ICE.</p>
+              <h4 data-i18n="boq.s3.title">Buscar</h4>
+              <p data-i18n="boq.s3.body">Consulta cuánto carbono suele liberarse al fabricar cada material.</p>
             </li>
             <li>
               <h4 data-i18n="boq.s4.title">Calcular</h4>
-              <p data-i18n="boq.s4.body">Multiplica cantidad por factor y conserva el vínculo con la partida original.</p>
+              <p data-i18n="boq.s4.body">Multiplica ambos datos y conserva el vínculo con la línea original, para que se pueda comprobar.</p>
             </li>
           </ol>
 
-          <p class="note" data-i18n="boq.scope">Alcance: módulos A1–A3, es decir, materias primas, transporte a fábrica y fabricación. No incluye construcción, uso ni fin de vida.</p>
+          <p class="note" data-i18n="boq.scope">Cuenta el carbono de fabricar los materiales. No incluye construir, usar ni demoler la carretera.</p>
         </article>
 
         <article class="study">
@@ -176,8 +176,20 @@
             <h3 data-i18n="phd.title">Costo, carbono y plazo, comparados en conjunto</h3>
             <p class="status" data-i18n="phd.status">Investigación doctoral en curso</p>
           </header>
-          <p class="study-intro" data-i18n="phd.body">Estudio cómo evaluar a la vez los sobrecostos, los retrasos y la intensidad de carbono de los proyectos viales, y qué tan fiables son esas comparaciones. Combina revisiones sistemáticas según PRISMA con modelos predictivos para apoyar decisiones en las primeras etapas de diseño.</p>
+          <p class="study-intro" data-i18n="phd.body">Estudio cómo ver en conjunto los sobrecostos, los retrasos y el carbono, y hasta qué punto se puede confiar en esas comparaciones. El objetivo es ayudar a tomar mejores decisiones al inicio del diseño de una carretera.</p>
         </article>
+
+        <details>
+          <summary data-i18n="more">Detalles para especialistas</summary>
+          <dl>
+            <div><dt data-i18n="spec.scope">Alcance</dt><dd data-i18n="spec.scope.body">Carbono embebido de la etapa de producto, módulos A1–A3: materias primas, transporte a fábrica y fabricación.</dd></div>
+            <div><dt data-i18n="spec.factors">Factores de carbono</dt><dd data-i18n="spec.factors.body">Inventory of Carbon and Energy (base de datos ICE).</dd></div>
+            <div><dt data-i18n="spec.tool">Herramienta</dt><dd data-i18n="spec.tool.body">Programa modular en Python que lee presupuestos en PDF u hojas de cálculo, normaliza las unidades con un diccionario de datos y deja un rastro auditable.</dd></div>
+            <div><dt data-i18n="spec.methods">Métodos</dt><dd data-i18n="spec.methods.body">Revisiones sistemáticas según PRISMA y modelos predictivos para las primeras etapas de diseño.</dd></div>
+            <div><dt data-i18n="tools.data">Datos y aprendizaje automático</dt><dd>Python, pandas, PyTorch, spaCy, Transformers, XGBoost</dd></div>
+            <div><dt data-i18n="tools.cloud">Despliegue</dt><dd>Google Cloud (Vertex AI, Cloud Run)</dd></div>
+          </dl>
+        </details>
       </div>
     </section>
 
@@ -194,7 +206,7 @@
             <div>
               <p class="status" data-i18n="andean.status">Prototipo con datos abiertos</p>
               <h3><a href="andean-crops/" data-i18n="andean.title">Explorador nutricional de cultivos andinos</a></h3>
-              <p data-i18n="andean.body">57 alimentos andinos y amazónicos, 55 de ellos con composición nutricional. Cada valor indica su fuente, el estado del alimento y su nivel de verificación. Se puede comparar por materia seca o por 100 kcal.</p>
+              <p data-i18n="andean.body">Compara 57 alimentos andinos y amazónicos, 55 de ellos con datos nutricionales. Cada valor muestra su fuente y su nivel de verificación.</p>
               <span class="go" aria-hidden="true" data-i18n="andean.go">Abrir el explorador</span>
             </div>
           </article>
@@ -214,7 +226,7 @@
             <div>
               <p class="status" data-i18n="plato.status">Prototipo, pendiente de revisión nutricional</p>
               <h3><a href="plato-andino/">Plato Andino</a></h3>
-              <p data-i18n="plato.body">Juego para armar un plato con alimentos andinos y ver su energía, proteína, fibra, hierro y calcio frente a ingestas de referencia FAO/OMS. No es consejo dietético.</p>
+              <p data-i18n="plato.body">Arma un plato con alimentos andinos y compara su energía, proteína, fibra, hierro y calcio con valores de referencia de la FAO y la OMS. No es consejo dietético.</p>
               <span class="go" aria-hidden="true" data-i18n="plato.go">Abrir el juego</span>
             </div>
           </article>
@@ -224,7 +236,7 @@
             <div>
               <p class="status" data-i18n="pacha.status">Publicado</p>
               <h3><a href="pachamama-bros/" data-i18n="pacha.title">Exploradores de la Pachamama</a></h3>
-              <p data-i18n="pacha.body">Aventura de plataformas de la Amazonía al Altiplano, con lecciones breves y práctica espaciada sobre 13 alimentos sudamericanos. No es consejo dietético.</p>
+              <p data-i18n="pacha.body">Un juego de aventura desde la Amazonía hasta el Altiplano, con lecciones cortas sobre 13 alimentos sudamericanos. No es consejo dietético.</p>
               <span class="go" aria-hidden="true" data-i18n="pacha.go">Jugar en línea</span>
             </div>
           </article>
@@ -237,55 +249,51 @@
       <div class="wrap">
         <div class="section-head">
           <h2 data-i18n="std.title">Normas con las que trabajo</h2>
-          <p data-i18n="std.intro">Diseño, auditoría y mejora de sistemas integrados de gestión en sectores de alta criticidad, y contabilidad de carbono en infraestructura.</p>
+          <p data-i18n="std.intro">Las normas son reglas compartidas para hacer bien un trabajo. Ayudo a las organizaciones a implementarlas, auditarlas y mejorar su aplicación.</p>
         </div>
 
         <table>
           <thead>
             <tr>
               <th scope="col" data-i18n="std.col1">Norma</th>
-              <th scope="col" data-i18n="std.col2">Ámbito</th>
-              <th scope="col" data-i18n="std.col3">Aplicación</th>
+              <th scope="col" data-i18n="std.col2">Qué pregunta</th>
+              <th scope="col" data-i18n="std.col3">Qué hago yo</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <th scope="row">ISO 9001</th>
-              <td data-i18n="std.r1.area">Calidad y procesos</td>
-              <td data-i18n="std.r1.use">Estandarización de procesos críticos, control estadístico, auditorías internas y externas, y mejora continua (Lean, Six Sigma).</td>
+              <th scope="row">ISO 9001 <span data-i18n="std.r1.area">Calidad y procesos</span></th>
+              <td data-i18n="std.r1.q">¿El trabajo sale bien siempre?</td>
+              <td data-i18n="std.r1.use">Definir pasos claros para el trabajo importante, revisarlo con regularidad y mejorarlo.</td>
             </tr>
             <tr>
-              <th scope="row">ISO 14001</th>
-              <td data-i18n="std.r2.area">Gestión ambiental</td>
-              <td data-i18n="std.r2.use">Matrices de aspectos ambientales, control de residuos y cumplimiento legal en energía e infraestructura.</td>
+              <th scope="row">ISO 14001 <span data-i18n="std.r2.area">Gestión ambiental</span></th>
+              <td data-i18n="std.r2.q">¿Cómo afecta el trabajo al medio ambiente?</td>
+              <td data-i18n="std.r2.use">Identificar los impactos, reducir los residuos y cumplir la ley.</td>
             </tr>
             <tr>
-              <th scope="row">ISO 45001</th>
-              <td data-i18n="std.r3.area">Seguridad y salud en el trabajo</td>
-              <td data-i18n="std.r3.use">Identificación de peligros y evaluación de riesgos (IPERC), análisis de causa raíz, gestión de contratistas y seguridad operacional en aviación e industria.</td>
+              <th scope="row">ISO 45001 <span data-i18n="std.r3.area">Seguridad y salud en el trabajo</span></th>
+              <td data-i18n="std.r3.q">¿Todos vuelven a casa sanos y salvos?</td>
+              <td data-i18n="std.r3.use">Detectar peligros, averiguar por qué ocurren los accidentes y gestionar la seguridad de los contratistas.</td>
             </tr>
             <tr>
-              <th scope="row">PAS 2080, EN 17472</th>
-              <td data-i18n="std.r4.area">Carbono en infraestructura</td>
-              <td data-i18n="std.r4.use">Cuantificación del carbono embebido en la etapa de producto (A1–A3) con factores de la base de datos ICE, y líneas base para obras civiles.</td>
+              <th scope="row">PAS 2080, EN 17472 <span data-i18n="std.r4.area">Carbono en infraestructura</span></th>
+              <td data-i18n="std.r4.q">¿Cómo construir con menos carbono?</td>
+              <td data-i18n="std.r4.use">Estimar el carbono de los materiales de construcción, como punto de partida para reducirlo.</td>
             </tr>
           </tbody>
         </table>
 
-        <dl class="tools">
-          <div>
-            <dt data-i18n="tools.risk">Riesgo y mejora</dt>
-            <dd data-i18n="tools.risk.list">Bowtie, IPERC, análisis de causa raíz, Lean, Six Sigma</dd>
-          </div>
-          <div>
-            <dt data-i18n="tools.data">Datos y aprendizaje automático</dt>
-            <dd>Python, pandas, PyTorch, spaCy, Transformers, XGBoost</dd>
-          </div>
-          <div>
-            <dt data-i18n="tools.cloud">Despliegue</dt>
-            <dd>Google Cloud (Vertex AI, Cloud Run)</dd>
-          </div>
-        </dl>
+        <details>
+          <summary data-i18n="more">Detalles para especialistas</summary>
+          <dl>
+            <div><dt>ISO 9001</dt><dd data-i18n="std.d1">Estandarización de procesos críticos, control estadístico, auditorías internas y externas, y mejora continua (Lean, Six Sigma).</dd></div>
+            <div><dt>ISO 14001</dt><dd data-i18n="std.d2">Matrices de aspectos ambientales, control de residuos y cumplimiento legal en energía e infraestructura.</dd></div>
+            <div><dt>ISO 45001</dt><dd data-i18n="std.d3">Identificación de peligros y evaluación de riesgos (IPERC), análisis de causa raíz, gestión de contratistas y seguridad operacional en aviación e industria.</dd></div>
+            <div><dt>PAS 2080, EN 17472</dt><dd data-i18n="std.d4">Cuantificación del carbono embebido en la etapa de producto (A1–A3) con factores de la base de datos ICE, y líneas base para obras civiles.</dd></div>
+            <div><dt data-i18n="tools.risk">Métodos de riesgo</dt><dd data-i18n="tools.risk.list">Bowtie, IPERC, análisis de causa raíz</dd></div>
+          </dl>
+        </details>
       </div>
     </section>
 
@@ -299,21 +307,21 @@
             <p class="when" data-i18n="career.c1.when">Actualidad, Reino Unido</p>
             <div>
               <h3 data-i18n="career.c1.role">Investigadora doctoral (PhD) en descarbonización de infraestructura vial</h3>
-              <p data-i18n="career.c1.body">Modelos empíricos y herramientas computacionales para evaluar en conjunto el costo, el plazo y el carbono embebido de los proyectos de transporte.</p>
+              <p data-i18n="career.c1.body">Métodos y programas para comparar el costo, el plazo y el carbono embebido de los proyectos de transporte.</p>
             </div>
           </li>
           <li>
             <p class="when" data-i18n="career.c2.when">Posgrado, Reino Unido</p>
             <div>
               <h3 data-i18n="career.c2.role">Maestría (MSc) con mérito (Merit), University of Birmingham</h3>
-              <p data-i18n="career.c2.body">Gestión de ingeniería, optimización de sistemas complejos, análisis de riesgos y sostenibilidad industrial.</p>
+              <p data-i18n="career.c2.body">Gestión de ingeniería, sistemas complejos, análisis de riesgos y sostenibilidad industrial.</p>
             </div>
           </li>
           <li>
             <p class="when" data-i18n="career.c3.when">Industria, aviación y energía</p>
             <div>
-              <h3 data-i18n="career.c3.role">Líder de sistemas QHSE e ingeniera industrial</h3>
-              <p data-i18n="career.c3.body">Cumplimiento normativo, auditorías trinorma (ISO 9001, 14001 y 45001), gestión de riesgos operacionales y mejora continua en operaciones críticas.</p>
+              <h3 data-i18n="career.c3.role">Ingeniera industrial y líder en calidad, seguridad, salud y medio ambiente (QHSE)</h3>
+              <p data-i18n="career.c3.body">Cumplimiento legal, auditorías según ISO 9001, 14001 y 45001, gestión de riesgos y mejora de procesos en operaciones críticas.</p>
             </div>
           </li>
         </ol>
@@ -323,7 +331,7 @@
     <section id="contact" class="contact">
       <div class="wrap">
         <h2 data-i18n="contact.title">Conversemos</h2>
-        <p data-i18n="contact.body">Estoy disponible para colaborar en investigación, consultoría en sistemas ISO, auditorías técnicas y análisis de carbono en infraestructura.</p>
+        <p data-i18n="contact.body">Estoy disponible para colaborar en investigación, asesorar y auditar sistemas de gestión ISO, y analizar el carbono de obras de infraestructura. Escríbeme en español o inglés.</p>
         <div class="actions">
           <a class="button" href="https://www.linkedin.com/in/annie-espinoza-3ab89686/" target="_blank" rel="noopener noreferrer" data-i18n="contact.linkedin">Escribirme en LinkedIn</a>
           <a class="button quiet" href="https://github.com/Anniececy" target="_blank" rel="noopener noreferrer" data-i18n="contact.github">Ver mi GitHub</a>
