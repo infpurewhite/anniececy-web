@@ -1,225 +1,233 @@
 /**
  * Language, theme and menu for the home page.
- * English is read from index.html, so each English text is written only once.
+ *
+ * Spanish is the text already in index.html. English is the dictionary below,
+ * under the same data-i18n keys. tests/site.test.mjs checks that they match.
  */
 (function () {
   'use strict';
 
-  const ES = {
-    title: 'Annie Cecy Espinoza Arispe | Carreteras con menos carbono, trabajo más seguro',
-    description:
-      'Annie Cecy Espinoza Arispe es ingeniera industrial e investigadora doctoral en el Reino Unido. Trabaja en carreteras con menos carbono, seguridad laboral y proyectos web educativos gratuitos.',
-    skip: 'Ir al contenido',
-    'nav.label': 'Principal',
-    'nav.research': 'Investigación',
-    'nav.projects': 'Proyectos',
-    'nav.standards': 'Normas',
-    'nav.experience': 'Experiencia',
-    'nav.contact': 'Contacto',
-    theme: 'Tema oscuro',
-    menu: 'Menú',
-    portrait: 'Retrato de Annie',
-    'hero.role': 'Ingeniera industrial e investigadora doctoral, Reino Unido',
-    'hero.title1': 'Carreteras con menos carbono.',
-    'hero.title2': 'Trabajo más seguro y mejor gestionado.',
-    'hero.lead':
-      'Investigo cómo construir carreteras con menos carbono. También he liderado la gestión de seguridad, calidad y medio ambiente en aviación y energía, y creo proyectos web gratuitos sobre alimentación y salud.',
-    'hero.contact': 'Contáctame',
-    'hero.projects': 'Prueba los proyectos',
-    'sign.label': 'Adónde ir en esta página',
-    'sign.research': 'Carreteras con menos carbono',
-    'sign.projects': 'Proyectos de alimentación y salud',
-    'sign.free': 'Gratis',
-    'sign.standards': 'Seguridad, calidad, ambiente',
-    'areas.title': 'Qué hago',
-    'areas.a1.title': 'Medir el carbono de las carreteras',
-    'areas.a1.body':
-      'Estudio cuánto carbono supone construir una carretera y cómo se relaciona con su costo y su plazo.',
-    'areas.a1.detail': 'Carbono embebido, PAS 2080, revisión sistemática',
-    'areas.a2.title': 'Lograr un trabajo seguro y fiable',
-    'areas.a2.body':
-      'Implemento, audito y mejoro los sistemas con los que las organizaciones protegen a las personas, la calidad y el medio ambiente.',
-    'areas.a2.detail': 'ISO 9001, ISO 14001, ISO 45001, análisis de riesgos',
-    'areas.a3.title': 'Convertir documentos en datos útiles',
-    'areas.a3.body':
-      'Escribo software que lee documentos técnicos extensos y los convierte en cifras que se pueden comprobar y usar.',
-    'areas.a3.detail': 'Python, procesamiento del lenguaje, aprendizaje automático, Google Cloud',
-    'research.title': 'Mi doctorado: comparar carreteras por costo, carbono y plazo',
-    'research.lead':
-      'Fabricar asfalto, concreto y acero libera carbono antes de que la carretera se abra. Se llama carbono embebido. Lo analizo junto con el costo y el plazo, para poder comparar los proyectos de forma justa.',
-    'research.s1.title': 'Leer la lista',
-    'research.s1.body':
-      'Cada obra vial tiene un presupuesto de obra: una larga lista de sus materiales y trabajos.',
-    'research.s2.title': 'Identificar cada material',
-    'research.s2.body':
-      'Un mismo material se describe de muchas formas; el software ayuda a reconocerlo.',
-    'research.s3.title': 'Buscar su carbono',
-    'research.s3.body':
-      'Una base de datos pública indica el carbono que suele liberarse al fabricar cada material.',
-    'research.s4.title': 'Comparar proyectos',
-    'research.s4.body': 'El total de carbono se puede ver junto al costo y la duración de la obra.',
-    'research.status':
-      'Esta investigación está en curso. El software que realiza estos pasos, boq2carbon, es un prototipo.',
-    'research.more': 'Detalles para especialistas',
-    'research.d1.term': 'Límite del sistema',
-    'research.d1.body': 'Solo la etapa de producto (módulos A1–A3).',
-    'research.d2.term': 'Factores de carbono',
-    'research.d2.body': 'Inventory of Carbon and Energy (base de datos ICE).',
-    'research.d3.term': 'Marco',
-    'research.d3.body': 'PAS 2080, gestión del carbono en edificios e infraestructura.',
-    'research.d4.term': 'Revisión de evidencia',
-    'research.d4.body': 'Revisión sistemática de la literatura según PRISMA.',
-    'research.d5.body':
-      'Programa en Python que lee presupuestos de obra (PDF y hojas de cálculo), normaliza las unidades con un diccionario de datos y asigna a cada partida un factor de carbono, para que cada cifra se pueda rastrear.',
-    'projects.title': 'Proyectos gratuitos para explorar',
-    'projects.lead': 'Se abren en el navegador, en español e inglés, y no necesitan una cuenta.',
-    'projects.p1.title': 'En fase: tu ciclo, fácil de entender',
-    'projects.p1.body':
-      'Una guía del ciclo menstrual para todas las edades: qué pasa en cada parte, qué puede ayudar y cuándo pedir ayuda. Incluye un modelo 3D y fuentes numeradas.',
-    'projects.p1.note': 'Información general, no un consejo médico.',
-    'projects.p1.alt': 'Página de inicio de En fase, con las cuatro partes del ciclo',
-    'projects.p2.title': 'Exploradores de la Pachamama: un juego de aventura y alimentos',
-    'projects.p2.body':
-      'Corre y salta desde la Amazonía hasta lo alto de los Andes, descubre 13 alimentos sudamericanos y aprende sobre cada uno en una lección corta.',
-    'projects.p2.note': 'Para aprender; no es un consejo dietético ni médico.',
-    'projects.p2.alt': 'Pantalla de inicio de Exploradores de la Pachamama, con un oso y una llama para elegir',
-    'projects.p3.title': 'Plato Andino: arma un plato equilibrado',
-    'projects.p3.body':
-      'Elige alimentos andinos para una comida y mira su puntaje en energía, proteína, fibra, hierro y calcio.',
-    'projects.p3.note':
-      'Prototipo aún sin revisión de nutricionista. No es un consejo dietético ni médico.',
-    'projects.p3.alt': 'Plato Andino, con un plato vacío y fotos de alimentos andinos para añadir',
-    'projects.p4.title': 'Explorador de cultivos andinos: datos abiertos',
-    'projects.p4.body':
-      'Consulta y compara los nutrientes de 57 cultivos, de la quinua al camu camu. Cada valor muestra su fuente y su nivel de verificación.',
-    'projects.p4.note': 'Prototipo. Los datos aún se están verificando.',
-    'projects.p4.alt': 'Explorador de cultivos andinos, con filtros de búsqueda sobre fotos de cultivos',
-    'standards.title': 'Las normas con las que trabajo',
-    'standards.lead':
-      'Las normas son reglas compartidas para hacer bien un trabajo. Cada una responde a una pregunta sencilla.',
-    'standards.s1.q': '¿Todos vuelven a casa sanos y salvos?',
-    'standards.s1.a':
-      'Identificar peligros, evaluar riesgos, entender por qué ocurren los incidentes y gestionar la seguridad de los contratistas.',
-    'standards.s2.q': '¿El trabajo sale bien siempre?',
-    'standards.s2.a':
-      'Procesos claros, control estadístico, auditorías internas y externas, y mejora continua (Lean, Six Sigma).',
-    'standards.s3.q': '¿Cómo afecta el trabajo al medio ambiente?',
-    'standards.s3.a': 'Identificar impactos ambientales, reducir residuos y cumplir la ley.',
-    'standards.s4.q': '¿Cómo construir con menos carbono?',
-    'standards.s4.a':
-      'Medir el carbono de los materiales de construcción, como punto de partida para reducirlo.',
-    'experience.title': 'Experiencia y formación',
-    'experience.e1.when': 'Actualidad, Reino Unido',
-    'experience.e1.title': 'Investigadora doctoral, descarbonización de infraestructura vial',
-    'experience.e1.body':
-      'Desarrollo métodos y software para comparar el costo, el plazo y el carbono embebido de proyectos de transporte.',
-    'experience.e2.when': 'Reino Unido',
-    'experience.e2.title': 'Maestría en Ciencias (MSc), University of Birmingham',
-    'experience.e2.body':
-      'Gestión de ingeniería, sistemas complejos, riesgos y sostenibilidad industrial.',
-    'experience.e3.when': 'Aviación y energía',
-    'experience.e3.title': 'Ingeniera industrial y líder en calidad, salud, seguridad y medio ambiente',
-    'experience.e3.body':
-      'Lideré el cumplimiento legal, auditorías según tres normas ISO, la gestión de riesgos operacionales y la mejora de procesos.',
-    'contact.title': 'Conversemos',
-    'contact.lead':
-      'Estoy abierta a colaboraciones de investigación, consultoría y auditorías de sistemas de gestión ISO, y trabajos con datos de carbono. Escríbeme en español o inglés.',
-    'contact.linkedin': 'Escríbeme por LinkedIn',
-    'contact.github': 'Mira mi código en GitHub',
-    footer: '© 2026 Annie Cecy Espinoza Arispe. Todos los derechos reservados.',
+  const EN = {
+    'meta.title': 'Annie Cecy Espinoza Arispe | PhD researcher, QHSE lead and industrial engineer',
+    'meta.description': 'Annie Cecy Espinoza Arispe: industrial engineer, MSc (University of Birmingham) and PhD researcher in road infrastructure decarbonisation and QHSE systems.',
+    'skip': 'Skip to content',
+    'nav.menu': 'Menu',
+    'nav.label': 'Sections',
+    'nav.research': 'Research',
+    'nav.projects': 'Projects',
+    'nav.standards': 'Standards',
+    'nav.career': 'Career',
+    'nav.contact': 'Contact',
+    'lang.label': 'Language',
+    'theme.label': 'Dark mode',
+
+    'hero.portrait': 'Portrait of Annie Cecy Espinoza Arispe',
+    'hero.role': 'Industrial engineer and PhD researcher in the United Kingdom.',
+    'hero.title': 'I measure what roads cost in money, carbon and time.',
+    'hero.lede': 'I research how to compare road projects fairly, by the money, carbon and time each one takes. I also bring industry experience in managing safety, quality and the environment, from aviation and energy.',
+    'hero.cta.research': 'See the research',
+    'hero.cta.contact': 'Get in touch',
+
+    'road.surface': 'Surface course',
+    'road.surface.mat': 'Asphalt',
+    'road.binder': 'Binder course',
+    'road.binder.mat': 'Asphalt',
+    'road.base': 'Base',
+    'road.base.mat': 'Asphalt',
+    'road.subbase': 'Sub-base',
+    'road.subbase.mat': 'Unbound aggregate',
+    'road.subgrade': 'Subgrade',
+    'road.subgrade.mat': 'Existing ground',
+    'road.caption': 'A road cut open, not to scale. The materials in each layer that is built are listed in the project documents. The carbon calculation starts with that list.',
+
+    'research.title': 'How I estimate the carbon in a road',
+    'research.intro': 'Making asphalt, concrete and steel releases carbon before a road even opens. This is called embodied carbon. I estimate it, then compare it with what the road costs and how long it takes to build.',
+    'boq.status': 'Prototype in development',
+    'boq.intro': 'Every road project has a long list of its materials and work, called a bill of quantities. boq2carbon is software that reads the list and estimates the carbon released in making the materials.',
+    'boq.s1.title': 'Read',
+    'boq.s1.body': 'Find each material and its amount in the project files.',
+    'boq.s2.title': 'Tidy up',
+    'boq.s2.body': 'Give the same name and unit to materials that are described in different ways.',
+    'boq.s3.title': 'Look up',
+    'boq.s3.body': 'Find how much carbon is typically released in making each material.',
+    'boq.s4.title': 'Calculate',
+    'boq.s4.body': 'Multiply the two, and keep a link to the original line so that it can be checked.',
+    'boq.scope': 'It counts the carbon from making the materials. It does not cover building, using or demolishing the road.',
+    'phd.title': 'Cost, carbon and time, compared together',
+    'phd.status': 'Doctoral research in progress',
+    'phd.body': 'I study how to look at overspending, delays and carbon together, and how far such comparisons can be trusted. The aim is to support better decisions early in the design of a road.',
+
+    'more': 'Details for specialists',
+    'spec.scope': 'Scope',
+    'spec.scope.body': 'Product-stage embodied carbon, modules A1–A3: raw materials, transport to the factory and manufacturing.',
+    'spec.factors': 'Carbon factors',
+    'spec.factors.body': 'Inventory of Carbon and Energy (ICE Database).',
+    'spec.tool': 'Tool',
+    'spec.tool.body': 'Modular Python pipeline that reads bills of quantities in PDF files or spreadsheets, standardises units with a data dictionary and leaves an auditable trail.',
+    'spec.methods': 'Methods',
+    'spec.methods.body': 'Systematic reviews that follow PRISMA, and predictive models for the early design stages.',
+
+    'projects.title': 'Open tools for food and health',
+    'projects.intro': 'Free web projects in Spanish and English that bring data and evidence to more people.',
+    'andean.status': 'Prototype with open data',
+    'andean.title': 'Andean Crops Nutrient Explorer',
+    'andean.body': 'Compare 57 Andean and Amazonian foods, 55 of them with nutrient data. Every value shows its source and how far it has been checked.',
+    'andean.go': 'Open the explorer',
+    'phase.status': 'Published',
+    'phase.title': 'In Phase: a menstrual cycle guide',
+    'phase.body': 'Explains the cycle phase by phase for all ages, with a 3D model and a quiz. Every tip shows how strong its evidence is. Not medical advice.',
+    'phase.go': 'Open the guide',
+    'plato.status': 'Prototype, awaiting nutritionist review',
+    'plato.body': 'Build a plate from Andean foods and compare its energy, protein, fibre, iron and calcium with FAO and WHO reference values. Not dietary advice.',
+    'plato.go': 'Open the game',
+    'pacha.status': 'Published',
+    'pacha.title': 'Pachamama Explorers',
+    'pacha.body': 'An adventure game from the Amazon to the high Andes, with short lessons on 13 South American foods. Not dietary advice.',
+    'pacha.go': 'Play online',
+    'projects.credits': 'Credits and licences for the food photographs are listed inside each tool.',
+
+    'std.title': 'Standards I work with',
+    'std.intro': 'Standards are shared rules for doing a job well. I help organisations to put them in place, check them and improve how they work.',
+    'std.col1': 'Standard',
+    'std.col2': 'The question it asks',
+    'std.col3': 'What I do',
+    'std.r1.area': 'Quality and processes',
+    'std.r1.use': 'Set clear steps for important work, check it regularly and keep improving it.',
+    'std.r2.area': 'Environmental management',
+    'std.r2.use': 'Identify the impacts, cut waste and make sure the law is followed.',
+    'std.r3.area': 'Occupational health and safety',
+    'std.r3.use': 'Spot dangers, find out why accidents happen and manage the safety of contractors.',
+    'std.r4.area': 'Infrastructure carbon',
+    'std.r4.use': 'Estimate the carbon in construction materials, as a starting point for reducing it.',
+    'std.r1.q': 'Is the work done right every time?',
+    'std.r2.q': 'How does the work affect the environment?',
+    'std.r3.q': 'Does everyone go home safe?',
+    'std.r4.q': 'How can we build with less carbon?',
+    'std.d1': 'Standardising critical processes, statistical process control, internal and external audits, and continuous improvement (Lean, Six Sigma).',
+    'std.d2': 'Environmental aspect registers, waste control and legal compliance in energy and infrastructure.',
+    'std.d3': 'Hazard identification and risk assessment (HIRA), root cause analysis, contractor management, and operational safety in aviation and industry.',
+    'std.d4': 'Product-stage embodied carbon (A1–A3) using ICE Database factors, and baselines for civil engineering works.',
+    'tools.risk': 'Risk methods',
+    'tools.risk.list': 'Bowtie, HIRA, root cause analysis',
+    'tools.data': 'Data and machine learning',
+    'tools.cloud': 'Deployment',
+
+    'career.title': 'Career',
+    'career.c1.when': 'Present, United Kingdom',
+    'career.c1.role': 'Doctoral researcher (PhD) in road infrastructure decarbonisation',
+    'career.c1.body': 'Methods and software to compare the cost, time and embodied carbon of transport projects.',
+    'career.c2.when': 'Postgraduate, United Kingdom',
+    'career.c2.role': 'Master of Science (MSc) with Merit, University of Birmingham',
+    'career.c2.body': 'Engineering management, complex systems, risk analysis and industrial sustainability.',
+    'career.c3.when': 'Industry, aviation and energy',
+    'career.c3.role': 'Industrial engineer and lead in quality, health, safety and environment (QHSE)',
+    'career.c3.body': 'Legal compliance, audits against ISO 9001, 14001 and 45001, risk management and process improvement in critical operations.',
+
+    'contact.title': 'Let’s talk',
+    'contact.body': 'I am available for research partnerships, advice and audits on ISO management systems, and carbon analysis for infrastructure. Write to me in English or Spanish.',
+    'contact.linkedin': 'Message me on LinkedIn',
+    'contact.github': 'View my GitHub',
+    'footer.rights': '© 2026 Annie Cecy Espinoza Arispe. All rights reserved.',
+    'footer.top': 'Back to top'
   };
 
   const root = document.documentElement;
-  const byId = (id) => document.getElementById(id);
-
-  /** Storage can be blocked (private windows); the page works without it. */
-  const store = {
-    get(key) {
-      try { return localStorage.getItem(key); } catch { return null; }
-    },
-    set(key, value) {
-      try { localStorage.setItem(key, value); } catch { /* not remembered */ }
-    },
-  };
-
-  // --- Language ---------------------------------------------------------------
-  /** Every translated spot: how to write it, its key and its English text. */
-  const spots = [];
-  const collect = (attribute, read, write) => {
-    for (const el of document.querySelectorAll(`[${attribute}]`)) {
-      spots.push({ key: el.getAttribute(attribute), en: read(el), write: (text) => write(el, text) });
-    }
-  };
-  collect('data-i18n', (el) => el.textContent, (el, text) => { el.textContent = text; });
-  for (const [attribute, target] of [['data-i18n-alt', 'alt'], ['data-i18n-label', 'aria-label']]) {
-    collect(attribute, (el) => el.getAttribute(target), (el, text) => el.setAttribute(target, text));
-  }
   const description = document.querySelector('meta[name="description"]');
-  spots.push({ key: 'title', en: document.title, write: (text) => { document.title = text; } });
-  spots.push({ key: 'description', en: description.content, write: (text) => { description.content = text; } });
+  const themeButton = document.getElementById('theme-toggle');
+  const menuButton = document.getElementById('menu-button');
+  const nav = document.getElementById('site-nav');
 
-  const langToggle = byId('lang-toggle');
-  const projectLinks = [...document.querySelectorAll('a[data-keep-lang]')].map((a) => [a, a.getAttribute('href')]);
+  /** localStorage throws when the browser blocks it; the page works without it. */
+  function read(key) {
+    try { return localStorage.getItem(key); } catch (error) { return null; }
+  }
+  function write(key, value) {
+    try { localStorage.setItem(key, value); } catch (error) { /* not remembered */ }
+  }
 
-  function applyLanguage(lang) {
+  /* Language ------------------------------------------------------------- */
+
+  // Each entry can show one piece of text: [key, setter, Spanish original].
+  const slots = [
+    ['meta.title', (text) => { document.title = text; }, document.title],
+    ['meta.description', (text) => { description.content = text; }, description.content]
+  ];
+  document.querySelectorAll('[data-i18n]').forEach((el) => {
+    slots.push([el.dataset.i18n, (text) => { el.textContent = text; }, el.textContent]);
+  });
+  document.querySelectorAll('[data-i18n-label]').forEach((el) => {
+    slots.push([el.dataset.i18nLabel, (text) => el.setAttribute('aria-label', text), el.getAttribute('aria-label')]);
+  });
+  document.querySelectorAll('[data-i18n-alt]').forEach((el) => {
+    slots.push([el.dataset.i18nAlt, (text) => { el.alt = text; }, el.alt]);
+  });
+
+  const languageButtons = document.querySelectorAll('[data-lang]');
+  const shots = document.querySelectorAll('[data-shot]');
+  const projectLinks = document.querySelectorAll('.project a');
+
+  function setLanguage(lang) {
     root.lang = lang;
-    for (const spot of spots) spot.write(lang === 'es' ? ES[spot.key] ?? spot.en : spot.en);
-    for (const [a, href] of projectLinks) a.setAttribute('href', `${href}?lang=${lang}`);
-    // The button names the other language, in that language.
-    langToggle.textContent = lang === 'es' ? 'English' : 'Español';
-    langToggle.lang = lang === 'es' ? 'en' : 'es';
+    slots.forEach(([key, set, spanish]) => set(lang === 'en' ? EN[key] || spanish : spanish));
+    languageButtons.forEach((button) => {
+      button.setAttribute('aria-pressed', String(button.dataset.lang === lang));
+    });
+    shots.forEach((img) => {
+      const src = `assets/img/${img.dataset.shot}-${lang}.webp`;
+      if (img.getAttribute('src') !== src) img.src = src;
+    });
+    // Open each project in the language the visitor is reading.
+    projectLinks.forEach((link) => { link.search = `?lang=${lang}`; });
   }
 
-  /** The link's ?lang= wins, then an earlier choice, then the browser's language. */
   function firstLanguage() {
-    const isKnown = (lang) => lang === 'en' || lang === 'es';
-    const wanted = [new URLSearchParams(location.search).get('lang'), store.get('annie_lang')].find(isKnown);
-    if (wanted) return wanted;
-    const preferred = (navigator.languages ?? [navigator.language]).map((l) => String(l).slice(0, 2).toLowerCase());
-    return preferred.find(isKnown) ?? 'en';
+    const asked = new URLSearchParams(location.search).get('lang') || read('annie_lang');
+    if (asked === 'es' || asked === 'en') return asked;
+    return (navigator.language || 'es').toLowerCase().startsWith('es') ? 'es' : 'en';
   }
 
-  applyLanguage(firstLanguage());
-  langToggle.hidden = false;
-  langToggle.addEventListener('click', () => {
-    const lang = root.lang === 'es' ? 'en' : 'es';
-    applyLanguage(lang);
-    store.set('annie_lang', lang);
-    // Keep a shared or reloaded ?lang= link in step with the choice.
-    const url = new URL(location.href);
-    if (url.searchParams.has('lang')) {
-      url.searchParams.set('lang', lang);
-      history.replaceState(null, '', url);
-    }
+  languageButtons.forEach((button) => {
+    button.addEventListener('click', () => {
+      setLanguage(button.dataset.lang);
+      write('annie_lang', button.dataset.lang);
+    });
   });
+  setLanguage(firstLanguage());
 
-  // --- Theme --------------------------------------------------------------------
-  const themeToggle = byId('theme-toggle');
-  const showTheme = (theme) => {
-    root.dataset.theme = theme;
-    themeToggle.setAttribute('aria-pressed', String(theme === 'dark'));
-  };
-  showTheme(root.dataset.theme);
-  themeToggle.hidden = false;
-  themeToggle.addEventListener('click', () => {
-    const theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
-    showTheme(theme);
-    store.set('annie_theme', theme);
+  /* Theme ---------------------------------------------------------------- */
+
+  function showTheme() {
+    themeButton.setAttribute('aria-pressed', String(root.classList.contains('dark')));
+  }
+  themeButton.addEventListener('click', () => {
+    root.classList.toggle('dark');
+    write('annie_theme', root.classList.contains('dark') ? 'dark' : 'light');
+    showTheme();
   });
+  showTheme();
 
-  // --- Menu on small screens ------------------------------------------------------
-  const menuToggle = byId('menu-toggle');
-  const nav = byId('site-nav');
-  const setMenu = (open) => {
+  /* Menu on small screens ------------------------------------------------ */
+
+  function setMenu(open) {
+    menuButton.setAttribute('aria-expanded', String(open));
     nav.classList.toggle('open', open);
-    menuToggle.setAttribute('aria-expanded', String(open));
-  };
-  menuToggle.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
-  nav.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && nav.classList.contains('open')) {
+  }
+  menuButton.addEventListener('click', () => {
+    setMenu(menuButton.getAttribute('aria-expanded') !== 'true');
+  });
+  nav.addEventListener('click', (event) => {
+    if (event.target.closest('a')) setMenu(false);
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && menuButton.getAttribute('aria-expanded') === 'true') {
       setMenu(false);
-      menuToggle.focus();
+      menuButton.focus();
     }
   });
+
+  /* Portrait: discourage casual saving ----------------------------------- */
+
+  const portrait = document.getElementById('portrait');
+  portrait.addEventListener('contextmenu', (event) => event.preventDefault());
+  portrait.addEventListener('dragstart', (event) => event.preventDefault());
 })();

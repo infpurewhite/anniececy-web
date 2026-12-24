@@ -1,309 +1,350 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Annie Cecy Espinoza Arispe | Lower-carbon roads, safer workplaces</title>
-  <meta name="description" content="Annie Cecy Espinoza Arispe is an industrial engineer and PhD researcher in the UK, working on lower-carbon roads, workplace safety and free educational web projects." />
-  <meta name="author" content="Annie Cecy Espinoza Arispe" />
-  <link rel="canonical" href="https://anniececy.com/" />
-  <link rel="alternate" hreflang="en" href="https://anniececy.com/?lang=en" />
-  <link rel="alternate" hreflang="es" href="https://anniececy.com/?lang=es" />
-  <link rel="alternate" hreflang="x-default" href="https://anniececy.com/" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Annie Cecy Espinoza Arispe | Investigadora PhD, líder QHSE e ingeniera industrial</title>
+  <meta name="description" content="Annie Cecy Espinoza Arispe: ingeniera industrial, MSc (University of Birmingham) e investigadora PhD en descarbonización de infraestructura vial y sistemas QHSE.">
+  <meta name="author" content="Annie Cecy Espinoza Arispe">
+  <link rel="canonical" href="https://anniececy.com/">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=2">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=2">
+  <link rel="shortcut icon" href="favicon.ico?v=2">
 
-  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=2" />
-  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=2" />
-  <link rel="shortcut icon" href="favicon.ico?v=2" />
-  <meta name="theme-color" content="#00543f" />
+  <!-- The share image deliberately leaves out the portrait. -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://anniececy.com/">
+  <meta property="og:title" content="Annie Cecy Espinoza Arispe | Road infrastructure decarbonisation and QHSE">
+  <meta property="og:description" content="Industrial engineer, PhD researcher and QHSE lead. Embodied carbon, cost and time in road projects.">
+  <meta property="og:image" content="https://anniececy.com/assets/img/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Annie Cecy Espinoza Arispe, with a cross-section of a road pavement">
+  <meta name="twitter:card" content="summary_large_image">
 
-  <!-- The preview card shows no portrait, on purpose. -->
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://anniececy.com/" />
-  <meta property="og:title" content="Annie Cecy Espinoza Arispe | Lower-carbon roads, safer workplaces" />
-  <meta property="og:description" content="Industrial engineer and PhD researcher in the UK. Research, free web projects and experience, in English and Spanish." />
-  <meta property="og:image" content="https://anniececy.com/assets/img/social-card.png" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Green road sign reading: Annie Cecy Espinoza Arispe. Lower-carbon roads. Safer, better workplaces." />
-  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preload" href="assets/fonts/overpass-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script>
+    // Set the theme before first paint, so the page does not flash.
+    (function () {
+      document.documentElement.classList.add('js');
+      var theme = null;
+      try { theme = localStorage.getItem('annie_theme'); } catch (e) { /* storage blocked */ }
+      var dark = theme ? theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.classList.toggle('dark', dark);
+    })();
+  </script>
+  <script src="assets/js/site.js" defer></script>
 
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "Person",
     "name": "Annie Cecy Espinoza Arispe",
-    "url": "https://anniececy.com/",
+    "url": "https://anniececy.com",
     "sameAs": [
       "https://www.linkedin.com/in/annie-espinoza-3ab89686/",
       "https://github.com/Anniececy"
     ],
-    "jobTitle": "Industrial engineer and PhD researcher",
-    "alumniOf": { "@type": "CollegeOrUniversity", "name": "University of Birmingham" },
-    "knowsLanguage": ["en", "es"],
+    "jobTitle": "QHSE lead, industrial engineer and PhD researcher in infrastructure decarbonisation",
+    "alumniOf": [
+      { "@type": "CollegeOrUniversity", "name": "University of Birmingham" }
+    ],
     "knowsAbout": [
-      "Transport infrastructure decarbonisation",
-      "Embodied carbon accounting (A1-A3)",
-      "PAS 2080",
+      "QHSE management systems",
       "ISO 9001",
       "ISO 14001",
       "ISO 45001",
-      "Natural language processing"
+      "PAS 2080",
+      "EN 17472",
+      "Transport infrastructure decarbonisation",
+      "Embodied carbon accounting (A1-A3)",
+      "Inventory of Carbon and Energy (ICE Database)",
+      "Industrial engineering",
+      "Python data pipelines",
+      "Machine learning and NLP"
     ]
   }
   </script>
-
-  <link rel="preload" href="assets/fonts/overpass-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="assets/css/site.css" />
-  <script>
-    // Runs before the first paint, so the page never flashes the wrong theme.
-    (function (root) {
-      var theme = null;
-      try { theme = localStorage.getItem('annie_theme'); } catch (e) { /* storage blocked */ }
-      if (theme !== 'dark' && theme !== 'light') {
-        theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-      }
-      root.dataset.theme = theme;
-      root.classList.add('js');
-    })(document.documentElement);
-  </script>
 </head>
 
-<!-- English lives here. The Spanish texts, by data-i18n key, are in assets/js/site.js. -->
+<!-- Spanish text lives in this file; English text lives in assets/js/site.js under the same data-i18n keys. -->
 <body>
-  <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+  <a class="skip" href="#main" data-i18n="skip">Ir al contenido</a>
 
   <header class="site-header">
-    <div class="wrap">
-      <a class="brand" href="#top">Annie Cecy <span class="rest">Espinoza Arispe</span></a>
-      <nav id="site-nav" class="site-nav" aria-label="Main" data-i18n-label="nav.label">
-        <a href="#research" data-i18n="nav.research">Research</a>
-        <a href="#projects" data-i18n="nav.projects">Projects</a>
-        <a href="#standards" data-i18n="nav.standards">Standards</a>
-        <a href="#experience" data-i18n="nav.experience">Experience</a>
-        <a href="#contact" data-i18n="nav.contact">Contact</a>
+    <div class="wrap bar">
+      <a class="brand" href="#top">Annie Cecy Espinoza Arispe</a>
+
+      <button class="menu-button" id="menu-button" type="button" aria-expanded="false" aria-controls="site-nav" data-i18n="nav.menu">Menú</button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Secciones" data-i18n-label="nav.label">
+        <a href="#research" data-i18n="nav.research">Investigación</a>
+        <a href="#projects" data-i18n="nav.projects">Proyectos</a>
+        <a href="#standards" data-i18n="nav.standards">Normas</a>
+        <a href="#career" data-i18n="nav.career">Trayectoria</a>
+        <a href="#contact" data-i18n="nav.contact">Contacto</a>
       </nav>
+
       <div class="controls">
-        <button id="lang-toggle" class="control" type="button" lang="es" hidden>Español</button>
-        <button id="theme-toggle" class="control" type="button" aria-pressed="false" aria-label="Dark theme" data-i18n-label="theme" hidden>
-          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" /></svg>
-          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></svg>
+        <div class="lang" role="group" aria-label="Idioma" data-i18n-label="lang.label">
+          <button type="button" data-lang="es" lang="es" aria-label="ES, español" aria-pressed="true">ES</button>
+          <button type="button" data-lang="en" lang="en" aria-label="EN, English" aria-pressed="false">EN</button>
+        </div>
+        <button class="theme" id="theme-toggle" type="button" aria-pressed="false" aria-label="Modo oscuro" data-i18n-label="theme.label">
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2.5 12h2M19.5 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
         </button>
-        <button id="menu-toggle" class="control menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-i18n="menu">Menu</button>
       </div>
     </div>
   </header>
 
   <main id="main">
-    <section id="top" class="hero section">
-      <div class="wrap">
-        <div>
-          <div class="person">
-            <img src="assets/img/portrait.webp" width="240" height="240" alt="Portrait of Annie" data-i18n-alt="portrait" draggable="false" />
+    <section class="hero" id="top">
+      <div class="wrap hero-grid">
+        <div class="hero-text">
+          <div class="identity">
+            <div class="portrait" id="portrait">
+              <img src="Annie%20Photo.jpg" width="632" height="783" alt="Retrato de Annie Cecy Espinoza Arispe" data-i18n-alt="hero.portrait" draggable="false">
+            </div>
             <p>
               <strong>Annie Cecy Espinoza Arispe</strong>
-              <span data-i18n="hero.role">Industrial engineer and PhD researcher, UK</span>
+              <span data-i18n="hero.role">Ingeniera industrial e investigadora doctoral en el Reino Unido.</span>
             </p>
           </div>
-          <h1>
-            <span data-i18n="hero.title1">Lower-&#8288;carbon roads.</span>
-            <span data-i18n="hero.title2">Safer, better workplaces.</span>
-          </h1>
-          <p class="lead" data-i18n="hero.lead">I research how to build roads with less carbon. I have also led safety, quality and environmental management in aviation and energy, and I make free web projects about food and health.</p>
+
+          <h1 data-i18n="hero.title">Mido lo que cuestan las carreteras en dinero, carbono y tiempo.</h1>
+          <p class="lede" data-i18n="hero.lede">Investigo cómo comparar obras viales de forma justa, según el dinero, el carbono y el tiempo que requiere cada una. También aporto experiencia en gestión de seguridad, calidad y medio ambiente en aviación y energía.</p>
+
           <div class="actions">
-            <a class="button primary" href="#contact" data-i18n="hero.contact">Get in touch</a>
-            <a class="button" href="#projects" data-i18n="hero.projects">Try the projects</a>
+            <a class="button" href="#research" data-i18n="hero.cta.research">Ver la investigación</a>
+            <a class="button quiet" href="#contact" data-i18n="hero.cta.contact">Contactar</a>
           </div>
         </div>
 
-        <nav class="sign" aria-label="Where to go on this page" data-i18n-label="sign.label">
-          <ul>
-            <li><a href="#research">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M12 22V4M5 11l7-7 7 7" /></svg>
-              <span class="to" data-i18n="sign.research">Lower-carbon roads</span> <span class="route">PhD</span></a></li>
-            <li><a href="#projects">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 19 18.5 5.5M9 5h10v10" /></svg>
-              <span class="to" data-i18n="sign.projects">Food and health projects</span> <span class="route" data-i18n="sign.free">Free</span></a></li>
-            <li><a href="#standards">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M2 12h18M13 5l7 7-7 7" /></svg>
-              <span class="to" data-i18n="sign.standards">Safety, quality, environment</span> <span class="route">ISO</span></a></li>
-          </ul>
-        </nav>
+        <figure class="pavement">
+          <ol>
+            <li class="surface"><strong data-i18n="road.surface">Capa de rodadura</strong><span data-i18n="road.surface.mat">Asfalto</span></li>
+            <li class="binder"><strong data-i18n="road.binder">Capa intermedia</strong><span data-i18n="road.binder.mat">Asfalto</span></li>
+            <li class="base"><strong data-i18n="road.base">Base</strong><span data-i18n="road.base.mat">Asfalto</span></li>
+            <li class="subbase"><strong data-i18n="road.subbase">Subbase</strong><span data-i18n="road.subbase.mat">Árido sin ligar</span></li>
+            <li class="subgrade"><strong data-i18n="road.subgrade">Subrasante</strong><span data-i18n="road.subgrade.mat">Terreno existente</span></li>
+          </ol>
+          <figcaption data-i18n="road.caption">Una carretera vista en corte, sin escala. Los materiales de cada capa construida figuran en los documentos de la obra. Con esa lista empieza el cálculo de carbono.</figcaption>
+        </figure>
       </div>
     </section>
 
-    <section class="section band" aria-labelledby="areas-title">
+    <section id="research">
       <div class="wrap">
-        <h2 id="areas-title" data-i18n="areas.title">What I do</h2>
-        <ul class="areas">
-          <li>
-            <h3 data-i18n="areas.a1.title">Measure the carbon in roads</h3>
-            <p data-i18n="areas.a1.body">I study how much carbon goes into building a road, and how that relates to its cost and how long it takes.</p>
-            <p class="detail" data-i18n="areas.a1.detail">Embodied carbon, PAS 2080, systematic review</p>
-          </li>
-          <li>
-            <h3 data-i18n="areas.a2.title">Keep work safe and reliable</h3>
-            <p data-i18n="areas.a2.body">I set up, audit and improve the systems that organisations use to protect people, quality and the environment.</p>
-            <p class="detail" data-i18n="areas.a2.detail">ISO 9001, ISO 14001, ISO 45001, risk analysis</p>
-          </li>
-          <li>
-            <h3 data-i18n="areas.a3.title">Turn documents into useful data</h3>
-            <p data-i18n="areas.a3.body">I write software that reads long technical documents and turns them into figures people can check and use.</p>
-            <p class="detail" data-i18n="areas.a3.detail">Python, language processing, machine learning, Google Cloud</p>
-          </li>
-        </ul>
-      </div>
-    </section>
+        <div class="section-head">
+          <h2 data-i18n="research.title">Cómo estimo el carbono de una carretera</h2>
+          <p data-i18n="research.intro">Fabricar asfalto, concreto y acero libera carbono antes de que la carretera se abra. Se llama carbono embebido. Lo estimo y lo comparo con lo que cuesta la carretera y lo que tarda en construirse.</p>
+        </div>
 
-    <section id="research" class="section" aria-labelledby="research-title">
-      <div class="wrap">
-        <h2 id="research-title" data-i18n="research.title">My PhD: comparing roads by cost, carbon and time</h2>
-        <p class="lead" data-i18n="research.lead">Making asphalt, concrete and steel releases carbon before a road even opens. This is called embodied carbon. I look at it together with cost and time, so that road projects can be compared fairly.</p>
-        <ol class="route-map">
-          <li>
-            <h3 data-i18n="research.s1.title">Read the list</h3>
-            <p data-i18n="research.s1.body">Every road project has a bill of quantities: a long list of its materials and work.</p>
-          </li>
-          <li>
-            <h3 data-i18n="research.s2.title">Name each material</h3>
-            <p data-i18n="research.s2.body">The same material is described in many ways, so software helps to match the wording.</p>
-          </li>
-          <li>
-            <h3 data-i18n="research.s3.title">Look up its carbon</h3>
-            <p data-i18n="research.s3.body">A public database gives the typical carbon released in making each material.</p>
-          </li>
-          <li>
-            <h3 data-i18n="research.s4.title">Compare projects</h3>
-            <p data-i18n="research.s4.body">The carbon total can then be set beside the project’s cost and duration.</p>
-          </li>
-        </ol>
-        <p class="status" data-i18n="research.status">This research is in progress. The software behind these steps, boq2carbon, is a prototype.</p>
+        <article class="study">
+          <header>
+            <h3>boq2carbon</h3>
+            <p class="status" data-i18n="boq.status">Prototipo en desarrollo</p>
+          </header>
+          <p class="study-intro" data-i18n="boq.intro">Cada obra vial tiene una larga lista de sus materiales y trabajos: el presupuesto de obra. boq2carbon es un programa que lee esa lista y estima el carbono que se libera al fabricar los materiales.</p>
+
+          <ol class="steps">
+            <li>
+              <h4 data-i18n="boq.s1.title">Leer</h4>
+              <p data-i18n="boq.s1.body">Encuentra cada material y su cantidad en los archivos de la obra.</p>
+            </li>
+            <li>
+              <h4 data-i18n="boq.s2.title">Ordenar</h4>
+              <p data-i18n="boq.s2.body">Da el mismo nombre y unidad a los materiales descritos de formas distintas.</p>
+            </li>
+            <li>
+              <h4 data-i18n="boq.s3.title">Buscar</h4>
+              <p data-i18n="boq.s3.body">Consulta cuánto carbono suele liberarse al fabricar cada material.</p>
+            </li>
+            <li>
+              <h4 data-i18n="boq.s4.title">Calcular</h4>
+              <p data-i18n="boq.s4.body">Multiplica ambos datos y conserva el vínculo con la línea original, para que se pueda comprobar.</p>
+            </li>
+          </ol>
+
+          <p class="note" data-i18n="boq.scope">Cuenta el carbono de fabricar los materiales. No incluye construir, usar ni demoler la carretera.</p>
+        </article>
+
+        <article class="study">
+          <header>
+            <h3 data-i18n="phd.title">Costo, carbono y plazo, comparados en conjunto</h3>
+            <p class="status" data-i18n="phd.status">Investigación doctoral en curso</p>
+          </header>
+          <p class="study-intro" data-i18n="phd.body">Estudio cómo ver en conjunto los sobrecostos, los retrasos y el carbono, y hasta qué punto se puede confiar en esas comparaciones. El objetivo es ayudar a tomar mejores decisiones al inicio del diseño de una carretera.</p>
+        </article>
+
         <details>
-          <summary data-i18n="research.more">Details for specialists</summary>
-          <dl class="specs">
-            <dt data-i18n="research.d1.term">Boundary</dt>
-            <dd data-i18n="research.d1.body">Product stage only (modules A1–A3).</dd>
-            <dt data-i18n="research.d2.term">Carbon factors</dt>
-            <dd data-i18n="research.d2.body">Inventory of Carbon and Energy (ICE Database).</dd>
-            <dt data-i18n="research.d3.term">Framework</dt>
-            <dd data-i18n="research.d3.body">PAS 2080, carbon management in buildings and infrastructure.</dd>
-            <dt data-i18n="research.d4.term">Evidence review</dt>
-            <dd data-i18n="research.d4.body">Systematic literature review following PRISMA.</dd>
-            <dt>boq2carbon</dt>
-            <dd data-i18n="research.d5.body">Python pipeline that reads bills of quantities (PDFs and spreadsheets), standardises units with a data dictionary and maps each item to a carbon factor, so that every figure can be traced.</dd>
+          <summary data-i18n="more">Detalles para especialistas</summary>
+          <dl>
+            <div><dt data-i18n="spec.scope">Alcance</dt><dd data-i18n="spec.scope.body">Carbono embebido de la etapa de producto, módulos A1–A3: materias primas, transporte a fábrica y fabricación.</dd></div>
+            <div><dt data-i18n="spec.factors">Factores de carbono</dt><dd data-i18n="spec.factors.body">Inventory of Carbon and Energy (base de datos ICE).</dd></div>
+            <div><dt data-i18n="spec.tool">Herramienta</dt><dd data-i18n="spec.tool.body">Programa modular en Python que lee presupuestos en PDF u hojas de cálculo, normaliza las unidades con un diccionario de datos y deja un rastro auditable.</dd></div>
+            <div><dt data-i18n="spec.methods">Métodos</dt><dd data-i18n="spec.methods.body">Revisiones sistemáticas según PRISMA y modelos predictivos para las primeras etapas de diseño.</dd></div>
+            <div><dt data-i18n="tools.data">Datos y aprendizaje automático</dt><dd>Python, pandas, PyTorch, spaCy, Transformers, XGBoost</dd></div>
+            <div><dt data-i18n="tools.cloud">Despliegue</dt><dd>Google Cloud (Vertex AI, Cloud Run)</dd></div>
           </dl>
         </details>
       </div>
     </section>
 
-    <section id="projects" class="section band" aria-labelledby="projects-title">
+    <section id="projects" class="tinted">
       <div class="wrap">
-        <h2 id="projects-title" data-i18n="projects.title">Free projects to explore</h2>
-        <p class="lead" data-i18n="projects.lead">They open in your browser, in English and Spanish, and need no account.</p>
+        <div class="section-head">
+          <h2 data-i18n="projects.title">Herramientas abiertas de alimentación y salud</h2>
+          <p data-i18n="projects.intro">Proyectos web gratuitos, en español e inglés, para acercar datos y evidencia a más personas.</p>
+        </div>
+
         <div class="projects">
-          <article class="project">
-            <img src="assets/img/in-phase.webp" width="960" height="600" loading="lazy" alt="In Phase home page, showing the four parts of the cycle" data-i18n-alt="projects.p1.alt" />
-            <div class="project-body">
-              <h3><a href="in-phase/" data-keep-lang data-i18n="projects.p1.title">In Phase: your cycle, made simple</a></h3>
-              <p data-i18n="projects.p1.body">A guide to the menstrual cycle for all ages: what happens in each part, what can help and when to get help. It includes a 3D model and numbered sources.</p>
-              <p class="note" data-i18n="projects.p1.note">General information, not medical advice.</p>
+          <article class="project lead">
+            <img src="assets/img/andean-es.webp" data-shot="andean" width="960" height="600" loading="lazy" alt="">
+            <div>
+              <p class="status" data-i18n="andean.status">Prototipo con datos abiertos</p>
+              <h3><a href="andean-crops/" data-i18n="andean.title">Explorador nutricional de cultivos andinos</a></h3>
+              <p data-i18n="andean.body">Compara 57 alimentos andinos y amazónicos, 55 de ellos con datos nutricionales. Cada valor muestra su fuente y su nivel de verificación.</p>
+              <span class="go" aria-hidden="true" data-i18n="andean.go">Abrir el explorador</span>
             </div>
           </article>
+
           <article class="project">
-            <img src="assets/img/pachamama-explorers.webp" width="960" height="600" loading="lazy" alt="Pachamama Explorers title screen, with a bear and a llama to choose from" data-i18n-alt="projects.p2.alt" />
-            <div class="project-body">
-              <h3><a href="pachamama-bros/" data-keep-lang data-i18n="projects.p2.title">Pachamama Explorers: a food adventure game</a></h3>
-              <p data-i18n="projects.p2.body">Run and jump from the Amazon to the high Andes, discover 13 South American foods and learn about each one in a short lesson.</p>
-              <p class="note" data-i18n="projects.p2.note">For learning, not dietary or medical advice.</p>
+            <img src="assets/img/phase-es.webp" data-shot="phase" width="960" height="600" loading="lazy" alt="">
+            <div>
+              <p class="status" data-i18n="phase.status">Publicado</p>
+              <h3><a href="in-phase/" data-i18n="phase.title">En fase: guía del ciclo menstrual</a></h3>
+              <p data-i18n="phase.body">Explica el ciclo fase por fase para todas las edades, con modelo 3D y cuestionario. Cada consejo muestra qué tan sólida es su evidencia. No es consejo médico.</p>
+              <span class="go" aria-hidden="true" data-i18n="phase.go">Abrir la guía</span>
             </div>
           </article>
+
           <article class="project">
-            <img src="assets/img/plato-andino.webp" width="960" height="600" loading="lazy" alt="Plato Andino, with an empty plate and photos of Andean foods to add" data-i18n-alt="projects.p3.alt" />
-            <div class="project-body">
-              <h3><a href="plato-andino/" data-keep-lang data-i18n="projects.p3.title">Plato Andino: build a balanced plate</a></h3>
-              <p data-i18n="projects.p3.body">Choose Andean foods for a meal and see how it scores on energy, protein, fibre, iron and calcium.</p>
-              <p class="note" data-i18n="projects.p3.note">Prototype, not yet reviewed by a nutritionist. Not dietary or medical advice.</p>
+            <img src="assets/img/plato-es.webp" data-shot="plato" width="960" height="600" loading="lazy" alt="">
+            <div>
+              <p class="status" data-i18n="plato.status">Prototipo, pendiente de revisión nutricional</p>
+              <h3><a href="plato-andino/">Plato Andino</a></h3>
+              <p data-i18n="plato.body">Arma un plato con alimentos andinos y compara su energía, proteína, fibra, hierro y calcio con valores de referencia de la FAO y la OMS. No es consejo dietético.</p>
+              <span class="go" aria-hidden="true" data-i18n="plato.go">Abrir el juego</span>
             </div>
           </article>
+
           <article class="project">
-            <img src="assets/img/andean-crops.webp" width="960" height="600" loading="lazy" alt="Andean Crops Explorer, with search filters above photos of crops" data-i18n-alt="projects.p4.alt" />
-            <div class="project-body">
-              <h3><a href="andean-crops/" data-keep-lang data-i18n="projects.p4.title">Andean Crops Explorer: open food data</a></h3>
-              <p data-i18n="projects.p4.body">Look up and compare the nutrients in 57 crops, from quinoa to camu camu. Each value shows its source and how far it has been checked.</p>
-              <p class="note" data-i18n="projects.p4.note">Prototype. The data is still being verified.</p>
+            <img src="assets/img/pacha-es.webp" data-shot="pacha" width="960" height="600" loading="lazy" alt="">
+            <div>
+              <p class="status" data-i18n="pacha.status">Publicado</p>
+              <h3><a href="pachamama-bros/" data-i18n="pacha.title">Exploradores de la Pachamama</a></h3>
+              <p data-i18n="pacha.body">Un juego de aventura desde la Amazonía hasta el Altiplano, con lecciones cortas sobre 13 alimentos sudamericanos. No es consejo dietético.</p>
+              <span class="go" aria-hidden="true" data-i18n="pacha.go">Jugar en línea</span>
             </div>
           </article>
         </div>
+        <p class="note" data-i18n="projects.credits">Los créditos y licencias de las fotografías de alimentos figuran dentro de cada herramienta.</p>
       </div>
     </section>
 
-    <section id="standards" class="section" aria-labelledby="standards-title">
+    <section id="standards">
       <div class="wrap">
-        <h2 id="standards-title" data-i18n="standards.title">The standards I work with</h2>
-        <p class="lead" data-i18n="standards.lead">Standards are shared rules for doing a job well. Each one answers a simple question.</p>
-        <dl class="standards">
-          <div>
-            <dt>ISO 45001</dt>
-            <dd class="question" data-i18n="standards.s1.q">Does everyone go home safe?</dd>
-            <dd class="practice" data-i18n="standards.s1.a">Finding hazards, assessing risks, learning why incidents happen and managing contractor safety.</dd>
-          </div>
-          <div>
-            <dt>ISO 9001</dt>
-            <dd class="question" data-i18n="standards.s2.q">Is the work done right every time?</dd>
-            <dd class="practice" data-i18n="standards.s2.a">Clear processes, statistical checks, internal and external audits, and steady improvement (Lean, Six Sigma).</dd>
-          </div>
-          <div>
-            <dt>ISO 14001</dt>
-            <dd class="question" data-i18n="standards.s3.q">What does the work do to the environment?</dd>
-            <dd class="practice" data-i18n="standards.s3.a">Identifying environmental impacts, reducing waste and meeting the law.</dd>
-          </div>
-          <div>
-            <dt>PAS 2080</dt>
-            <dd class="question" data-i18n="standards.s4.q">How can we build with less carbon?</dd>
-            <dd class="practice" data-i18n="standards.s4.a">Measuring the carbon in construction materials, as a starting point for reducing it.</dd>
-          </div>
-        </dl>
+        <div class="section-head">
+          <h2 data-i18n="std.title">Normas con las que trabajo</h2>
+          <p data-i18n="std.intro">Las normas son reglas compartidas para hacer bien un trabajo. Ayudo a las organizaciones a implementarlas, auditarlas y mejorar su aplicación.</p>
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th scope="col" data-i18n="std.col1">Norma</th>
+              <th scope="col" data-i18n="std.col2">Qué pregunta</th>
+              <th scope="col" data-i18n="std.col3">Qué hago yo</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">ISO 9001 <span data-i18n="std.r1.area">Calidad y procesos</span></th>
+              <td data-i18n="std.r1.q">¿El trabajo sale bien siempre?</td>
+              <td data-i18n="std.r1.use">Definir pasos claros para el trabajo importante, revisarlo con regularidad y mejorarlo.</td>
+            </tr>
+            <tr>
+              <th scope="row">ISO 14001 <span data-i18n="std.r2.area">Gestión ambiental</span></th>
+              <td data-i18n="std.r2.q">¿Cómo afecta el trabajo al medio ambiente?</td>
+              <td data-i18n="std.r2.use">Identificar los impactos, reducir los residuos y cumplir la ley.</td>
+            </tr>
+            <tr>
+              <th scope="row">ISO 45001 <span data-i18n="std.r3.area">Seguridad y salud en el trabajo</span></th>
+              <td data-i18n="std.r3.q">¿Todos vuelven a casa sanos y salvos?</td>
+              <td data-i18n="std.r3.use">Detectar peligros, averiguar por qué ocurren los accidentes y gestionar la seguridad de los contratistas.</td>
+            </tr>
+            <tr>
+              <th scope="row">PAS 2080, EN 17472 <span data-i18n="std.r4.area">Carbono en infraestructura</span></th>
+              <td data-i18n="std.r4.q">¿Cómo construir con menos carbono?</td>
+              <td data-i18n="std.r4.use">Estimar el carbono de los materiales de construcción, como punto de partida para reducirlo.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <details>
+          <summary data-i18n="more">Detalles para especialistas</summary>
+          <dl>
+            <div><dt>ISO 9001</dt><dd data-i18n="std.d1">Estandarización de procesos críticos, control estadístico, auditorías internas y externas, y mejora continua (Lean, Six Sigma).</dd></div>
+            <div><dt>ISO 14001</dt><dd data-i18n="std.d2">Matrices de aspectos ambientales, control de residuos y cumplimiento legal en energía e infraestructura.</dd></div>
+            <div><dt>ISO 45001</dt><dd data-i18n="std.d3">Identificación de peligros y evaluación de riesgos (IPERC), análisis de causa raíz, gestión de contratistas y seguridad operacional en aviación e industria.</dd></div>
+            <div><dt>PAS 2080, EN 17472</dt><dd data-i18n="std.d4">Cuantificación del carbono embebido en la etapa de producto (A1–A3) con factores de la base de datos ICE, y líneas base para obras civiles.</dd></div>
+            <div><dt data-i18n="tools.risk">Métodos de riesgo</dt><dd data-i18n="tools.risk.list">Bowtie, IPERC, análisis de causa raíz</dd></div>
+          </dl>
+        </details>
       </div>
     </section>
 
-    <section id="experience" class="section band" aria-labelledby="experience-title">
+    <section id="career" class="tinted">
       <div class="wrap">
-        <h2 id="experience-title" data-i18n="experience.title">Experience and education</h2>
-        <ol class="timeline">
+        <div class="section-head">
+          <h2 data-i18n="career.title">Trayectoria</h2>
+        </div>
+        <ol class="career">
           <li>
-            <p class="when" data-i18n="experience.e1.when">Now, United Kingdom</p>
-            <h3 data-i18n="experience.e1.title">PhD researcher, road infrastructure decarbonisation</h3>
-            <p data-i18n="experience.e1.body">Developing methods and software to compare the cost, duration and embodied carbon of transport projects.</p>
+            <p class="when" data-i18n="career.c1.when">Actualidad, Reino Unido</p>
+            <div>
+              <h3 data-i18n="career.c1.role">Investigadora doctoral (PhD) en descarbonización de infraestructura vial</h3>
+              <p data-i18n="career.c1.body">Métodos y programas para comparar el costo, el plazo y el carbono embebido de los proyectos de transporte.</p>
+            </div>
           </li>
           <li>
-            <p class="when" data-i18n="experience.e2.when">United Kingdom</p>
-            <h3 data-i18n="experience.e2.title">Master of Science (MSc), University of Birmingham</h3>
-            <p data-i18n="experience.e2.body">Engineering management, complex systems, risk and industrial sustainability.</p>
+            <p class="when" data-i18n="career.c2.when">Posgrado, Reino Unido</p>
+            <div>
+              <h3 data-i18n="career.c2.role">Maestría (MSc) con mérito (Merit), University of Birmingham</h3>
+              <p data-i18n="career.c2.body">Gestión de ingeniería, sistemas complejos, análisis de riesgos y sostenibilidad industrial.</p>
+            </div>
           </li>
           <li>
-            <p class="when" data-i18n="experience.e3.when">Aviation and energy</p>
-            <h3 data-i18n="experience.e3.title">Industrial engineer and leader in quality, health, safety and environment</h3>
-            <p data-i18n="experience.e3.body">Led legal compliance, audits against three ISO standards, operational risk management and process improvement.</p>
+            <p class="when" data-i18n="career.c3.when">Industria, aviación y energía</p>
+            <div>
+              <h3 data-i18n="career.c3.role">Ingeniera industrial y líder en calidad, seguridad, salud y medio ambiente (QHSE)</h3>
+              <p data-i18n="career.c3.body">Cumplimiento legal, auditorías según ISO 9001, 14001 y 45001, gestión de riesgos y mejora de procesos en operaciones críticas.</p>
+            </div>
           </li>
         </ol>
       </div>
     </section>
 
-    <section id="contact" class="contact section" aria-labelledby="contact-title">
+    <section id="contact" class="contact">
       <div class="wrap">
-        <h2 id="contact-title" data-i18n="contact.title">Let’s talk</h2>
-        <p class="lead" data-i18n="contact.lead">I am open to research partnerships, consultancy and audits on ISO management systems, and work on carbon data. Write to me in English or Spanish.</p>
+        <h2 data-i18n="contact.title">Conversemos</h2>
+        <p data-i18n="contact.body">Estoy disponible para colaborar en investigación, asesorar y auditar sistemas de gestión ISO, y analizar el carbono de obras de infraestructura. Escríbeme en español o inglés.</p>
         <div class="actions">
-          <a class="button primary" href="https://www.linkedin.com/in/annie-espinoza-3ab89686/" rel="me noopener" data-i18n="contact.linkedin">Message me on LinkedIn</a>
-          <a class="button" href="https://github.com/Anniececy" rel="me noopener" data-i18n="contact.github">See my code on GitHub</a>
+          <a class="button" href="https://www.linkedin.com/in/annie-espinoza-3ab89686/" target="_blank" rel="noopener noreferrer" data-i18n="contact.linkedin">Escribirme en LinkedIn</a>
+          <a class="button quiet" href="https://github.com/Anniececy" target="_blank" rel="noopener noreferrer" data-i18n="contact.github">Ver mi GitHub</a>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="wrap"><p data-i18n="footer">© 2026 Annie Cecy Espinoza Arispe. All rights reserved.</p></div>
+    <div class="wrap">
+      <p data-i18n="footer.rights">© 2026 Annie Cecy Espinoza Arispe. Todos los derechos reservados.</p>
+      <a href="#top" data-i18n="footer.top">Volver arriba</a>
+    </div>
   </footer>
-
-  <script src="assets/js/site.js"></script>
 </body>
 </html>
