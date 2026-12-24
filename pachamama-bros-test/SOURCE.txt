@@ -1,0 +1,16 @@
+Pachamama Explorers: TEST COPY of the phone version, for trying it on real phones.
+The published game is in pachamama-bros/ and is not changed by this folder.
+
+Built from https://github.com/infpurewhite/pachamama-bros
+at commit 9d22f905eb44dc1e7f27889cd6aaa0c160420500
+(branch pure/intelligent-fermi-onixrq, pull request 14, not merged yet)
+on 2026-12-24 with Node 22.24.0 and: npm run check
+then dist/ copied here.
+
+Result of the checks: type-check, 223 tests (222 passed, 0 failed, 1 skipped:
+the andean-crops cross-check needs a checkout), content audit and build passed.
+
+It shares saved progress with the published game, as both are on one site.
+Delete this folder once pull request 14 is merged and published. Phones that
+opened it keep their offline copy until the site's data is cleared.
+Do not edit these files here.
