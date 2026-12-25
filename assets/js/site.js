@@ -82,7 +82,7 @@
     'plato.go': 'Open the game',
     'pacha.status': 'Published',
     'pacha.title': 'Pachamama Explorers',
-    'pacha.body': 'An adventure game from the Amazon to the high Andes, with short lessons on 13 South American foods. Not dietary advice.',
+    'pacha.body': 'An adventure game from the Amazon to the high Andes, with short lessons on 21 South American foods. Not dietary advice.',
     'pacha.go': 'Play online',
     'projects.credits': 'Credits and licences for the food photographs are listed inside each tool.',
 
