@@ -9,7 +9,7 @@
 export const EVIDENCE = Object.freeze(["grown", "wild", "use"]);
 
 /** Kinds of location, most precise first. */
-export const LOCATION_KINDS = Object.freeze(["place", "region", "department"]);
+export const LOCATION_KINDS = Object.freeze(["place", "region", "department", "country"]);
 
 /** Map window in degrees: [west, south, east, north]. */
 export const BOUNDS = Object.freeze([-69.9, -23.1, -57.2, -9.5]);
@@ -117,13 +117,25 @@ export function strongestEvidence(occurrences) {
 }
 
 /**
- * Identifiers of the crops with at least one location.
+ * Identifiers of the crops with at least one location that can be drawn.
  *
- * @param {{occurrences: object[]}} data Location data.
+ * @param {{locations: object[], occurrences: object[]}} data Location data.
  * @returns {Set<string>}
  */
 export function mappedCrops(data) {
-  return new Set(data.occurrences.map((o) => o.crop));
+  const countries = new Set(data.locations.filter((l) => l.kind === "country").map((l) => l.id));
+  return new Set(data.occurrences.filter((o) => !countries.has(o.location)).map((o) => o.crop));
+}
+
+/**
+ * Identifiers of the crops recorded only for the country as a whole.
+ *
+ * @param {{locations: object[], occurrences: object[]}} data Location data.
+ * @returns {Set<string>}
+ */
+export function nationalOnlyCrops(data) {
+  const mapped = mappedCrops(data);
+  return new Set(data.occurrences.map((o) => o.crop).filter((crop) => !mapped.has(crop)));
 }
 
 /**
@@ -145,6 +157,7 @@ export function validateLocations(data, dataset) {
     locations.add(location.id);
     if (!LOCATION_KINDS.includes(location.kind)) errors.push(`${where}: unknown kind "${location.kind}"`);
     if (!location.names?.en || !location.names?.es) errors.push(`${where}: needs an English and a Spanish name`);
+    if (location.kind === "country") continue; // Recorded nationally; not drawn.
     const points = location.kind === "department" ? (location.rings ?? []).flat() : [location.centre ?? []];
     if (points.length === 0 || !points.every(inside)) errors.push(`${where}: missing or outside the map`);
   }

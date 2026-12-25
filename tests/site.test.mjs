@@ -44,6 +44,6 @@ test('crop counts match the published dataset', () => {
   const withData = crops.filter((crop) => Object.keys(crop.composition?.values ?? {}).length > 0);
   for (const text of [html, js]) {
     assert.match(text, new RegExp(`\\b${crops.length} (alimentos|Andean)`));
-    assert.match(text, new RegExp(`\\b${withData.length} (de ellos|of them)`));
+    assert.match(text, new RegExp(`\\b${withData.length} (de ellos|con datos nutricionales|of them)`));
   }
 });

@@ -2,7 +2,7 @@
   "$schema": "./andean-crops.schema.json",
   "metadata": {
     "title": "Andean crops nutrient composition dataset",
-    "version": "0.36.0",
+    "version": "0.38.0",
     "date": "2026-12-25",
     "description": "Proximate composition, energy, selected minerals and vitamins (vitamin A, thiamine, riboflavin, niacin and vitamin C) of Andean crops and of Amazonian foods eaten in Bolivia, with per-value provenance and verification status.",
     "basis": "All values are per 100 g edible portion of the food in the state described for each crop (for example dry seed, dried hypocotyl, fresh tuber or fresh fruit). Values are not comparable across these states without conversion.",
@@ -1900,6 +1900,145 @@
       "issue": "16",
       "pages": "4116–4130",
       "doi": "10.1111/mec.14157",
+      "record_check": "crossref"
+    },
+    {
+      "id": "ine-2015-censo",
+      "type": "report",
+      "authors": [
+        {
+          "literal": "Instituto Nacional de Estadística"
+        }
+      ],
+      "year": 2015,
+      "title": "Censo Agropecuario 2013: Bolivia",
+      "publisher": "Instituto Nacional de Estadística",
+      "place": "La Paz",
+      "url": "https://cedla.org/wp-content/uploads/2016/06/cna_BOLIVIA_final.pdf",
+      "record_check": "indexed-record",
+      "language": "es"
+    },
+    {
+      "id": "bolivia-2009-rfaa",
+      "type": "report",
+      "authors": [
+        {
+          "literal": "Proyecto GCP/BOL/037/ITA"
+        }
+      ],
+      "year": 2009,
+      "title": "Informe nacional sobre el estado de los recursos fitogenéticos para la agricultura y la alimentación: Bolivia",
+      "publisher": "Food and Agriculture Organization of the United Nations",
+      "url": "https://www.fao.org/4/i1500e/Bolivia.pdf",
+      "record_check": "indexed-record",
+      "language": "es"
+    },
+    {
+      "id": "mamani-alvarez-2020",
+      "type": "article",
+      "authors": [
+        {
+          "family": "Mamani Álvarez",
+          "given": "L.L."
+        },
+        {
+          "family": "Bonifacio Flores",
+          "given": "A."
+        }
+      ],
+      "year": 2020,
+      "title": "Efecto de abonos orgánicos en dos variedades de zucchini (Cucúrbita pepo) en la comunidad de Chañurani, municipio de Palca, La Paz",
+      "container": "Revista Apthapi",
+      "volume": "6",
+      "issue": "1",
+      "pages": "1784–1796",
+      "url": "https://apthapi.umsa.bo/index.php/ATP/article/view/48",
+      "record_check": "indexed-record"
+    },
+    {
+      "id": "hilaquita-ticona-2017",
+      "type": "article",
+      "authors": [
+        {
+          "family": "Hilaquita Ticona",
+          "given": "R."
+        }
+      ],
+      "year": 2017,
+      "title": "Evaluación de dos variedades de col rizada (Brassica oleracea var. sabellica) bajo niveles de abonamiento foliar orgánico aeróbico",
+      "container": "Revista Apthapi",
+      "volume": "3",
+      "issue": "3",
+      "pages": "667–678",
+      "url": "https://apthapi.umsa.bo/index.php/ATP/article/view/183",
+      "record_check": "indexed-record"
+    },
+    {
+      "id": "blanco-villacorta-2019",
+      "type": "article",
+      "authors": [
+        {
+          "family": "Blanco Villacorta",
+          "given": "M.W."
+        }
+      ],
+      "year": 2019,
+      "title": "Determinación del efecto del humus de lombriz en el cultivo de rúcula (Eruca sativa Mill.) en la Estación Experimental Patacamaya",
+      "container": "Revista de Investigación e Innovación Agropecuaria y de Recursos Naturales",
+      "volume": "6",
+      "issue": "2",
+      "pages": "60–65",
+      "url": "https://riiarn.umsa.bo/index.php/RIIARn/article/view/128",
+      "record_check": "indexed-record"
+    },
+    {
+      "id": "yuyama-2011",
+      "type": "article",
+      "authors": [
+        {
+          "family": "Yuyama",
+          "given": "L.K.O."
+        },
+        {
+          "family": "Aguiar",
+          "given": "J.P.L."
+        },
+        {
+          "family": "Silva Filho",
+          "given": "D.F."
+        },
+        {
+          "family": "Yuyama",
+          "given": "K."
+        },
+        {
+          "family": "Varejão",
+          "given": "M.J."
+        },
+        {
+          "family": "Fávaro",
+          "given": "D.I.T."
+        },
+        {
+          "family": "Vasconcellos",
+          "given": "M.B.A."
+        },
+        {
+          "family": "Pimentel",
+          "given": "S.A."
+        },
+        {
+          "family": "Caruso",
+          "given": "M.S.F."
+        }
+      ],
+      "year": 2011,
+      "title": "Caracterização físico-química do suco de açaí de Euterpe precatoria Mart. oriundo de diferentes ecossistemas amazônicos",
+      "container": "Acta Amazonica",
+      "volume": "41",
+      "issue": "4",
+      "pages": "545–552",
+      "doi": "10.1590/s0044-59672011000400011",
       "record_check": "crossref"
     }
   ],
@@ -6564,7 +6703,16 @@
           }
         }
       },
-      "notes": [],
+      "notes": [
+        {
+          "kind": "context",
+          "text": "Named among the little-known, mostly wild fruits of Bolivia with potential as a crop (p. 10).",
+          "refs": [
+            "bolivia-2009-rfaa"
+          ],
+          "checked": true
+        }
+      ],
       "flags": [
         {
           "code": "proxy-match",
@@ -7228,7 +7376,24 @@
           }
         }
       },
-      "notes": [],
+      "notes": [
+        {
+          "kind": "context",
+          "text": "Grows wild in Bolivia and is also cultivated commercially (p. 10).",
+          "refs": [
+            "bolivia-2009-rfaa"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Grown on 3.7 ha in Bolivia in 2012–2013, according to the agricultural census (p. 49).",
+          "refs": [
+            "ine-2015-censo"
+          ],
+          "checked": true
+        }
+      ],
       "flags": [],
       "image": {
         "file": "assets/img/crops/granadilla.webp",
@@ -7337,6 +7502,14 @@
           "text": "Named among the foods eaten by households surveyed in Cochabamba and Colomi, Bolivia, in 2013–2014.",
           "refs": [
             "keleman-saxena-2023"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Grown on 126.8 ha in Bolivia in 2012–2013, according to the agricultural census (p. 48).",
+          "refs": [
+            "ine-2015-censo"
           ],
           "checked": true
         }
@@ -8054,13 +8227,61 @@
       "region": "amazonia",
       "edible_part": "fruit",
       "food": {
-        "description": "Fruit pulp, fresh",
-        "condition": "fresh"
+        "description": "Juice of the fruit pulp, with water added",
+        "condition": "fresh",
+        "note": "The juice was extracted with 40 % water added, so the values are lower than those of undiluted pulp."
       },
       "composition": {
-        "status": "pending",
-        "note": "No composition record for this species could be accessed.",
-        "values": {}
+        "source": "yuyama-2011",
+        "source_record": "Tables 3 and 4, 'Suco de açaí' (Euterpe precatoria), mean of the ten sites in Amazonas state, Brazil, calculated here; the published mean also includes Euterpe oleracea from Pará and was not used",
+        "match": "direct",
+        "values": {
+          "energy": {
+            "value": 49,
+            "verification": "verified",
+            "note": "The study counts no energy from fibre. Between sites, energy ranges from 22 to 91 kcal."
+          },
+          "water": {
+            "value": 87.76,
+            "verification": "verified"
+          },
+          "protein": {
+            "value": 0.82,
+            "verification": "verified"
+          },
+          "fat": {
+            "value": 4.79,
+            "verification": "verified"
+          },
+          "carbohydrate_total": {
+            "value": 6.32,
+            "verification": "verified",
+            "note": "Calculated by difference (100 − water − protein − fat − ash); it includes the fibre. The study reports 0.69 g of carbohydrate without fibre."
+          },
+          "fibre": {
+            "value": 5.8,
+            "verification": "verified"
+          },
+          "ash": {
+            "value": 0.31,
+            "verification": "verified"
+          },
+          "calcium": {
+            "value": 27.1,
+            "verification": "verified",
+            "note": "Mean of nine sites; Tabatinga has no mineral data."
+          },
+          "iron": {
+            "value": 0.79,
+            "verification": "verified",
+            "note": "Mean of nine sites; Tabatinga has no mineral data."
+          },
+          "zinc": {
+            "value": 0.28,
+            "verification": "verified",
+            "note": "Mean of nine sites; Tabatinga has no mineral data."
+          }
+        }
       },
       "notes": [
         {
@@ -8068,6 +8289,14 @@
           "text": "In the Amazonian communities of Bolivia and Peru covered by one study, the fruits of this palm are used mainly to make drinks.",
           "refs": [
             "paniagua-zambrana-2017"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Juice from ten sites in the Brazilian Amazon varied widely: from 1.8 to 9.7 g of fat per 100 g.",
+          "refs": [
+            "yuyama-2011"
           ],
           "checked": true
         }
@@ -11323,7 +11552,16 @@
           }
         }
       },
-      "notes": [],
+      "notes": [
+        {
+          "kind": "context",
+          "text": "Grown on 24.7 ha in Bolivia in 2012–2013, according to the agricultural census (p. 49).",
+          "refs": [
+            "ine-2015-censo"
+          ],
+          "checked": true
+        }
+      ],
       "flags": [],
       "image": {
         "file": "assets/img/crops/pomegranate.webp",
@@ -12120,7 +12358,16 @@
           }
         }
       },
-      "notes": [],
+      "notes": [
+        {
+          "kind": "context",
+          "text": "Grown on 91.2 ha in Bolivia in 2012–2013, according to the agricultural census (p. 50).",
+          "refs": [
+            "ine-2015-censo"
+          ],
+          "checked": true
+        }
+      ],
       "flags": [],
       "image": {
         "file": "assets/img/crops/melon.webp",
@@ -12684,6 +12931,14 @@
             "keleman-saxena-2023"
           ],
           "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Grown on 1,083.3 ha in Bolivia in 2012–2013, according to the agricultural census (p. 50).",
+          "refs": [
+            "ine-2015-censo"
+          ],
+          "checked": true
         }
       ],
       "flags": [],
@@ -12794,6 +13049,14 @@
           "text": "Named among the foods eaten by households surveyed in Cochabamba and Colomi, Bolivia, in 2013–2014.",
           "refs": [
             "keleman-saxena-2023"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Grown on 506.8 ha in Bolivia in 2012–2013, according to the agricultural census (p. 50).",
+          "refs": [
+            "ine-2015-censo"
           ],
           "checked": true
         }
@@ -13032,7 +13295,16 @@
           }
         }
       },
-      "notes": [],
+      "notes": [
+        {
+          "kind": "context",
+          "text": "Grown for the market in Bolivia; two varieties were compared in Chañurani, municipality of Palca, La Paz.",
+          "refs": [
+            "mamani-alvarez-2020"
+          ],
+          "checked": true
+        }
+      ],
       "flags": [],
       "image": {
         "file": "assets/img/crops/courgette.webp",
@@ -14088,7 +14360,16 @@
           }
         }
       },
-      "notes": [],
+      "notes": [
+        {
+          "kind": "context",
+          "text": "Grown on 5.7 ha in Bolivia in 2012–2013, according to the agricultural census (p. 50).",
+          "refs": [
+            "ine-2015-censo"
+          ],
+          "checked": true
+        }
+      ],
       "flags": [],
       "image": {
         "file": "assets/img/crops/leek.webp",
@@ -14535,6 +14816,14 @@
             "cocarico-2026"
           ],
           "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Grown on 555.0 ha in Bolivia in 2012–2013, according to the agricultural census (p. 50).",
+          "refs": [
+            "ine-2015-censo"
+          ],
+          "checked": true
         }
       ],
       "flags": [],
@@ -14648,6 +14937,14 @@
           "text": "Two varieties were grown in a greenhouse trial at the Cota Cota experimental centre of the Universidad Mayor de San Andrés, Bolivia (abstract read).",
           "refs": [
             "toro-mamani-2023"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Grown on 93.8 ha in Bolivia in 2012–2013, according to the agricultural census (p. 50).",
+          "refs": [
+            "ine-2015-censo"
           ],
           "checked": true
         }
@@ -14874,6 +15171,14 @@
             "kuonen-2018"
           ],
           "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Grown on 160.9 ha in Bolivia in 2012–2013, according to the agricultural census (p. 50).",
+          "refs": [
+            "ine-2015-censo"
+          ],
+          "checked": true
         }
       ],
       "flags": [],
@@ -15095,7 +15400,16 @@
           }
         }
       },
-      "notes": [],
+      "notes": [
+        {
+          "kind": "context",
+          "text": "Two varieties were grown in a greenhouse trial at Cota Cota, La Paz, Bolivia; the source says that kale is not part of the usual local diet.",
+          "refs": [
+            "hilaquita-ticona-2017"
+          ],
+          "checked": true
+        }
+      ],
       "flags": [],
       "image": {
         "file": "assets/img/crops/kale.webp",
@@ -15204,7 +15518,16 @@
           }
         }
       },
-      "notes": [],
+      "notes": [
+        {
+          "kind": "context",
+          "text": "Grown in a trial under cover at the Patacamaya experimental station, in the Altiplano of La Paz, Bolivia; the source says that rocket is little known there.",
+          "refs": [
+            "blanco-villacorta-2019"
+          ],
+          "checked": true
+        }
+      ],
       "flags": [],
       "image": {
         "file": "assets/img/crops/rocket.webp",
