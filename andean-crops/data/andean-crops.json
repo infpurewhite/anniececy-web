@@ -2,7 +2,7 @@
   "$schema": "./andean-crops.schema.json",
   "metadata": {
     "title": "Andean crops nutrient composition dataset",
-    "version": "0.47.0",
+    "version": "0.48.0",
     "date": "2026-12-25",
     "description": "Proximate composition, energy, selected minerals and vitamins (vitamin A, thiamine, riboflavin, niacin and vitamin C) of Andean crops and of Amazonian foods eaten in Bolivia, with per-value provenance and verification status.",
     "basis": "All values are per 100 g edible portion of the food in the state described for each crop (for example dry seed, dried hypocotyl, fresh tuber or fresh fruit). Values are not comparable across these states without conversion.",
@@ -520,37 +520,165 @@
       "record_check": "crossref"
     },
     {
-      "id": "carvajal-larenas-2016",
+      "id": "cortes-avendano-2020",
       "type": "article",
       "authors": [
         {
-          "family": "Carvajal-Larenas",
-          "given": "F.E."
+          "family": "Cortés-Avendaño",
+          "given": "P."
         },
         {
-          "family": "Linnemann",
-          "given": "A.R."
-        },
-        {
-          "family": "Nout",
-          "given": "M.J.R."
-        },
-        {
-          "family": "Koziol",
+          "family": "Tarvainen",
           "given": "M."
         },
         {
-          "family": "van Boekel",
-          "given": "M.A.J.S."
+          "family": "Suomela",
+          "given": "J.-P."
+        },
+        {
+          "family": "Glorio-Paulet",
+          "given": "P."
+        },
+        {
+          "family": "Yang",
+          "given": "B."
+        },
+        {
+          "family": "Repo-Carrasco-Valencia",
+          "given": "R."
         }
       ],
-      "year": 2016,
-      "title": "Lupinus mutabilis: composition, uses, toxicology, and debittering",
-      "container": "Critical Reviews in Food Science and Nutrition",
-      "volume": "56",
-      "issue": "9",
-      "pages": "1454–1487",
-      "doi": "10.1080/10408398.2013.772089",
+      "year": 2020,
+      "title": "Profile and content of residual alkaloids in ten ecotypes of Lupinus mutabilis Sweet after aqueous debittering process",
+      "container": "Plant Foods for Human Nutrition",
+      "volume": "75",
+      "issue": "2",
+      "pages": "184–191",
+      "doi": "10.1007/s11130-020-00799-y",
+      "record_check": "crossref"
+    },
+    {
+      "id": "villacres-2020",
+      "type": "article",
+      "authors": [
+        {
+          "family": "Villacrés",
+          "given": "E."
+        },
+        {
+          "family": "Quelal",
+          "given": "M.B."
+        },
+        {
+          "family": "Jácome",
+          "given": "X."
+        },
+        {
+          "family": "Cueva",
+          "given": "G."
+        },
+        {
+          "family": "Rosell",
+          "given": "C.M."
+        }
+      ],
+      "year": 2020,
+      "title": "Effect of debittering and solid-state fermentation processes on the nutritional content of lupine (Lupinus mutabilis Sweet)",
+      "container": "International Journal of Food Science & Technology",
+      "volume": "55",
+      "issue": "6",
+      "pages": "2589–2598",
+      "doi": "10.1111/ijfs.14512",
+      "record_check": "crossref"
+    },
+    {
+      "id": "zhang-2020",
+      "type": "article",
+      "authors": [
+        {
+          "family": "Zhang",
+          "given": "S.-Z."
+        },
+        {
+          "family": "Yang",
+          "given": "F."
+        },
+        {
+          "family": "Shao",
+          "given": "J.-L."
+        },
+        {
+          "family": "Pu",
+          "given": "H.-M."
+        },
+        {
+          "family": "Ruan",
+          "given": "Z.-Y."
+        },
+        {
+          "family": "Yang",
+          "given": "W.-L."
+        },
+        {
+          "family": "Li",
+          "given": "H."
+        }
+      ],
+      "year": 2020,
+      "title": "The metabolic formation profiles of macamides accompanied by the conversion of glucosinolates in maca (Lepidium meyenii) during natural air drying",
+      "container": "International Journal of Food Science & Technology",
+      "volume": "55",
+      "issue": "6",
+      "pages": "2428–2440",
+      "doi": "10.1111/ijfs.14493",
+      "record_check": "crossref"
+    },
+    {
+      "id": "albihn-savage-2001",
+      "type": "article",
+      "authors": [
+        {
+          "family": "Albihn",
+          "given": "P.B.E."
+        },
+        {
+          "family": "Savage",
+          "given": "G.P."
+        }
+      ],
+      "year": 2001,
+      "title": "The effect of cooking on the location and concentration of oxalate in three cultivars of New Zealand-grown oca (Oxalis tuberosa Mol)",
+      "container": "Journal of the Science of Food and Agriculture",
+      "volume": "81",
+      "issue": "10",
+      "pages": "1027–1033",
+      "doi": "10.1002/jsfa.890",
+      "record_check": "crossref"
+    },
+    {
+      "id": "castaneta-2022",
+      "type": "article",
+      "authors": [
+        {
+          "family": "Castañeta",
+          "given": "G."
+        },
+        {
+          "family": "Castañeta",
+          "given": "R."
+        },
+        {
+          "family": "Peñarrieta",
+          "given": "J.M."
+        }
+      ],
+      "year": 2022,
+      "title": "Cambios fisicoquímicos por exposición a la radiación solar en tubérculos de Oxalis tuberosa, “oca” cultivados en Bolivia",
+      "container": "Revista Boliviana de Química",
+      "volume": "39",
+      "issue": "2",
+      "pages": "18–29",
+      "doi": "10.34098/2078-3949.39.2.3",
       "record_check": "crossref"
     },
     {
@@ -2740,19 +2868,19 @@
       "notes": [
         {
           "kind": "antinutrient",
-          "text": "Raw seeds contain bitter, toxic quinolizidine alkaloids (mainly lupanine, with sparteine and hydroxylupanines) and are debittered before consumption, traditionally by soaking, cooking and repeated washing in water.",
+          "text": "Raw seeds contain bitter, toxic quinolizidine alkaloids, mainly lupanine and then sparteine. In ten Peruvian ecotypes, soaking, cooking and five days of washing in water removed more than 99 % of both.",
           "refs": [
-            "carvajal-larenas-2016"
+            "cortes-avendano-2020"
           ],
-          "checked": false
+          "checked": true
         },
         {
           "kind": "context",
-          "text": "Lipid fraction dominated by oleic acid (monounsaturated) and linoleic acid (polyunsaturated).",
+          "text": "In the processed seed of the variety INIAP-450, monounsaturated fatty acids (560 g/kg) exceeded polyunsaturated ones (293 g/kg).",
           "refs": [
-            "carvajal-larenas-2016"
+            "villacres-2020"
           ],
-          "checked": false
+          "checked": true
         },
         {
           "kind": "context",
@@ -2868,19 +2996,21 @@
         },
         {
           "kind": "bioactive",
-          "text": "Glucosinolates, predominantly benzyl glucosinolate (glucotropaeolin).",
+          "text": "Contains glucosinolates, of which benzyl glucosinolate (glucotropaeolin) is the most abundant.",
           "refs": [
-            "wang-zhu-2019"
+            "gonzales-2012",
+            "zhang-2020"
           ],
-          "checked": false
+          "checked": true
         },
         {
           "kind": "bioactive",
-          "text": "Macamides (N-benzylalkamides) and macaenes; macamides are reported to form mainly during post-harvest drying.",
+          "text": "Contains macaenes (unsaturated fatty acids) and macamides, reported only in maca. Macamides form during natural air drying, with glucosinolates among their main precursors.",
           "refs": [
-            "wang-zhu-2019"
+            "gonzales-2012",
+            "zhang-2020"
           ],
-          "checked": false
+          "checked": true
         },
         {
           "kind": "context",
@@ -3868,9 +3998,19 @@
       "notes": [
         {
           "kind": "antinutrient",
-          "text": "Contains oxalate; contents vary between cultivars and are reported to fall during traditional post-harvest exposure to sunlight, which also raises sugar content.",
-          "refs": [],
-          "checked": false
+          "text": "Contains soluble oxalate, more in the skin than in the flesh. In three cultivars grown in New Zealand, boiling lowered the content of the whole tuber and baking raised it.",
+          "refs": [
+            "albihn-savage-2001"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Tubers grown in Omasuyos, La Paz, became sweeter in the sun: soluble solids peaked after 5 to 10 days of exposure.",
+          "refs": [
+            "castaneta-2022"
+          ],
+          "checked": true
         },
         {
           "kind": "bioactive",
@@ -4001,6 +4141,14 @@
           "text": "With wheat, one of the two largest crops of the municipality of Totora, Cochabamba, Bolivia, on about 2,563 ha (source, p. 15).",
           "refs": [
             "villarroel-2021"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Grown in all six farming communities surveyed in the Serranía del Iñao, Chuquisaca (source, p. 193).",
+          "refs": [
+            "churqui-2014"
           ],
           "checked": true
         }
@@ -5681,6 +5829,14 @@
           "text": "Grown by farmers in the Chapare, Cochabamba, Bolivia (source, p. 129).",
           "refs": [
             "agrecol-2018"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Grown in all six farming communities surveyed in the Serranía del Iñao, Chuquisaca (source, p. 189).",
+          "refs": [
+            "churqui-2014"
           ],
           "checked": true
         }

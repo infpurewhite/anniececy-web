@@ -299,6 +299,7 @@
     {"id": "lomerio", "kind": "place", "names": {"en": "Lomerío (Santa Cruz)", "es": "Lomerío (Santa Cruz)"}, "centre": [-61.85, -16.75], "position": "approximate"},
     {"id": "mocomoco", "kind": "place", "names": {"en": "Mocomoco (La Paz)", "es": "Mocomoco (La Paz)"}, "centre": [-69.00, -15.52], "position": "source"},
     {"id": "irupana", "kind": "place", "names": {"en": "Irupana (Yungas, La Paz)", "es": "Irupana (Yungas, La Paz)"}, "centre": [-67.39, -16.48], "position": "source"},
+    {"id": "omasuyos", "kind": "place", "names": {"en": "Apuvillque, Omasuyos (La Paz)", "es": "Apuvillque, Omasuyos (La Paz)"}, "centre": [-68.63, -16.13], "position": "source"},
     {"id": "bolivia", "kind": "country", "names": {"en": "Bolivia (department not stated)", "es": "Bolivia (sin departamento indicado)"}}
   ],
   "occurrences": [
@@ -322,6 +323,9 @@
     { "crop": "tumbo", "location": "bolivia", "evidence": "grown", "source": "ine-2015-censo", "page": 48 },
     { "crop": "pomegranate", "location": "bolivia", "evidence": "grown", "source": "ine-2015-censo", "page": 49 },
     { "crop": "granadilla", "location": "bolivia", "evidence": "grown", "source": "ine-2015-censo", "page": 49 },
+    { "crop": "oca", "location": "omasuyos", "evidence": "grown", "source": "castaneta-2022" },
+    { "crop": "potato", "location": "inao", "evidence": "grown", "source": "churqui-2014", "page": 193 },
+    { "crop": "peanut", "location": "inao", "evidence": "grown", "source": "churqui-2014", "page": 189 },
     { "crop": "melon", "location": "bolivia", "evidence": "grown", "source": "ine-2015-censo", "page": 50 },
     { "crop": "cauliflower", "location": "inao", "evidence": "grown", "source": "churqui-2014", "page": 187 },
     { "crop": "pea", "location": "inao", "evidence": "grown", "source": "churqui-2014", "page": 189 },

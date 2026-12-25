@@ -19,13 +19,9 @@
     "Composition values describe amaranth grain of unspecified species and are used as a proxy for Amaranthus caudatus.": "Los valores de composición describen grano de amaranto de especie no especificada y se usan como sustituto de Amaranthus caudatus.",
     "Kiwicha grains held in the palm of a hand": "Granos de kiwicha en la palma de una mano",
     "Flavonoids, chiefly quercetin and isorhamnetin glycosides.": "Flavonoides, principalmente glucósidos de quercetina e isorhamnetina.",
-    "Raw seeds contain bitter, toxic quinolizidine alkaloids (mainly lupanine, with sparteine and hydroxylupanines) and are debittered before consumption, traditionally by soaking, cooking and repeated washing in water.": "Las semillas crudas contienen alcaloides quinolizidínicos amargos y tóxicos (principalmente lupanina, con esparteína e hidroxilupaninas) y se desamargan antes del consumo, tradicionalmente mediante remojo, cocción y lavados repetidos en agua.",
-    "Lipid fraction dominated by oleic acid (monounsaturated) and linoleic acid (polyunsaturated).": "Fracción lipídica dominada por ácido oleico (monoinsaturado) y ácido linoleico (poliinsaturado).",
     "Tarwi seeds (Lupinus mutabilis)": "Semillas de tarwi (Lupinus mutabilis)",
     "Some authors treat cultivated maca as Lepidium peruvianum.": "Algunos autores tratan la maca cultivada como Lepidium peruvianum.",
     "Cultivated in the central Andes of Peru at about 4000–4500 m altitude.": "Se cultiva en los Andes centrales del Perú, a unos 4000–4500 m de altitud.",
-    "Glucosinolates, predominantly benzyl glucosinolate (glucotropaeolin).": "Glucosinolatos, predominantemente bencilglucosinolato (glucotropeolina).",
-    "Macamides (N-benzylalkamides) and macaenes; macamides are reported to form mainly during post-harvest drying.": "Macamidas (N-bencilalcamidas) y macaenos; se informa que las macamidas se forman principalmente durante el secado poscosecha.",
     "Clinical evidence for the health effects attributed to maca is limited.": "La evidencia clínica sobre los efectos en la salud atribuidos a la maca es limitada.",
     "Maca hypocotyls with leaves": "Hipocótilos de maca con hojas",
     "Purple-pigmented Andean maize. Version 0.1 used the informal name 'Zea mays amylacea', which is not used here.": "Maíz andino de pigmentación morada. La versión 0.1 usaba el nombre informal «Zea mays amylacea», que aquí no se usa.",
@@ -33,7 +29,6 @@
     "Reported health effects of purple-corn phenolics come mainly from cell and animal studies; evidence from human studies is limited.": "Los efectos en la salud atribuidos a los compuestos fenólicos del maíz morado proceden sobre todo de estudios en células y animales; la evidencia de estudios en humanos es limitada.",
     "Purple maize cob (maíz morado), museum specimen": "Mazorca de maíz morado, ejemplar de museo",
     "Three aromatic glucosinolates identified; total contents ranged from 0.27 to 50.74 µmol/g dried tuber and were highest in feral plants.": "Se identificaron tres glucosinolatos aromáticos; el contenido total varió entre 0,27 y 50,74 µmol/g de tubérculo seco y fue mayor en plantas asilvestradas.",
-    "Contains oxalate; contents vary between cultivars and are reported to fall during traditional post-harvest exposure to sunlight, which also raises sugar content.": "Contiene oxalato; su contenido varía entre cultivares y se informa que disminuye durante la exposición tradicional al sol después de la cosecha, que además aumenta el contenido de azúcares.",
     "Red oca tubers": "Tubérculos rojos de oca",
     "Potatoes, flesh and skin, raw": "Papas, pulpa y piel, crudas",
     "Cultivar not specified by the source; native Andean landraces may differ.": "La fuente no especifica el cultivar; las variedades nativas andinas pueden diferir.",
@@ -518,6 +513,14 @@
     "Grown on 118.3 ha in Bolivia in 2012–2013, according to the agricultural census (p. 52).": "Cultivado en 118,3 ha en Bolivia en 2012-2013, según el censo agropecuario (p. 52).",
     "Grown on 37.3 ha in Bolivia in 2012–2013, according to the agricultural census, which calls it aricoma (p. 52).": "Cultivado en 37,3 ha en Bolivia en 2012-2013, según el censo agropecuario, que lo llama aricoma (p. 52).",
     "Grown on 1.7 ha in Bolivia in 2012–2013, according to the agricultural census (p. 52).": "Cultivado en 1,7 ha en Bolivia en 2012-2013, según el censo agropecuario (p. 52).",
-    "Grown on 1,263.2 ha in Bolivia in 2012–2013, according to the agricultural census (p. 50).": "Cultivado en 1.263,2 ha en Bolivia en 2012-2013, según el censo agropecuario (p. 50)."
+    "Grown on 1,263.2 ha in Bolivia in 2012–2013, according to the agricultural census (p. 50).": "Cultivado en 1.263,2 ha en Bolivia en 2012-2013, según el censo agropecuario (p. 50).",
+    "Raw seeds contain bitter, toxic quinolizidine alkaloids, mainly lupanine and then sparteine. In ten Peruvian ecotypes, soaking, cooking and five days of washing in water removed more than 99 % of both.": "Las semillas crudas contienen alcaloides quinolizidínicos amargos y tóxicos, sobre todo lupanina y, después, esparteína. En diez ecotipos peruanos, el remojo, la cocción y cinco días de lavado en agua eliminaron más del 99 % de ambas.",
+    "In the processed seed of the variety INIAP-450, monounsaturated fatty acids (560 g/kg) exceeded polyunsaturated ones (293 g/kg).": "En la semilla procesada de la variedad INIAP-450, los ácidos grasos monoinsaturados (560 g/kg) superaron a los poliinsaturados (293 g/kg).",
+    "Contains glucosinolates, of which benzyl glucosinolate (glucotropaeolin) is the most abundant.": "Contiene glucosinolatos; el más abundante es el bencilglucosinolato (glucotropeolina).",
+    "Contains macaenes (unsaturated fatty acids) and macamides, reported only in maca. Macamides form during natural air drying, with glucosinolates among their main precursors.": "Contiene macaenos (ácidos grasos insaturados) y macamidas, descritos solo en la maca. Las macamidas se forman durante el secado natural al aire y los glucosinolatos son uno de sus principales precursores.",
+    "Contains soluble oxalate, more in the skin than in the flesh. In three cultivars grown in New Zealand, boiling lowered the content of the whole tuber and baking raised it.": "Contiene oxalato soluble, más en la cáscara que en la pulpa. En tres cultivares de Nueva Zelanda, hervir redujo el contenido del tubérculo entero y hornear lo aumentó.",
+    "Tubers grown in Omasuyos, La Paz, became sweeter in the sun: soluble solids peaked after 5 to 10 days of exposure.": "Los tubérculos cultivados en Omasuyos, La Paz, se endulzaron al sol: los sólidos solubles alcanzaron su máximo tras 5 a 10 días de exposición.",
+    "Grown in all six farming communities surveyed in the Serranía del Iñao, Chuquisaca (source, p. 193).": "Se cultiva en las seis comunidades agrícolas estudiadas en la Serranía del Iñao, Chuquisaca (fuente, p. 193).",
+    "Grown in all six farming communities surveyed in the Serranía del Iñao, Chuquisaca (source, p. 189).": "Se cultiva en las seis comunidades agrícolas estudiadas en la Serranía del Iñao, Chuquisaca (fuente, p. 189)."
   }
 }
