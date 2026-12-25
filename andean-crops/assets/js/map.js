@@ -6,7 +6,7 @@
 
 import { LANGUAGE_STORAGE_KEY } from "./app.js";
 import { inTextCitation, referenceSegments, sortReferences, yearLabels } from "./citations.js";
-import { h } from "./dom.js";
+import { citationAnchor, h, referenceDetails } from "./dom.js";
 import { formatNumber } from "./nutrition.js";
 import { createTranslator, isLanguage, localeFor, resolveLanguage } from "./i18n.js";
 import {
@@ -135,14 +135,6 @@ class CropMap {
       h("optgroup", { label: this.t("map.nationalOnly") }, this.sortedCrops(this.national).map(option)),
       h("optgroup", { label: this.t("map.withoutLocation") }, this.sortedCrops(unmapped).map(option)),
     );
-    byId("reference-list").replaceChildren(
-      ...sortReferences([...this.sources.values()]).map((source) =>
-        h("li", { id: `ref-${source.id}` },
-          referenceSegments(source, this.years.get(source.id), { terms: this.terms }).map((segment) => {
-            if (segment.href) return h("a", { href: segment.href, rel: "noopener" }, segment.text);
-            return segment.italic ? h("i", {}, segment.text) : segment.text;
-          }))),
-    );
   }
 
   render() {
@@ -255,9 +247,18 @@ class CropMap {
     const page = occurrence.page ? this.t("map.page", { page: occurrence.page }) : "";
     return [
       " (",
-      h("a", { href: `#ref-${source.id}` }, inTextCitation(source, this.years.get(source.id), this.terms)),
+      citationAnchor("map", source.id, inTextCitation(source, this.years.get(source.id), this.terms)),
       `${page})`,
     ];
+  }
+
+  /** Expandable list with the full references of the occurrences shown in the panel. */
+  sourcesList(occurrences) {
+    const sources = [...new Set(occurrences.map((o) => o.source))].map((id) => this.sources.get(id));
+    return referenceDetails("map", this.t("sources.title", { count: sources.length }), sortReferences(sources).map((source) => ({
+      id: source.id,
+      segments: referenceSegments(source, this.years.get(source.id), { terms: this.terms }),
+    })));
   }
 
   cropPanel() {
@@ -275,7 +276,8 @@ class CropMap {
         h("ul", {}, occurrences.map((o) => h("li", {}, this.evidenceText(o), this.citation(o)))),
       ));
     const national = this.national.has(this.crop) ? h("p", { class: "map-muted" }, this.t("map.nationalHint")) : null;
-    return [heading, combined, national, h("ul", { class: "map-list" }, items), this.resetButton()].filter(Boolean);
+    const sources = this.sourcesList(groups.flatMap((group) => group.occurrences));
+    return [heading, combined, national, h("ul", { class: "map-list" }, items), sources, this.resetButton()].filter(Boolean);
   }
 
   locationPanel() {
@@ -289,6 +291,7 @@ class CropMap {
         h("li", {}, this.cropButton(id),
           h("ul", {}, group.occurrences.filter((o) => o.crop === id)
             .map((o) => h("li", {}, this.evidenceText(o), this.citation(o))))))),
+      this.sourcesList(group.occurrences),
       this.resetButton(),
     ];
   }

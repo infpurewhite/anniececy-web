@@ -736,13 +736,36 @@ main {
 
 /* Provenance */
 
+.sources,
 .provenance {
-  margin-top: auto;
   padding-top: 0.75rem;
   font-size: 0.82rem;
   border-top: 1px solid var(--c-border);
 }
 
+/* The first of a card's expandable sections pushes them to its lower edge. */
+.crop-card > .sources,
+.provenance {
+  margin-top: auto;
+}
+
+.sources + .provenance {
+  margin-top: 0;
+}
+
+.sources {
+  margin-block: 1rem;
+}
+
+.crop-card > .sources {
+  margin-bottom: 0;
+}
+
+.sources .reference-list {
+  margin-top: 0.6rem;
+}
+
+.sources summary,
 .provenance summary {
   font-weight: 600;
   color: var(--c-forest-700);

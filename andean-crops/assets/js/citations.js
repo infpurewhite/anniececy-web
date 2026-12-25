@@ -154,6 +154,19 @@ export function referenceSegments(source, yearLabel, { terms = ENGLISH_TERMS, tr
 }
 
 /**
+ * Identifiers of the sources that one crop record cites, without repeats:
+ * its composition source, sources of single values, then those of its notes.
+ *
+ * @param {object} crop Crop record.
+ * @returns {string[]}
+ */
+export function cropSourceIds(crop) {
+  const { source, values = {} } = crop.composition;
+  const cited = [source, ...Object.values(values).map((entry) => entry.source), ...crop.notes.flatMap((note) => note.refs)];
+  return [...new Set(cited.filter(Boolean))];
+}
+
+/**
  * Full Harvard reference as plain text.
  *
  * @param {object} source Source record.

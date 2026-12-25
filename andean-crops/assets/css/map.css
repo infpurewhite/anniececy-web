@@ -246,7 +246,7 @@
   color: var(--c-ink-muted);
 }
 
-.map-references {
+.container > .prose:last-child {
   margin-bottom: 3rem;
 }
 
