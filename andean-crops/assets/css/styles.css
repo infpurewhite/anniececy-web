@@ -358,6 +358,14 @@ main {
   outline-offset: -3px;
 }
 
+.header-link {
+  color: var(--c-on-dark);
+}
+
+.header-link:hover {
+  color: var(--c-gold);
+}
+
 .button {
   font: inherit;
   font-size: 0.88rem;

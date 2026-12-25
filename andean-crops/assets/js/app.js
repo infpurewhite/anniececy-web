@@ -263,6 +263,7 @@ export class CropExplorer {
         element.setAttribute(attribute, this.t(element.dataset[dataKey]));
       }
     }
+    this.doc.getElementById("map-link")?.setAttribute("href", `map.html?lang=${this.language}`);
     for (const button of this.el.languageSwitch.querySelectorAll("button[data-lang]")) {
       button.setAttribute("aria-pressed", String(button.dataset.lang === this.language));
     }
