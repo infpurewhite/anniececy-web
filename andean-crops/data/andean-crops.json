@@ -2,8 +2,8 @@
   "$schema": "./andean-crops.schema.json",
   "metadata": {
     "title": "Andean crops nutrient composition dataset",
-    "version": "0.34.7",
-    "date": "2026-12-24",
+    "version": "0.34.8",
+    "date": "2026-12-25",
     "description": "Proximate composition, energy, selected minerals and vitamins (vitamin A, thiamine, riboflavin, niacin and vitamin C) of Andean crops and of Amazonian foods eaten in Bolivia, with per-value provenance and verification status.",
     "basis": "All values are per 100 g edible portion of the food in the state described for each crop (for example dry seed, dried hypocotyl, fresh tuber or fresh fruit). Values are not comparable across these states without conversion.",
     "verification_levels": {
@@ -2120,6 +2120,14 @@
             "cocarico-2026"
           ],
           "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Grown in the highlands of Totora, Cochabamba, Bolivia (source, p. 14).",
+          "refs": [
+            "villarroel-2021"
+          ],
+          "checked": true
         }
       ],
       "flags": [],
@@ -3113,6 +3121,14 @@
             "cocarico-2026"
           ],
           "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Grown in the highlands of Totora, Cochabamba, Bolivia (source, p. 14).",
+          "refs": [
+            "villarroel-2021"
+          ],
+          "checked": true
         }
       ],
       "flags": [],
@@ -3223,6 +3239,14 @@
           "text": "The staple food of the Chácobo people of Beni, in the Bolivian Amazon, where it has moved cassava and maize to a secondary role.",
           "refs": [
             "paniagua-zambrana-2017-chacobo"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "One of the main crops of the Yungas of Totora, Cochabamba, Bolivia (source, p. 14).",
+          "refs": [
+            "villarroel-2021"
           ],
           "checked": true
         }
@@ -3699,6 +3723,14 @@
           "text": "Offered by organic producers at the 2025 farm fair of Pasorapa, Cochabamba, Bolivia.",
           "refs": [
             "agrecol-2025"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Grown in the highlands of Totora, Cochabamba, Bolivia (source, p. 14).",
+          "refs": [
+            "villarroel-2021"
           ],
           "checked": true
         }
@@ -14377,6 +14409,14 @@
           "text": "Offered at a weekly fair of organic produce in Cochabamba, Bolivia, in 2022.",
           "refs": [
             "agrecol-2022-pequena"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "The Chácobo people of Beni, in the Bolivian Amazon, eat the root.",
+          "refs": [
+            "paniagua-zambrana-2017-chacobo"
           ],
           "checked": true
         }
