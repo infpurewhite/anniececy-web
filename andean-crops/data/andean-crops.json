@@ -2,7 +2,7 @@
   "$schema": "./andean-crops.schema.json",
   "metadata": {
     "title": "Andean crops nutrient composition dataset",
-    "version": "0.34.8",
+    "version": "0.35.0",
     "date": "2026-12-25",
     "description": "Proximate composition, energy, selected minerals and vitamins (vitamin A, thiamine, riboflavin, niacin and vitamin C) of Andean crops and of Amazonian foods eaten in Bolivia, with per-value provenance and verification status.",
     "basis": "All values are per 100 g edible portion of the food in the state described for each crop (for example dry seed, dried hypocotyl, fresh tuber or fresh fruit). Values are not comparable across these states without conversion.",
@@ -1652,126 +1652,6 @@
       "language": "es"
     },
     {
-      "id": "agrecol-2019",
-      "type": "report",
-      "authors": [
-        {
-          "literal": "Fundación AGRECOL Andes"
-        }
-      ],
-      "year": 2019,
-      "title": "Se establecerán puntos de venta de producción ecológica en la zona Sur de Cochabamba",
-      "publisher": "Fundación AGRECOL Andes",
-      "url": "https://www.agrecolandes.org/se-estableceran-puntos-de-venta-de-produccion-ecologica-en-la-zona-sur-de-cochabamba/",
-      "record_check": "indexed-record",
-      "language": "es"
-    },
-    {
-      "id": "agrecol-2019-feria",
-      "type": "report",
-      "authors": [
-        {
-          "literal": "Fundación AGRECOL Andes"
-        }
-      ],
-      "year": 2019,
-      "title": "Entrega de equipamiento para visibilización de productos frescos sin agroquímicos",
-      "publisher": "Fundación AGRECOL Andes",
-      "url": "https://www.agrecolandes.org/entrega-de-equipamiento-para-visibilizacion-de-productos-frescos-sin-agroquimicos/",
-      "record_check": "indexed-record",
-      "language": "es"
-    },
-    {
-      "id": "agrecol-2020",
-      "type": "report",
-      "authors": [
-        {
-          "literal": "Fundación AGRECOL Andes"
-        }
-      ],
-      "year": 2020,
-      "title": "Fortalecimiento de capacidades productivas y de comercialización en familias de agricultores ecológicos del SPG Cercado",
-      "publisher": "Fundación AGRECOL Andes",
-      "url": "https://www.agrecolandes.org/fortalecimiento-de-capacidades-productivas-y-de-comercializacion-en-familias-de-agricultores-ecologicos-del-spg-cercado/",
-      "record_check": "indexed-record",
-      "language": "es"
-    },
-    {
-      "id": "agrecol-2020-helada",
-      "type": "report",
-      "authors": [
-        {
-          "literal": "Fundación AGRECOL Andes"
-        }
-      ],
-      "year": 2020,
-      "title": "Helada afecta a la agricultura familiar periurbana en Cochabamba",
-      "publisher": "Fundación AGRECOL Andes",
-      "url": "https://www.agrecolandes.org/helada-afecta-a-la-agricultura-familiar-periurbana-en-cochabamba/",
-      "record_check": "indexed-record",
-      "language": "es"
-    },
-    {
-      "id": "agrecol-2023",
-      "type": "report",
-      "authors": [
-        {
-          "literal": "Fundación AGRECOL Andes"
-        }
-      ],
-      "year": 2023,
-      "title": "Feria Sabatina de BOLSALUDABLE: Una opción semanal saludable y educativa",
-      "publisher": "Fundación AGRECOL Andes",
-      "url": "https://www.agrecolandes.org/feria-sabatina-de-bolsaludable-una-opcion-semanal-saludable-y-educativa/",
-      "record_check": "indexed-record",
-      "language": "es"
-    },
-    {
-      "id": "agrecol-2023-consumidores",
-      "type": "report",
-      "authors": [
-        {
-          "literal": "Fundación AGRECOL Andes"
-        }
-      ],
-      "year": 2023,
-      "title": "Consumidores de productos agroecológicos tienen dos ferias más a su alcance",
-      "publisher": "Fundación AGRECOL Andes",
-      "url": "https://www.agrecolandes.org/consumidores-de-productos-agroecologicos-tienen-dos-ferias-mas-a-su-alcance/",
-      "record_check": "indexed-record",
-      "language": "es"
-    },
-    {
-      "id": "agrecol-2025",
-      "type": "report",
-      "authors": [
-        {
-          "literal": "Fundación AGRECOL Andes"
-        }
-      ],
-      "year": 2025,
-      "title": "Organizaciones económicas ecológicas de Seibas y Quinori brillan en la Feria de San Juan Bautista del municipio de Pasorapa",
-      "publisher": "Fundación AGRECOL Andes",
-      "url": "https://www.agrecolandes.org/organizaciones-economicas-ecologicas-de-seibas-y-quinori-brillan-en-la-feria-de-san-juan-bautista-del-municipio-de-pasorapa/",
-      "record_check": "indexed-record",
-      "language": "es"
-    },
-    {
-      "id": "agrecol-2025-tirani",
-      "type": "report",
-      "authors": [
-        {
-          "literal": "Fundación AGRECOL Andes"
-        }
-      ],
-      "year": 2025,
-      "title": "Día de campo organizado con los vecinos de la OTB Villa Montenegro",
-      "publisher": "Fundación AGRECOL Andes",
-      "url": "https://www.agrecolandes.org/dia-de-campo-organizado-con-los-vecinos-de-la-otb-villa-montenegro/",
-      "record_check": "indexed-record",
-      "language": "es"
-    },
-    {
       "id": "alem-2022",
       "type": "report",
       "authors": [
@@ -1799,111 +1679,6 @@
       "title": "Agroecología y arboricultura social para hacer frente a la crisis climática",
       "publisher": "Fundación AGRECOL Andes",
       "url": "https://www.agrecolandes.org/agroecologia-y-arboricultura-social-para-hacer-frente-a-la-crisis-climatica/",
-      "record_check": "indexed-record",
-      "language": "es"
-    },
-    {
-      "id": "agrecol-2022-feria",
-      "type": "report",
-      "authors": [
-        {
-          "literal": "Fundación AGRECOL Andes"
-        }
-      ],
-      "year": 2022,
-      "title": "Se realizó con éxito 5ta. Feria de la Agricultura Urbana y Periurbana en Cochabamba",
-      "publisher": "Fundación AGRECOL Andes",
-      "url": "https://www.agrecolandes.org/se-realizo-con-exito-5ta-feria-de-la-agricultura-urbana-y-periurbana-en-cochabamba/",
-      "record_check": "indexed-record",
-      "language": "es"
-    },
-    {
-      "id": "agrecol-2022-museo",
-      "type": "report",
-      "authors": [
-        {
-          "literal": "Fundación AGRECOL Andes"
-        }
-      ],
-      "year": 2022,
-      "title": "Consumidores de BOLSALUDABLE visitan museo del maíz y degustan productos",
-      "publisher": "Fundación AGRECOL Andes",
-      "url": "https://www.agrecolandes.org/consumidores-de-bolsaludable-visitan-museo-del-maiz-y-degustan-productos/",
-      "record_check": "indexed-record",
-      "language": "es"
-    },
-    {
-      "id": "agrecol-2022-semillas",
-      "type": "report",
-      "authors": [
-        {
-          "literal": "Fundación AGRECOL Andes"
-        }
-      ],
-      "year": 2022,
-      "title": "Revalorizar las semillas nativas para que sean parte de nuestro consumo diario",
-      "publisher": "Fundación AGRECOL Andes",
-      "url": "https://www.agrecolandes.org/revalorizar-las-semillas-nativas-para-que-sean-parte-de-nuestro-consumo-diario/",
-      "record_check": "indexed-record",
-      "language": "es"
-    },
-    {
-      "id": "agrecol-2024",
-      "type": "report",
-      "authors": [
-        {
-          "literal": "Fundación AGRECOL Andes"
-        }
-      ],
-      "year": 2024,
-      "title": "Consumidores de BOLSALUDABLE participan en el décimo día de campo en Ucuchi, apoyando la producción ecológica de frutillas y promoviendo una alimentación saludable",
-      "publisher": "Fundación AGRECOL Andes",
-      "url": "https://www.agrecolandes.org/consumidores-de-bolsaludable-participan-en-el-decimo-dia-de-campo-en-ucuchi-apoyando-la-produccion-ecologica-de-frutillas-y-promoviendo-una-alimentacion-saludable/",
-      "record_check": "indexed-record",
-      "language": "es"
-    },
-    {
-      "id": "agrecol-2026",
-      "type": "report",
-      "authors": [
-        {
-          "literal": "Fundación AGRECOL Andes"
-        }
-      ],
-      "year": 2026,
-      "title": "Cochabamba vibró con la Feria Elemental",
-      "publisher": "Fundación AGRECOL Andes",
-      "url": "https://www.agrecolandes.org/cochabamba-vibro-con-la-feria-elemental/",
-      "record_check": "indexed-record",
-      "language": "es"
-    },
-    {
-      "id": "agrecol-2022-pequena",
-      "type": "report",
-      "authors": [
-        {
-          "literal": "Fundación AGRECOL Andes"
-        }
-      ],
-      "year": 2022,
-      "title": "“Pequeña gran feria”: impulsando a agricultores acreditados con SPG y a pequeños emprendedores",
-      "publisher": "Fundación AGRECOL Andes",
-      "url": "https://www.agrecolandes.org/pequena-gran-feria-impulsando-a-agricultores-acreditados-con-spg-y-a-pequenos-emprendedores/",
-      "record_check": "indexed-record",
-      "language": "es"
-    },
-    {
-      "id": "agrecol-2026-estacional",
-      "type": "report",
-      "authors": [
-        {
-          "literal": "Fundación AGRECOL Andes"
-        }
-      ],
-      "year": 2026,
-      "title": "Feria Estacional promueve el consumo de temporada y la solidaridad entre productores y consumidores",
-      "publisher": "Fundación AGRECOL Andes",
-      "url": "https://www.agrecolandes.org/feria-estacional-promueve-el-consumo-de-temporada-y-la-solidaridad-entre-productores-y-consumidores/",
       "record_check": "indexed-record",
       "language": "es"
     },
@@ -2250,14 +2025,6 @@
           "text": "Amaranth seed oil contains squalene; one study reported 4.2 % squalene in crude Amaranthus oil.",
           "refs": [
             "he-2002"
-          ],
-          "checked": true
-        },
-        {
-          "kind": "context",
-          "text": "Amaranth is grown in farming communities of Tolata and Tiraque, Cochabamba, Bolivia; the source does not name the species.",
-          "refs": [
-            "agrecol-2022-semillas"
           ],
           "checked": true
         }
@@ -2751,14 +2518,6 @@
           "text": "Reported health effects of purple-corn phenolics come mainly from cell and animal studies; evidence from human studies is limited.",
           "refs": [
             "lao-2017"
-          ],
-          "checked": true
-        },
-        {
-          "kind": "context",
-          "text": "Purple maize (kulli), used in Bolivia for chicha, is among the native maize varieties recorded in farming communities of Tolata and Tiraque, Cochabamba.",
-          "refs": [
-            "agrecol-2022-semillas"
           ],
           "checked": true
         }
@@ -3720,14 +3479,6 @@
       "notes": [
         {
           "kind": "context",
-          "text": "Offered by organic producers at the 2025 farm fair of Pasorapa, Cochabamba, Bolivia.",
-          "refs": [
-            "agrecol-2025"
-          ],
-          "checked": true
-        },
-        {
-          "kind": "context",
           "text": "Grown in the highlands of Totora, Cochabamba, Bolivia (source, p. 14).",
           "refs": [
             "villarroel-2021"
@@ -4410,16 +4161,7 @@
           }
         }
       },
-      "notes": [
-        {
-          "kind": "context",
-          "text": "Offered by organic producers at the 2025 farm fair of Pasorapa, Cochabamba, Bolivia.",
-          "refs": [
-            "agrecol-2025"
-          ],
-          "checked": true
-        }
-      ],
+      "notes": [],
       "flags": [],
       "image": {
         "file": "assets/img/crops/sweet-potato.webp",
@@ -4770,16 +4512,7 @@
           }
         }
       },
-      "notes": [
-        {
-          "kind": "context",
-          "text": "One of the main vegetables of ecological family farms in Cercado, in the valley of Cochabamba, Bolivia.",
-          "refs": [
-            "agrecol-2020"
-          ],
-          "checked": true
-        }
-      ],
+      "notes": [],
       "flags": [],
       "image": {
         "file": "assets/img/crops/beetroot.webp",
@@ -5447,16 +5180,7 @@
           }
         }
       },
-      "notes": [
-        {
-          "kind": "context",
-          "text": "One of the main vegetables of ecological family farms in Cercado, in the valley of Cochabamba, Bolivia.",
-          "refs": [
-            "agrecol-2020"
-          ],
-          "checked": true
-        }
-      ],
+      "notes": [],
       "flags": [],
       "image": {
         "file": "assets/img/crops/pea.webp",
@@ -6703,16 +6427,7 @@
           }
         }
       },
-      "notes": [
-        {
-          "kind": "context",
-          "text": "Served as a drink, under the names capulli and uchuba, at a tasting of organic produce in Cochabamba, Bolivia, in 2022.",
-          "refs": [
-            "agrecol-2022-museo"
-          ],
-          "checked": true
-        }
-      ],
+      "notes": [],
       "flags": [
         {
           "code": "proxy-match",
@@ -7156,16 +6871,7 @@
           }
         }
       },
-      "notes": [
-        {
-          "kind": "context",
-          "text": "Red and yellow tree tomatoes were served as drinks at a tasting of organic produce in Cochabamba, Bolivia, in 2022.",
-          "refs": [
-            "agrecol-2022-museo"
-          ],
-          "checked": true
-        }
-      ],
+      "notes": [],
       "flags": [],
       "image": {
         "file": "assets/img/crops/tree-tomato.webp",
@@ -7368,16 +7074,7 @@
           }
         }
       },
-      "notes": [
-        {
-          "kind": "context",
-          "text": "Offered by organic producers at a seasonal fair in Cochabamba, Bolivia, in 2026.",
-          "refs": [
-            "agrecol-2026-estacional"
-          ],
-          "checked": true
-        }
-      ],
+      "notes": [],
       "flags": [],
       "image": {
         "file": "assets/img/crops/granadilla.webp",
@@ -7480,16 +7177,7 @@
           }
         }
       },
-      "notes": [
-        {
-          "kind": "context",
-          "text": "Offered at a seasonal fair in Cochabamba, Bolivia, in 2026.",
-          "refs": [
-            "agrecol-2026-estacional"
-          ],
-          "checked": true
-        }
-      ],
+      "notes": [],
       "flags": [],
       "image": {
         "file": "assets/img/crops/tumbo.webp",
@@ -10983,16 +10671,7 @@
           }
         }
       },
-      "notes": [
-        {
-          "kind": "context",
-          "text": "Sold by producers from Saipina at a farmers' fair in Cochabamba, Bolivia.",
-          "refs": [
-            "agrecol-2019-feria"
-          ],
-          "checked": true
-        }
-      ],
+      "notes": [],
       "flags": [],
       "image": {
         "file": "assets/img/crops/grape.webp",
@@ -11100,14 +10779,6 @@
         }
       },
       "notes": [
-        {
-          "kind": "context",
-          "text": "Sold by producers from Omereque at a farmers' fair in Cochabamba, Bolivia.",
-          "refs": [
-            "agrecol-2019-feria"
-          ],
-          "checked": true
-        },
         {
           "kind": "context",
           "text": "The Chácobo people of Beni, in the Bolivian Amazon, eat the fruit.",
@@ -11226,16 +10897,7 @@
           }
         }
       },
-      "notes": [
-        {
-          "kind": "context",
-          "text": "Offered at a weekly fair of organic produce in Cochabamba, Bolivia, in 2022.",
-          "refs": [
-            "agrecol-2022-pequena"
-          ],
-          "checked": true
-        }
-      ],
+      "notes": [],
       "flags": [],
       "image": {
         "file": "assets/img/crops/fig.webp",
@@ -11341,16 +11003,7 @@
           }
         }
       },
-      "notes": [
-        {
-          "kind": "context",
-          "text": "Offered at a weekly fair of organic produce in Cochabamba, Bolivia, in 2022.",
-          "refs": [
-            "agrecol-2022-pequena"
-          ],
-          "checked": true
-        }
-      ],
+      "notes": [],
       "flags": [],
       "image": {
         "file": "assets/img/crops/quince.webp",
@@ -11458,16 +11111,7 @@
           }
         }
       },
-      "notes": [
-        {
-          "kind": "context",
-          "text": "Sold by a producer from Aiquile at a farmers' fair in Cochabamba, Bolivia, in 2026.",
-          "refs": [
-            "agrecol-2026"
-          ],
-          "checked": true
-        }
-      ],
+      "notes": [],
       "flags": [],
       "image": {
         "file": "assets/img/crops/pomegranate.webp",
@@ -12041,14 +11685,6 @@
             "hancock-2010"
           ],
           "checked": true
-        },
-        {
-          "kind": "context",
-          "text": "A long-standing crop in Ucuchi, in the Sacaba valley of Cochabamba, Bolivia; the varieties grown there include Albión and Monterey.",
-          "refs": [
-            "agrecol-2024"
-          ],
-          "checked": true
         }
       ],
       "flags": [],
@@ -12156,16 +11792,7 @@
           }
         }
       },
-      "notes": [
-        {
-          "kind": "context",
-          "text": "Sold by producers from Saipina and Omereque at a farmers' fair in Cochabamba, Bolivia.",
-          "refs": [
-            "agrecol-2019-feria"
-          ],
-          "checked": true
-        }
-      ],
+      "notes": [],
       "flags": [],
       "image": {
         "file": "assets/img/crops/watermelon.webp",
@@ -12272,16 +11899,7 @@
           }
         }
       },
-      "notes": [
-        {
-          "kind": "context",
-          "text": "Sold by producers from Omereque and Vila Vila at a farmers' fair in Cochabamba, Bolivia.",
-          "refs": [
-            "agrecol-2019-feria"
-          ],
-          "checked": true
-        }
-      ],
+      "notes": [],
       "flags": [],
       "image": {
         "file": "assets/img/crops/melon.webp",
@@ -12723,16 +12341,7 @@
           }
         }
       },
-      "notes": [
-        {
-          "kind": "context",
-          "text": "Sold, under the name locoto, by producers from Pojo at a farmers' fair in Cochabamba, Bolivia.",
-          "refs": [
-            "agrecol-2019-feria"
-          ],
-          "checked": true
-        }
-      ],
+      "notes": [],
       "flags": [],
       "image": {
         "file": "assets/img/crops/rocoto.webp",
@@ -12843,16 +12452,7 @@
           }
         }
       },
-      "notes": [
-        {
-          "kind": "context",
-          "text": "Sold by producers from Comarapa, Saipina and Omereque at a farmers' fair in Cochabamba, Bolivia.",
-          "refs": [
-            "agrecol-2019-feria"
-          ],
-          "checked": true
-        }
-      ],
+      "notes": [],
       "flags": [],
       "image": {
         "file": "assets/img/crops/bell-pepper.webp",
@@ -12953,16 +12553,7 @@
           }
         }
       },
-      "notes": [
-        {
-          "kind": "context",
-          "text": "Offered by organic producers at the 2025 farm fair of Pasorapa, Cochabamba, Bolivia.",
-          "refs": [
-            "agrecol-2025"
-          ],
-          "checked": true
-        }
-      ],
+      "notes": [],
       "flags": [],
       "image": {
         "file": "assets/img/crops/caigua.webp",
@@ -13197,16 +12788,7 @@
           }
         }
       },
-      "notes": [
-        {
-          "kind": "context",
-          "text": "Offered by a vegetable producer from Totorcagua, Quillacollo, at a fair in Cochabamba, Bolivia, in 2023.",
-          "refs": [
-            "agrecol-2023-consumidores"
-          ],
-          "checked": true
-        }
-      ],
+      "notes": [],
       "flags": [],
       "image": {
         "file": "assets/img/crops/courgette.webp",
@@ -13446,14 +13028,6 @@
           "text": "Native to Mesoamerica; today it is grown in temperate zones from Mexico to South America.",
           "refs": [
             "moreno-quiroga-2023"
-          ],
-          "checked": true
-        },
-        {
-          "kind": "context",
-          "text": "A preserve made from it was offered at a fair in Pasorapa, Cochabamba, Bolivia, in 2025.",
-          "refs": [
-            "agrecol-2025"
           ],
           "checked": true
         }
@@ -13927,14 +13501,6 @@
             "razifard-2020"
           ],
           "checked": true
-        },
-        {
-          "kind": "context",
-          "text": "Sold by producers from Pojo, Comarapa, Saipina and Omereque at a farmers' fair in Cochabamba, Bolivia.",
-          "refs": [
-            "agrecol-2019-feria"
-          ],
-          "checked": true
         }
       ],
       "flags": [],
@@ -14048,14 +13614,6 @@
         }
       },
       "notes": [
-        {
-          "kind": "context",
-          "text": "Sold by producers from Tiraque and Saipina at a farmers' fair in Cochabamba, Bolivia.",
-          "refs": [
-            "agrecol-2019-feria"
-          ],
-          "checked": true
-        },
         {
           "kind": "context",
           "text": "The Chácobo people of Beni, in the Bolivian Amazon, also eat it.",
@@ -14172,16 +13730,7 @@
           }
         }
       },
-      "notes": [
-        {
-          "kind": "context",
-          "text": "Garlic leaf was harvested on family plots in Tirani, Cochabamba, Bolivia, in 2025; the values here are for the cloves.",
-          "refs": [
-            "agrecol-2025-tirani"
-          ],
-          "checked": true
-        }
-      ],
+      "notes": [],
       "flags": [],
       "image": {
         "file": "assets/img/crops/garlic.webp",
@@ -14287,16 +13836,7 @@
           }
         }
       },
-      "notes": [
-        {
-          "kind": "context",
-          "text": "Offered by organic producers at a weekly fair in Cochabamba, Bolivia.",
-          "refs": [
-            "agrecol-2023"
-          ],
-          "checked": true
-        }
-      ],
+      "notes": [],
       "flags": [],
       "image": {
         "file": "assets/img/crops/leek.webp",
@@ -14404,14 +13944,6 @@
         }
       },
       "notes": [
-        {
-          "kind": "context",
-          "text": "Offered at a weekly fair of organic produce in Cochabamba, Bolivia, in 2022.",
-          "refs": [
-            "agrecol-2022-pequena"
-          ],
-          "checked": true
-        },
         {
           "kind": "context",
           "text": "The Chácobo people of Beni, in the Bolivian Amazon, eat the root.",
@@ -14527,16 +14059,7 @@
           }
         }
       },
-      "notes": [
-        {
-          "kind": "context",
-          "text": "One of the main vegetables of ecological family farms in Cercado, in the valley of Cochabamba, Bolivia.",
-          "refs": [
-            "agrecol-2020"
-          ],
-          "checked": true
-        }
-      ],
+      "notes": [],
       "flags": [],
       "image": {
         "file": "assets/img/crops/radish.webp",
@@ -14642,16 +14165,7 @@
           }
         }
       },
-      "notes": [
-        {
-          "kind": "context",
-          "text": "Offered by organic producers at a seasonal fair in Cochabamba, Bolivia, in 2026.",
-          "refs": [
-            "agrecol-2026-estacional"
-          ],
-          "checked": true
-        }
-      ],
+      "notes": [],
       "flags": [],
       "image": {
         "file": "assets/img/crops/lettuce.webp",
@@ -14761,16 +14275,7 @@
           }
         }
       },
-      "notes": [
-        {
-          "kind": "context",
-          "text": "Grown organically for market by a peri-urban women producers' group in Cochabamba, Bolivia.",
-          "refs": [
-            "agrecol-2019"
-          ],
-          "checked": true
-        }
-      ],
+      "notes": [],
       "flags": [],
       "image": {
         "file": "assets/img/crops/chard.webp",
@@ -14876,16 +14381,7 @@
           }
         }
       },
-      "notes": [
-        {
-          "kind": "context",
-          "text": "Grown organically for market by a peri-urban women producers' group in Cochabamba, Bolivia.",
-          "refs": [
-            "agrecol-2019"
-          ],
-          "checked": true
-        }
-      ],
+      "notes": [],
       "flags": [],
       "image": {
         "file": "assets/img/crops/spinach.webp",
@@ -14993,16 +14489,7 @@
           }
         }
       },
-      "notes": [
-        {
-          "kind": "context",
-          "text": "Sold by producers from Comarapa at a farmers' fair in Cochabamba, Bolivia.",
-          "refs": [
-            "agrecol-2019-feria"
-          ],
-          "checked": true
-        }
-      ],
+      "notes": [],
       "flags": [],
       "image": {
         "file": "assets/img/crops/cabbage.webp",
@@ -15109,16 +14596,7 @@
           }
         }
       },
-      "notes": [
-        {
-          "kind": "context",
-          "text": "Among the crops of family farms around the city of Cochabamba, Bolivia, damaged by frost in July 2020.",
-          "refs": [
-            "agrecol-2020-helada"
-          ],
-          "checked": true
-        }
-      ],
+      "notes": [],
       "flags": [],
       "image": {
         "file": "assets/img/crops/broccoli.webp",
@@ -15227,16 +14705,7 @@
           }
         }
       },
-      "notes": [
-        {
-          "kind": "context",
-          "text": "Offered by organic producers at an urban farming fair in Cochabamba, Bolivia, in 2022.",
-          "refs": [
-            "agrecol-2022-feria"
-          ],
-          "checked": true
-        }
-      ],
+      "notes": [],
       "flags": [],
       "image": {
         "file": "assets/img/crops/cauliflower.webp",
@@ -15347,16 +14816,7 @@
           }
         }
       },
-      "notes": [
-        {
-          "kind": "context",
-          "text": "Offered by organic producers at a seasonal fair in Cochabamba, Bolivia, in 2026.",
-          "refs": [
-            "agrecol-2026-estacional"
-          ],
-          "checked": true
-        }
-      ],
+      "notes": [],
       "flags": [],
       "image": {
         "file": "assets/img/crops/kale.webp",
@@ -15465,16 +14925,7 @@
           }
         }
       },
-      "notes": [
-        {
-          "kind": "context",
-          "text": "Offered by organic producers at a seasonal fair in Cochabamba, Bolivia, in 2026.",
-          "refs": [
-            "agrecol-2026-estacional"
-          ],
-          "checked": true
-        }
-      ],
+      "notes": [],
       "flags": [],
       "image": {
         "file": "assets/img/crops/rocket.webp",
@@ -16040,14 +15491,6 @@
         }
       },
       "notes": [
-        {
-          "kind": "context",
-          "text": "Offered by organic producers at a seasonal fair in Cochabamba, Bolivia, in 2026.",
-          "refs": [
-            "agrecol-2026-estacional"
-          ],
-          "checked": true
-        },
         {
           "kind": "context",
           "text": "Made up 3.7 % of the organic spice output identified by a study in Cochabamba, Bolivia; the source names the genus only.",

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="description" data-i18n-content="map.description" content="Map of the places in Bolivia where cited sources record the crops of the Andean Crops explorer.">
+  <title data-i18n="map.metaTitle">Where the crops are recorded in Bolivia</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/map.css">
+  <script type="module" src="assets/js/map.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#map-panel" data-i18n="map.skip">Skip to the list of places</a>
+
+  <header class="site-header site-header--map">
+    <div class="container site-header__bar">
+      <nav class="lang-switch" id="language-switch" aria-label="Language" data-i18n-aria-label="lang.label">
+        <button type="button" class="lang-switch__button" data-lang="en" lang="en" aria-label="English" aria-pressed="true">EN</button>
+        <button type="button" class="lang-switch__button" data-lang="es" lang="es" aria-label="Español" aria-pressed="false">ES</button>
+      </nav>
+    </div>
+    <div class="container">
+      <h1 data-i18n="map.title">Where the crops are recorded in Bolivia</h1>
+      <p class="lede" id="map-lede"></p>
+      <p class="lede"><a class="header-link" href="./" data-i18n="map.back">Nutrient composition explorer</a></p>
+    </div>
+  </header>
+
+  <main class="container map-layout">
+    <div class="map-figure">
+      <div class="field">
+        <label for="crop-select" data-i18n="map.choose">Crop</label>
+        <select id="crop-select"></select>
+      </div>
+      <svg id="map" class="map" role="group" aria-label="Map of Bolivia" data-i18n-aria-label="map.label"></svg>
+      <ul id="map-legend" class="map-legend"></ul>
+    </div>
+    <section id="map-panel" class="map-panel" tabindex="-1" aria-live="polite"></section>
+  </main>
+
+  <div class="container">
+    <section class="prose" aria-labelledby="map-reading-heading">
+      <h2 id="map-reading-heading" data-i18n="map.readingHeading">How to read this map</h2>
+      <p data-i18n="map.reading">The map shows where a cited source records a crop. Where the national statistics cover a crop, departments are shaded by their share of the cultivated area in 2024–2025 (preliminary figures). An empty area means that no evidence was entered, not that the crop is absent.</p>
+      <p data-i18n="map.precision">Regions are drawn as schematic ovals because the sources name them without boundaries. Departments are shaded whole, although a crop may grow in only part of one.</p>
+      <p data-i18n="map.credit">Department outlines: Natural Earth (public domain). Positions of towns: GeoNames (CC BY 4.0) where available.</p>
+    </section>
+    <section class="prose map-references" aria-labelledby="references-heading">
+      <h2 id="references-heading" data-i18n="references.heading">References</h2>
+      <ol id="reference-list" class="reference-list"></ol>
+    </section>
+  </div>
+</body>
+</html>

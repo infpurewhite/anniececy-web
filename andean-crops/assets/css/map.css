@@ -1,0 +1,257 @@
+/* Map page. Uses the variables of styles.css. */
+
+.site-header--map {
+  padding-bottom: 2rem;
+}
+
+.map-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 2rem;
+  align-items: start;
+  padding-top: 2rem;
+}
+
+.map {
+  display: block;
+  width: 100%;
+  max-height: 80vh;
+  margin-top: 1rem;
+}
+
+.map-shape--department {
+  fill: var(--c-surface-alt);
+  stroke: var(--c-border-strong);
+  stroke-width: 1.2;
+}
+
+.map-shape--region {
+  fill: var(--c-forest-700);
+  fill-opacity: 0.12;
+  stroke: var(--c-forest-700);
+  stroke-width: 1.5;
+  stroke-dasharray: 6 4;
+}
+
+.map-shape--place {
+  fill: var(--c-forest-700);
+  stroke: var(--c-surface);
+  stroke-width: 2;
+}
+
+.map-shape[role="button"] {
+  cursor: pointer;
+}
+
+.map-shape[role="button"]:hover {
+  stroke: var(--c-terracotta);
+}
+
+.map-shape:focus-visible,
+.map-shape--selected {
+  outline: none;
+  stroke: var(--c-focus);
+  stroke-width: 3;
+}
+
+.map-shape--grown {
+  fill: var(--c-forest-700);
+}
+
+.map-shape--wild {
+  fill: var(--c-gold);
+}
+
+.map-shape--use {
+  fill: var(--c-terracotta);
+}
+
+.map-shape--department.map-shape--grown,
+.map-shape--department.map-shape--wild,
+.map-shape--department.map-shape--use {
+  fill-opacity: 0.3;
+}
+
+.map-shape--region.map-shape--grown,
+.map-shape--region.map-shape--wild,
+.map-shape--region.map-shape--use {
+  fill-opacity: 0.22;
+}
+
+.map-shape--share-1 {
+  fill: #e3ece6;
+}
+
+.map-shape--share-2 {
+  fill: #b9d0c2;
+}
+
+.map-shape--share-3 {
+  fill: #84ab95;
+}
+
+.map-shape--share-4 {
+  fill: #4d7f66;
+}
+
+.map-label {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 600;
+  text-anchor: middle;
+  fill: var(--c-ink);
+  stroke: var(--c-cream);
+  stroke-width: 3;
+  paint-order: stroke;
+  pointer-events: none;
+}
+
+.map-label--region {
+  font-size: 13px;
+  font-style: italic;
+  fill: var(--c-forest-700);
+}
+
+.map-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.25rem;
+  margin-top: 0.75rem;
+  padding: 0;
+  list-style: none;
+  font-size: 0.82rem;
+}
+
+.map-key {
+  display: inline-block;
+  width: 0.85rem;
+  height: 0.85rem;
+  margin-right: 0.4rem;
+  vertical-align: -0.1rem;
+  border: 1px solid var(--c-border-strong);
+}
+
+.map-key--place {
+  border-radius: 50%;
+  background: var(--c-forest-700);
+}
+
+.map-key--region {
+  width: 1.4rem;
+  border: 1px dashed var(--c-forest-700);
+  border-radius: 50%;
+}
+
+.map-key--department {
+  background: var(--c-surface-alt);
+}
+
+.map-key--grown {
+  background: var(--c-forest-700);
+}
+
+.map-key--wild {
+  background: var(--c-gold);
+}
+
+.map-key--use {
+  background: var(--c-terracotta);
+}
+
+.map-key--share-1 {
+  background: #e3ece6;
+}
+
+.map-key--share-2 {
+  background: #b9d0c2;
+}
+
+.map-key--share-3 {
+  background: #84ab95;
+}
+
+.map-key--share-4 {
+  background: #4d7f66;
+}
+
+.map-legend__title {
+  flex-basis: 100%;
+}
+
+.map-panel h2 {
+  font-family: var(--font-serif);
+  font-size: 1.4rem;
+  color: var(--c-forest-900);
+}
+
+.map-panel:focus {
+  outline: none;
+}
+
+.map-panel details {
+  border-bottom: 1px solid var(--c-border);
+}
+
+.map-panel summary {
+  padding: 0.55rem 0;
+  cursor: pointer;
+}
+
+.map-panel .button {
+  margin-top: 1rem;
+}
+
+.map-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.9rem;
+  padding-bottom: 0.8rem;
+}
+
+.map-list {
+  margin-top: 0.75rem;
+  padding: 0;
+  list-style: none;
+}
+
+.map-list > li {
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--c-border);
+}
+
+.map-list ul {
+  padding-left: 1.1rem;
+  font-size: 0.88rem;
+}
+
+.map-link {
+  min-height: 1.5rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--c-forest-700);
+  font: inherit;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.map-link:hover {
+  color: var(--c-terracotta-700);
+}
+
+.map-muted {
+  font-size: 0.85rem;
+  color: var(--c-ink-muted);
+}
+
+.map-references {
+  margin-bottom: 3rem;
+}
+
+@media (max-width: 860px) {
+  .map-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
