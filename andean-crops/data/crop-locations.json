@@ -296,6 +296,7 @@
     {"id": "patacamaya", "kind": "place", "names": {"en": "Patacamaya (La Paz)", "es": "Patacamaya (La Paz)"}, "centre": [-67.92, -17.24], "position": "gazetteer"},
     {"id": "mecapaca", "kind": "place", "names": {"en": "Cahuayuma, Mecapaca (La Paz)", "es": "Cahuayuma, Mecapaca (La Paz)"}, "centre": [-68.04, -16.71], "position": "source"},
     {"id": "inao", "kind": "place", "names": {"en": "Serranía del Iñao (Chuquisaca)", "es": "Serranía del Iñao (Chuquisaca)"}, "centre": [-63.99, -19.37], "position": "approximate"},
+    {"id": "lomerio", "kind": "place", "names": {"en": "Lomerío (Santa Cruz)", "es": "Lomerío (Santa Cruz)"}, "centre": [-61.85, -16.75], "position": "approximate"},
     {"id": "bolivia", "kind": "country", "names": {"en": "Bolivia (department not stated)", "es": "Bolivia (sin departamento indicado)"}}
   ],
   "occurrences": [
@@ -320,6 +321,13 @@
     { "crop": "pomegranate", "location": "bolivia", "evidence": "grown", "source": "ine-2015-censo", "page": 49 },
     { "crop": "granadilla", "location": "bolivia", "evidence": "grown", "source": "ine-2015-censo", "page": 49 },
     { "crop": "melon", "location": "bolivia", "evidence": "grown", "source": "ine-2015-censo", "page": 50 },
+    { "crop": "cumbaro", "location": "inao", "evidence": "grown", "source": "churqui-2014", "page": 192 },
+    { "crop": "cumbaro", "location": "lomerio", "evidence": "use", "source": "lino-villalba-2022", "page": 82 },
+    { "crop": "artichoke", "location": "inao", "evidence": "grown", "source": "churqui-2014", "page": 187 },
+    { "crop": "artichoke", "location": "bolivia", "evidence": "grown", "source": "ine-2015-censo", "page": 50 },
+    { "crop": "aubergine", "location": "inao", "evidence": "grown", "source": "churqui-2014", "page": 193 },
+    { "crop": "melon", "location": "inao", "evidence": "grown", "source": "churqui-2014", "page": 188 },
+    { "crop": "pomegranate", "location": "inao", "evidence": "grown", "source": "churqui-2014", "page": 190 },
     { "crop": "turnip", "location": "inao", "evidence": "grown", "source": "churqui-2014", "page": 188 },
     { "crop": "spearmint", "location": "inao", "evidence": "grown", "source": "churqui-2014", "page": 190 },
     { "crop": "loquat", "location": "inao", "evidence": "grown", "source": "churqui-2014", "page": 191 },

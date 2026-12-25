@@ -2,7 +2,7 @@
   "$schema": "./andean-crops.schema.json",
   "metadata": {
     "title": "Andean crops nutrient composition dataset",
-    "version": "0.41.0",
+    "version": "0.42.0",
     "date": "2026-12-25",
     "description": "Proximate composition, energy, selected minerals and vitamins (vitamin A, thiamine, riboflavin, niacin and vitamin C) of Andean crops and of Amazonian foods eaten in Bolivia, with per-value provenance and verification status.",
     "basis": "All values are per 100 g edible portion of the food in the state described for each crop (for example dry seed, dried hypocotyl, fresh tuber or fresh fruit). Values are not comparable across these states without conversion.",
@@ -2143,6 +2143,52 @@
       "issue": "3",
       "pages": "165–193",
       "url": "https://www.scielo.org.bo/scielo.php?script=sci_arttext&pid=S1683-07892014000100002",
+      "record_check": "indexed-record"
+    },
+    {
+      "id": "lino-villalba-2022",
+      "type": "article",
+      "authors": [
+        {
+          "family": "Lino-Villalba",
+          "given": "O.A."
+        },
+        {
+          "family": "Toledo",
+          "given": "M."
+        },
+        {
+          "family": "Martinez-Ugarteche",
+          "given": "M.T."
+        },
+        {
+          "family": "Arroyo-Herbas",
+          "given": "L."
+        },
+        {
+          "family": "Quiroga-Méndez",
+          "given": "S."
+        },
+        {
+          "family": "Montero",
+          "given": "J.C."
+        },
+        {
+          "family": "Klitgaard",
+          "given": "B.B."
+        },
+        {
+          "family": "Villarroel",
+          "given": "D."
+        }
+      ],
+      "year": 2022,
+      "title": "Plantas nativas con valor socioeconómico de la nación Monkoxɨ de Lomerío, Santa Cruz, Bolivia",
+      "container": "Ecología en Bolivia",
+      "volume": "57",
+      "issue": "2",
+      "pages": "57–82",
+      "url": "https://www.scielo.org.bo/pdf/reb/v57n2/2075-5023-reb-57-02-57.pdf",
       "record_check": "indexed-record"
     }
   ],
@@ -11967,6 +12013,14 @@
             "ine-2015-censo"
           ],
           "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Grown in two of six farming communities surveyed in the Serranía del Iñao, Chuquisaca (source, p. 190).",
+          "refs": [
+            "churqui-2014"
+          ],
+          "checked": true
         }
       ],
       "flags": [],
@@ -12781,6 +12835,14 @@
             "ine-2015-censo"
           ],
           "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Grown in two of six farming communities surveyed in the Serranía del Iñao, Chuquisaca (source, p. 188).",
+          "refs": [
+            "churqui-2014"
+          ],
+          "checked": true
         }
       ],
       "flags": [],
@@ -13239,6 +13301,133 @@
           "author": "Falcodigiada",
           "licence": "CC BY-SA 4.0",
           "source_url": "https://commons.wikimedia.org/wiki/File:Capsicum_pubescens_%28Rocoto%29.JPG",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      }
+    },
+    {
+      "id": "cumbaro",
+      "names": {
+        "common": "Cumbaro chilli",
+        "es": "Cumbaro",
+        "alternative_en": [
+          "bird chilli"
+        ],
+        "alternative": [
+          "cumbaro",
+          "aribibi"
+        ]
+      },
+      "taxon": {
+        "genus": "Capsicum",
+        "species": "frutescens",
+        "authority": "L.",
+        "family": "Solanaceae"
+      },
+      "crop_group": "vegetable",
+      "region": "andes",
+      "edible_part": "fruit",
+      "food": {
+        "description": "Green chilli pods, raw",
+        "condition": "fresh",
+        "note": "The record describes green pods; in Bolivia the ripe red pods are used too. The source gives no analytical data points for fat, fibre, ash, zinc and vitamin A."
+      },
+      "composition": {
+        "source": "usda-sr-legacy-2018",
+        "source_record": "FDC ID 170497 (SR Legacy NDB 11670), 'Peppers, hot chili, green, raw'",
+        "match": "direct",
+        "values": {
+          "energy": {
+            "value": 40,
+            "verification": "verified"
+          },
+          "water": {
+            "value": 87.74,
+            "verification": "verified"
+          },
+          "protein": {
+            "value": 2,
+            "verification": "verified"
+          },
+          "fat": {
+            "value": 0.2,
+            "verification": "verified"
+          },
+          "carbohydrate_total": {
+            "value": 9.46,
+            "verification": "verified"
+          },
+          "fibre": {
+            "value": 1.5,
+            "verification": "verified"
+          },
+          "ash": {
+            "value": 0.6,
+            "verification": "verified"
+          },
+          "calcium": {
+            "value": 18,
+            "verification": "verified"
+          },
+          "iron": {
+            "value": 1.2,
+            "verification": "verified"
+          },
+          "zinc": {
+            "value": 0.3,
+            "verification": "verified"
+          },
+          "vitamin_a_rae": {
+            "value": 59,
+            "verification": "verified"
+          },
+          "thiamine": {
+            "value": 0.09,
+            "verification": "verified"
+          },
+          "riboflavin": {
+            "value": 0.09,
+            "verification": "verified"
+          },
+          "niacin": {
+            "value": 0.95,
+            "verification": "verified"
+          },
+          "vitamin_c": {
+            "value": 242.5,
+            "verification": "verified"
+          }
+        }
+      },
+      "notes": [
+        {
+          "kind": "context",
+          "text": "Grown in three of six farming communities surveyed in the Serranía del Iñao, Chuquisaca (source, p. 192). It is called cumbaro there.",
+          "refs": [
+            "churqui-2014"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Listed among the native food plants of the Monkoxɨ people of Lomerío, Santa Cruz, who call it aribibi (source, p. 82).",
+          "refs": [
+            "lino-villalba-2022"
+          ],
+          "checked": true
+        }
+      ],
+      "flags": [],
+      "image": {
+        "file": "assets/img/crops/cumbaro.webp",
+        "alt": "Ripe red and orange bird chillies",
+        "width": 720,
+        "height": 540,
+        "credit": {
+          "title": "File:Cabai rawit merah.jpg",
+          "author": "Raflinoer32",
+          "licence": "CC BY-SA 4.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Cabai_rawit_merah.jpg",
           "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/"
         }
       }
@@ -14564,6 +14753,14 @@
           "text": "Grown on 32.3 ha in Bolivia in 2012–2013, according to the agricultural census (p. 50).",
           "refs": [
             "ine-2015-censo"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Grown in one of six farming communities surveyed in the Serranía del Iñao, Chuquisaca (source, p. 193).",
+          "refs": [
+            "churqui-2014"
           ],
           "checked": true
         }
@@ -15968,6 +16165,135 @@
           "author": "Coyau",
           "licence": "CC BY-SA 3.0",
           "source_url": "https://commons.wikimedia.org/wiki/File:Chou-fleur_02.jpg",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+        }
+      }
+    },
+    {
+      "id": "artichoke",
+      "names": {
+        "common": "Artichoke",
+        "es": "Alcachofa",
+        "alternative_en": [
+          "globe artichoke"
+        ],
+        "alternative": [
+          "alcachofa"
+        ]
+      },
+      "taxon": {
+        "genus": "Cynara",
+        "species": "cardunculus",
+        "authority": "(L.) Benth.",
+        "infraspecific": "var. scolymus",
+        "family": "Asteraceae",
+        "note": "An Old World crop introduced to the Andes after 1492; included at the maintainer's request as an important crop of the Bolivian Yungas and inter-Andean valleys (scope decision of version 0.14.0)."
+      },
+      "crop_group": "vegetable",
+      "region": "andes",
+      "edible_part": "flower",
+      "food": {
+        "description": "Flower head, raw",
+        "condition": "fresh",
+        "note": "The source gives no analytical data points for fibre and vitamin A."
+      },
+      "composition": {
+        "source": "usda-sr-legacy-2018",
+        "source_record": "FDC ID 169205 (SR Legacy NDB 11007), 'Artichokes, (globe or french), raw'",
+        "match": "direct",
+        "values": {
+          "energy": {
+            "value": 47,
+            "verification": "verified"
+          },
+          "water": {
+            "value": 84.94,
+            "verification": "verified"
+          },
+          "protein": {
+            "value": 3.27,
+            "verification": "verified"
+          },
+          "fat": {
+            "value": 0.15,
+            "verification": "verified"
+          },
+          "carbohydrate_total": {
+            "value": 10.51,
+            "verification": "verified"
+          },
+          "fibre": {
+            "value": 5.4,
+            "verification": "verified",
+            "note": "The Peruvian tables give 14.0 g (B 15)."
+          },
+          "ash": {
+            "value": 1.13,
+            "verification": "verified"
+          },
+          "calcium": {
+            "value": 44,
+            "verification": "verified"
+          },
+          "iron": {
+            "value": 1.28,
+            "verification": "verified"
+          },
+          "zinc": {
+            "value": 0.49,
+            "verification": "verified"
+          },
+          "vitamin_a_rae": {
+            "value": 1,
+            "verification": "verified"
+          },
+          "thiamine": {
+            "value": 0.072,
+            "verification": "verified"
+          },
+          "riboflavin": {
+            "value": 0.066,
+            "verification": "verified"
+          },
+          "niacin": {
+            "value": 1.046,
+            "verification": "verified"
+          },
+          "vitamin_c": {
+            "value": 11.7,
+            "verification": "verified"
+          }
+        }
+      },
+      "notes": [
+        {
+          "kind": "context",
+          "text": "Grown in one of six farming communities surveyed in the Serranía del Iñao, Chuquisaca (source, p. 187).",
+          "refs": [
+            "churqui-2014"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Grown on 1.2 ha in Bolivia in 2012–2013, according to the agricultural census (p. 50).",
+          "refs": [
+            "ine-2015-censo"
+          ],
+          "checked": true
+        }
+      ],
+      "flags": [],
+      "image": {
+        "file": "assets/img/crops/artichoke.webp",
+        "alt": "Green artichoke head on the plant",
+        "width": 720,
+        "height": 570,
+        "credit": {
+          "title": "File:Artichoke J1.jpg",
+          "author": "Jamain",
+          "licence": "CC BY-SA 3.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Artichoke_J1.jpg",
           "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/"
         }
       }
