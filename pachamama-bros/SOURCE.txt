@@ -1,7 +1,7 @@
 Pachamama Explorers / Exploradores de la Pachamama
 
 Built from https://github.com/infpurewhite/pachamama-bros
-at commit 9b48a84829cdafa7122066e628d6de8f2831bd90 (pull request 24)
+at commit acab984a82adc9a052cfceae8c5c8267292b090b (pull request 24)
 on 2026-12-25 with Node 22.24.0 and:
   npm ci && npm run check
 then dist/ copied into pachamama-bros/. It uses relative asset paths (./),
@@ -15,7 +15,7 @@ photographer, licence and data source.
 
 Result of npm run check: passed (exit 0).
   typecheck: passed
-  tests:     280 passed, 0 failed, 0 skipped, with ANDEAN_CROPS_DIR set to a
+  tests:     282 passed, 0 failed, 0 skipped, with ANDEAN_CROPS_DIR set to a
              checkout of the dataset version named above
   verify:    all checks passed, no warnings (20 of 21 foods mapped to
              andean-crops records; asaí has no values in the dataset yet)
