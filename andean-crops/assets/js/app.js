@@ -53,6 +53,11 @@ const DETAIL_COMPONENTS = Object.freeze([
   "calcium",
   "iron",
   "zinc",
+  "vitamin_a_re",
+  "vitamin_a_rae",
+  "thiamine",
+  "riboflavin",
+  "niacin",
   "vitamin_c",
 ]);
 const TABLE_COMPONENTS = Object.freeze([
@@ -66,8 +71,38 @@ const TABLE_COMPONENTS = Object.freeze([
   "calcium",
   "iron",
   "zinc",
+  "vitamin_a_re",
+  "vitamin_a_rae",
+  "thiamine",
+  "riboflavin",
+  "niacin",
   "vitamin_c",
 ]);
+/**
+ * Components that express one nutrient in different, non-interchangeable ways.
+ * A source reports one of them; the crop detail shows the one reported.
+ */
+const ALTERNATIVE_EXPRESSIONS = Object.freeze([Object.freeze(["vitamin_a_re", "vitamin_a_rae"])]);
+
+/**
+ * Detail components for one crop: of each set of alternative expressions, keep
+ * those the crop reports, or the first if it reports none.
+ *
+ * @param {readonly string[]} ids Component identifiers in display order.
+ * @param {object} crop Crop record.
+ * @returns {string[]}
+ */
+export function detailComponents(ids, crop) {
+  const values = crop.composition.values;
+  const hidden = new Set();
+  for (const group of ALTERNATIVE_EXPRESSIONS) {
+    const reported = group.filter((id) => values[id] !== undefined);
+    const keep = reported.length > 0 ? reported : group.slice(0, 1);
+    group.filter((id) => !keep.includes(id)).forEach((id) => hidden.add(id));
+  }
+  return ids.filter((id) => !hidden.has(id));
+}
+
 const NOTE_KIND_ORDER = Object.freeze(["bioactive", "antinutrient", "processing", "context"]);
 
 /** Tone of the source-status badge for each verification summary level. */
@@ -553,7 +588,7 @@ export class CropExplorer {
       h(
         "dl",
         { class: "detail-list" },
-        this.available(DETAIL_COMPONENTS).map((id) =>
+        detailComponents(this.available(DETAIL_COMPONENTS), crop).map((id) =>
           h("div", {}, h("dt", {}, this.componentLabel(id)), h("dd", {}, this.valueNode(crop, id))),
         ),
       ),
