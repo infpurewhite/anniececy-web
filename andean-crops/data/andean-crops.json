@@ -2,7 +2,7 @@
   "$schema": "./andean-crops.schema.json",
   "metadata": {
     "title": "Andean crops nutrient composition dataset",
-    "version": "0.35.1",
+    "version": "0.36.0",
     "date": "2026-12-25",
     "description": "Proximate composition, energy, selected minerals and vitamins (vitamin A, thiamine, riboflavin, niacin and vitamin C) of Andean crops and of Amazonian foods eaten in Bolivia, with per-value provenance and verification status.",
     "basis": "All values are per 100 g edible portion of the food in the state described for each crop (for example dry seed, dried hypocotyl, fresh tuber or fresh fruit). Values are not comparable across these states without conversion.",
@@ -201,6 +201,84 @@
     }
   ],
   "sources": [
+    {
+      "id": "keleman-saxena-2023",
+      "type": "article",
+      "authors": [
+        {
+          "family": "Keleman Saxena",
+          "given": "A."
+        },
+        {
+          "family": "Cadima Fuentes",
+          "given": "X."
+        },
+        {
+          "family": "Humphries",
+          "given": "D.L."
+        }
+      ],
+      "year": 2023,
+      "title": "On measuring “small potatoes”: spatio-temporal patterning of agrobiodiversity-as-food presents challenges for dietary recall surveys",
+      "container": "Frontiers in Sustainable Food Systems",
+      "volume": "7",
+      "pages": "1000735",
+      "doi": "10.3389/fsufs.2023.1000735",
+      "record_check": "crossref"
+    },
+    {
+      "id": "kuonen-2018",
+      "type": "report",
+      "authors": [
+        {
+          "family": "Kuonen",
+          "given": "L."
+        },
+        {
+          "family": "Fromm",
+          "given": "I."
+        },
+        {
+          "family": "Miralles",
+          "given": "F."
+        }
+      ],
+      "year": 2018,
+      "title": "Analysis of smallholder vegetable production systems in the Bolivian Highlands (conference abstract)",
+      "publisher": "Tropentag 2018",
+      "place": "Ghent",
+      "url": "https://www.tropentag.de/2018/abstracts/pdf/473.pdf",
+      "record_check": "indexed-record"
+    },
+    {
+      "id": "nybg-724771",
+      "type": "database",
+      "authors": [
+        {
+          "literal": "New York Botanical Garden"
+        }
+      ],
+      "year": 2001,
+      "title": "Solanum betaceum Cav., herbarium specimen M.H. Nee 51798, barcode NY 724771",
+      "publisher": "C.V. Starr Virtual Herbarium",
+      "url": "https://sweetgum.nybg.org/science/projects/boletineae/specimen-list/specimen-details?irn=499496",
+      "record_check": "indexed-record"
+    },
+    {
+      "id": "pimentel-2012",
+      "type": "report",
+      "authors": [
+        {
+          "family": "Pimentel",
+          "given": "M.R.F."
+        }
+      ],
+      "year": 2012,
+      "title": "Caracterização qualitativa de frutos de achachairu (Garcinia humilis (Vahl) C. D. Adam) cultivados em Moreno-PE (master's thesis)",
+      "publisher": "Universidade Federal Rural de Pernambuco",
+      "place": "Recife, Brazil",
+      "record_check": "secondary-reference"
+    },
     {
       "id": "toro-mamani-2023",
       "type": "article",
@@ -490,6 +568,32 @@
       "volume": "2012",
       "pages": "193496",
       "doi": "10.1155/2012/193496",
+      "record_check": "crossref"
+    },
+    {
+      "id": "virgolin-2017",
+      "type": "article",
+      "authors": [
+        {
+          "family": "Virgolin",
+          "given": "L.B."
+        },
+        {
+          "family": "Seixas",
+          "given": "F.R.F."
+        },
+        {
+          "family": "Janzantti",
+          "given": "N.S."
+        }
+      ],
+      "year": 2017,
+      "title": "Composition, content of bioactive compounds, and antioxidant activity of fruit pulps from the Brazilian Amazon biome",
+      "container": "Pesquisa Agropecuária Brasileira",
+      "volume": "52",
+      "issue": "10",
+      "pages": "933–941",
+      "doi": "10.1590/s0100-204x2017001000013",
       "record_check": "crossref"
     },
     {
@@ -1888,7 +1992,7 @@
       "notes": [
         {
           "kind": "bioactive",
-          "text": "Flavonoids, chiefly quercetin and kaempferol glycosides; total flavonoids in the quinoa and kañiwa samples studied ranged from 36.2 to 144.3 mg/100 g.",
+          "text": "Flavonoids, chiefly quercetin and kaempferol glycosides; total flavonoids in the quinoa and cañahua samples studied ranged from 36.2 to 144.3 mg/100 g.",
           "refs": [
             "repo-carrasco-valencia-2010"
           ],
@@ -1904,7 +2008,7 @@
         },
         {
           "kind": "context",
-          "text": "Seed oil with linoleic acid as the main fatty acid and a high tocopherol content (reported jointly for quinoa and kañiwa).",
+          "text": "Seed oil with linoleic acid as the main fatty acid and a high tocopherol content (reported jointly for quinoa and cañahua).",
           "refs": [
             "repo-carrasco-2003"
           ],
@@ -2036,7 +2140,7 @@
       "notes": [
         {
           "kind": "bioactive",
-          "text": "No quantifiable flavonoids were found in the kiwicha samples studied, in contrast to quinoa and kañiwa.",
+          "text": "No quantifiable flavonoids were found in the kiwicha samples studied, in contrast to quinoa and cañahua.",
           "refs": [
             "repo-carrasco-valencia-2010"
           ],
@@ -2074,11 +2178,15 @@
     {
       "id": "canihua",
       "names": {
-        "common": "Cañihua",
-        "es": "Cañihua",
+        "common": "Cañahua",
+        "es": "Cañahua",
+        "alternative_en": [
+          "cañihua",
+          "kañiwa"
+        ],
         "alternative": [
-          "kañiwa",
-          "cañahua"
+          "cañihua",
+          "kañiwa"
         ]
       },
       "taxon": {
@@ -2093,7 +2201,7 @@
       "food": {
         "description": "Seed, dry (yellow variety)",
         "condition": "dry",
-        "note": "The same tables also list grey (A 9), brown (A 11) and red (A 81) cañihua."
+        "note": "The same tables also list grey (A 9), brown (A 11) and red (A 81) cañahua."
       },
       "composition": {
         "source": "ins-2023-tpca",
@@ -2161,7 +2269,7 @@
         },
         {
           "kind": "context",
-          "text": "Seed oil with linoleic acid as the main fatty acid and a high tocopherol content (reported jointly for quinoa and kañiwa).",
+          "text": "Seed oil with linoleic acid as the main fatty acid and a high tocopherol content (reported jointly for quinoa and cañahua).",
           "refs": [
             "repo-carrasco-2003"
           ],
@@ -2169,7 +2277,7 @@
         },
         {
           "kind": "context",
-          "text": "In 2014, 188 producers in Oruro, La Paz and Potosí, Bolivia, held organic certification for cañihua (source, p. 40).",
+          "text": "In 2014, 188 producers in Oruro, La Paz and Potosí, Bolivia, held organic certification for cañahua (source, p. 40).",
           "refs": [
             "agrecol-2018"
           ],
@@ -2179,7 +2287,7 @@
       "flags": [],
       "image": {
         "file": "assets/img/crops/canihua.webp",
-        "alt": "Cañihua plants in a field near Juliaca, Peru",
+        "alt": "Cañahua plants in a field near Juliaca, Peru",
         "width": 720,
         "height": 540,
         "credit": {
@@ -3050,10 +3158,13 @@
     {
       "id": "mashua",
       "names": {
-        "common": "Mashua",
-        "es": "Mashua",
+        "common": "Isaño",
+        "es": "Isaño",
+        "alternative_en": [
+          "mashua"
+        ],
         "alternative": [
-          "isaño"
+          "mashua"
         ]
       },
       "taxon": {
@@ -3143,7 +3254,7 @@
         },
         {
           "kind": "bioactive",
-          "text": "Highest antioxidant capacity and phenolic, anthocyanin and carotenoid contents of the four Andean tuber crops compared (native potato, mashua, oca and ulluco).",
+          "text": "Highest antioxidant capacity and phenolic, anthocyanin and carotenoid contents of the four Andean tuber crops compared (native potato, isaño, oca and papalisa).",
           "refs": [
             "campos-2006"
           ],
@@ -3161,7 +3272,7 @@
       "flags": [],
       "image": {
         "file": "assets/img/crops/mashua.webp",
-        "alt": "Mashua tubers of several colours from Peru",
+        "alt": "Isaño tubers of several colours from Peru",
         "width": 720,
         "height": 1068,
         "credit": {
@@ -3270,7 +3381,7 @@
         },
         {
           "kind": "bioactive",
-          "text": "Analysed for antioxidant capacity, phenolics, anthocyanins and carotenoids alongside native potato, mashua and ulluco; mashua had the highest values.",
+          "text": "Analysed for antioxidant capacity, phenolics, anthocyanins and carotenoids alongside native potato, isaño and papalisa; isaño had the highest values.",
           "refs": [
             "campos-2006"
           ],
@@ -3419,10 +3530,14 @@
     {
       "id": "ulluco",
       "names": {
-        "common": "Ulluco",
-        "es": "Olluco",
+        "common": "Papalisa",
+        "es": "Papalisa",
+        "alternative_en": [
+          "ulluco"
+        ],
         "alternative": [
           "olluco",
+          "ulluco",
           "melloco"
         ]
       },
@@ -3511,7 +3626,7 @@
       "flags": [],
       "image": {
         "file": "assets/img/crops/ulluco.webp",
-        "alt": "Ulluco tubers from southern Peru",
+        "alt": "Papalisa tubers from southern Peru",
         "width": 720,
         "height": 478,
         "credit": {
@@ -3632,13 +3747,14 @@
     {
       "id": "arracacha",
       "names": {
-        "common": "Arracacha",
-        "es": "Arracacha",
+        "common": "Racacha",
+        "es": "Racacha",
         "alternative_en": [
+          "arracacha",
           "Peruvian parsnip"
         ],
         "alternative": [
-          "racacha"
+          "arracacha"
         ]
       },
       "taxon": {
@@ -3735,7 +3851,7 @@
       "flags": [],
       "image": {
         "file": "assets/img/crops/arracacha.webp",
-        "alt": "Arracacha roots in a supermarket crate",
+        "alt": "Racacha roots in a supermarket crate",
         "width": 720,
         "height": 406,
         "credit": {
@@ -4313,15 +4429,15 @@
     {
       "id": "walusa",
       "names": {
-        "common": "Yautia",
+        "common": "Walusa",
         "es": "Walusa",
         "alternative_en": [
+          "yautia",
           "tannia",
           "tannier",
           "new cocoyam"
         ],
         "alternative": [
-          "walusa",
           "uncucha",
           "malanga"
         ]
@@ -4444,13 +4560,12 @@
       "id": "beetroot",
       "names": {
         "common": "Beetroot",
-        "es": "Remolacha",
+        "es": "Betarraga",
         "alternative_en": [
           "beet"
         ],
         "alternative": [
-          "remolacha",
-          "betarraga"
+          "remolacha"
         ]
       },
       "taxon": {
@@ -6893,7 +7008,24 @@
           }
         }
       },
-      "notes": [],
+      "notes": [
+        {
+          "kind": "context",
+          "text": "Named among the foods eaten by households surveyed in Cochabamba and Colomi, Bolivia, in 2013–2014.",
+          "refs": [
+            "keleman-saxena-2023"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Collected in 2001 from an apparently cultivated shrub near the Unduavi River, Sud Yungas, La Paz, Bolivia (herbarium specimen).",
+          "refs": [
+            "nybg-724771"
+          ],
+          "checked": true
+        }
+      ],
       "flags": [],
       "image": {
         "file": "assets/img/crops/tree-tomato.webp",
@@ -7199,7 +7331,16 @@
           }
         }
       },
-      "notes": [],
+      "notes": [
+        {
+          "kind": "context",
+          "text": "Named among the foods eaten by households surveyed in Cochabamba and Colomi, Bolivia, in 2013–2014.",
+          "refs": [
+            "keleman-saxena-2023"
+          ],
+          "checked": true
+        }
+      ],
       "flags": [],
       "image": {
         "file": "assets/img/crops/tumbo.webp",
@@ -7970,9 +8111,41 @@
         "condition": "fresh"
       },
       "composition": {
-        "status": "pending",
-        "note": "No composition record for this species could be accessed.",
-        "values": {}
+        "source": "pimentel-2012",
+        "source_record": "Achachairu pulp, fruit from Moreno, Pernambuco, Brazil, as quoted by Virgolin et al. (2017); the thesis itself could not be opened",
+        "match": "direct",
+        "values": {
+          "energy": {
+            "value": 78.69,
+            "verification": "corroborated"
+          },
+          "water": {
+            "value": 78.95,
+            "verification": "corroborated"
+          },
+          "protein": {
+            "value": 0.48,
+            "verification": "corroborated"
+          },
+          "fat": {
+            "value": 0.21,
+            "verification": "corroborated"
+          },
+          "carbohydrate_total": {
+            "value": 20.12,
+            "verification": "corroborated",
+            "note": "Calculated by difference (100 − water − protein − fat − ash) from the quoted values; not quoted itself."
+          },
+          "ash": {
+            "value": 0.24,
+            "verification": "corroborated"
+          },
+          "vitamin_c": {
+            "value": 0.9,
+            "verification": "corroborated",
+            "note": "Virgolin et al. (2017) report more: 5.60 mg."
+          }
+        }
       },
       "notes": [
         {
@@ -7980,6 +8153,14 @@
           "text": "Described as a Bolivian fruit species; usually only the pulp is eaten, and the seed and peel are little used.",
           "refs": [
             "ikeda-2022"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Analyses of fruit grown in Brazil differ: water in the pulp ranges from 79 to 87 g/100 g, and one study reports far more protein (3.23 g/100 g) than the value shown here.",
+          "refs": [
+            "virgolin-2017"
           ],
           "checked": true
         }
@@ -9314,7 +9495,16 @@
           }
         }
       },
-      "notes": [],
+      "notes": [
+        {
+          "kind": "context",
+          "text": "Named among the foods eaten by households surveyed in Cochabamba and Colomi, Bolivia, in 2013–2014.",
+          "refs": [
+            "keleman-saxena-2023"
+          ],
+          "checked": true
+        }
+      ],
       "flags": [],
       "image": {
         "file": "assets/img/crops/pacay.webp",
@@ -12294,10 +12484,13 @@
     {
       "id": "rocoto",
       "names": {
-        "common": "Rocoto",
-        "es": "Rocoto",
+        "common": "Locoto",
+        "es": "Locoto",
+        "alternative_en": [
+          "rocoto"
+        ],
         "alternative": [
-          "locoto"
+          "rocoto"
         ]
       },
       "taxon": {
@@ -12376,7 +12569,7 @@
       "flags": [],
       "image": {
         "file": "assets/img/crops/rocoto.webp",
-        "alt": "Red rocoto peppers, whole and cut open to show the black seeds",
+        "alt": "Red locoto peppers, whole and cut open to show the black seeds",
         "width": 720,
         "height": 633,
         "credit": {
@@ -12483,7 +12676,16 @@
           }
         }
       },
-      "notes": [],
+      "notes": [
+        {
+          "kind": "context",
+          "text": "Named among the foods eaten by households surveyed in Cochabamba and Colomi, Bolivia, in 2013–2014.",
+          "refs": [
+            "keleman-saxena-2023"
+          ],
+          "checked": true
+        }
+      ],
       "flags": [],
       "image": {
         "file": "assets/img/crops/bell-pepper.webp",
@@ -12502,12 +12704,14 @@
     {
       "id": "caigua",
       "names": {
-        "common": "Caigua",
-        "es": "Caigua",
+        "common": "Achojcha",
+        "es": "Achojcha",
         "alternative_en": [
+          "caigua",
           "achocha"
         ],
         "alternative": [
+          "caigua",
           "achocha",
           "caihua"
         ]
@@ -12584,11 +12788,20 @@
           }
         }
       },
-      "notes": [],
+      "notes": [
+        {
+          "kind": "context",
+          "text": "Named among the foods eaten by households surveyed in Cochabamba and Colomi, Bolivia, in 2013–2014.",
+          "refs": [
+            "keleman-saxena-2023"
+          ],
+          "checked": true
+        }
+      ],
       "flags": [],
       "image": {
         "file": "assets/img/crops/caigua.webp",
-        "alt": "Pale-green caigua fruits with soft spines on the vine",
+        "alt": "Pale-green achojcha fruits with soft spines on the vine",
         "width": 720,
         "height": 540,
         "credit": {
@@ -13059,6 +13272,14 @@
           "text": "Native to Mesoamerica; today it is grown in temperate zones from Mexico to South America.",
           "refs": [
             "moreno-quiroga-2023"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Named among the foods eaten by households surveyed in Cochabamba and Colomi, Bolivia, in 2013–2014.",
+          "refs": [
+            "keleman-saxena-2023"
           ],
           "checked": true
         }
@@ -14645,7 +14866,16 @@
           }
         }
       },
-      "notes": [],
+      "notes": [
+        {
+          "kind": "context",
+          "text": "One of the main open-field vegetables of smallholders surveyed in the Altiplano of La Paz, Bolivia (conference abstract).",
+          "refs": [
+            "kuonen-2018"
+          ],
+          "checked": true
+        }
+      ],
       "flags": [],
       "image": {
         "file": "assets/img/crops/broccoli.webp",
