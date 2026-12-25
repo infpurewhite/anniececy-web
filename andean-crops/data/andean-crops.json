@@ -2,7 +2,7 @@
   "$schema": "./andean-crops.schema.json",
   "metadata": {
     "title": "Andean crops nutrient composition dataset",
-    "version": "0.40.0",
+    "version": "0.41.0",
     "date": "2026-12-25",
     "description": "Proximate composition, energy, selected minerals and vitamins (vitamin A, thiamine, riboflavin, niacin and vitamin C) of Andean crops and of Amazonian foods eaten in Bolivia, with per-value provenance and verification status.",
     "basis": "All values are per 100 g edible portion of the food in the state described for each crop (for example dry seed, dried hypocotyl, fresh tuber or fresh fruit). Values are not comparable across these states without conversion.",
@@ -2114,6 +2114,36 @@
       "pages": "7–14",
       "doi": "10.53287/akmo9760po36m",
       "record_check": "crossref"
+    },
+    {
+      "id": "churqui-2014",
+      "type": "article",
+      "authors": [
+        {
+          "family": "Churqui Fuentes",
+          "given": "M."
+        },
+        {
+          "family": "Lozano Ajata",
+          "given": "R."
+        },
+        {
+          "family": "Serrano",
+          "given": "M."
+        },
+        {
+          "family": "Céspedes Llave",
+          "given": "A.A."
+        }
+      ],
+      "year": 2014,
+      "title": "Evaluación de la agrobiodiversidad en los agroecosistemas del PN-ANMI Serranía del Iñao (Bolivia, Chuquisaca)",
+      "container": "Acta Nova",
+      "volume": "6",
+      "issue": "3",
+      "pages": "165–193",
+      "url": "https://www.scielo.org.bo/scielo.php?script=sci_arttext&pid=S1683-07892014000100002",
+      "record_check": "indexed-record"
     }
   ],
   "crops": [
@@ -11714,6 +11744,130 @@
       }
     },
     {
+      "id": "loquat",
+      "names": {
+        "common": "Loquat",
+        "es": "Níspero",
+        "alternative": [
+          "níspero japonés"
+        ]
+      },
+      "taxon": {
+        "genus": "Eriobotrya",
+        "species": "japonica",
+        "authority": "(Thunb.) Lindl.",
+        "family": "Rosaceae",
+        "note": "An Asian crop introduced to South America after 1492; included at the maintainer's request as an important crop of the Bolivian Yungas and inter-Andean valleys (scope decision of version 0.14.0)."
+      },
+      "crop_group": "fruit",
+      "region": "andes",
+      "edible_part": "fruit",
+      "food": {
+        "description": "Fruit, raw",
+        "condition": "fresh",
+        "note": "The source gives no analytical data points for fat, ash, fibre, thiamine, riboflavin, niacin and vitamin C."
+      },
+      "composition": {
+        "source": "usda-sr-legacy-2018",
+        "source_record": "FDC ID 169908 (SR Legacy NDB 09174), 'Loquats, raw'",
+        "match": "direct",
+        "values": {
+          "energy": {
+            "value": 47,
+            "verification": "verified"
+          },
+          "water": {
+            "value": 86.73,
+            "verification": "verified"
+          },
+          "protein": {
+            "value": 0.43,
+            "verification": "verified"
+          },
+          "fat": {
+            "value": 0.2,
+            "verification": "verified"
+          },
+          "carbohydrate_total": {
+            "value": 12.14,
+            "verification": "verified"
+          },
+          "fibre": {
+            "value": 1.7,
+            "verification": "verified"
+          },
+          "ash": {
+            "value": 0.5,
+            "verification": "verified"
+          },
+          "calcium": {
+            "value": 16,
+            "verification": "verified"
+          },
+          "iron": {
+            "value": 0.28,
+            "verification": "verified"
+          },
+          "zinc": {
+            "value": 0.05,
+            "verification": "verified"
+          },
+          "vitamin_a_rae": {
+            "value": 76,
+            "verification": "verified"
+          },
+          "thiamine": {
+            "value": 0.019,
+            "verification": "verified"
+          },
+          "riboflavin": {
+            "value": 0.024,
+            "verification": "verified"
+          },
+          "niacin": {
+            "value": 0.18,
+            "verification": "verified"
+          },
+          "vitamin_c": {
+            "value": 1,
+            "verification": "verified"
+          }
+        }
+      },
+      "notes": [
+        {
+          "kind": "context",
+          "text": "Grown in one of six farming communities surveyed in the Serranía del Iñao, Chuquisaca (source, p. 191). The source uses the older name Mespilus japonica.",
+          "refs": [
+            "churqui-2014"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Grown on 102.5 ha in Bolivia in 2012–2013, according to the agricultural census (p. 48).",
+          "refs": [
+            "ine-2015-censo"
+          ],
+          "checked": true
+        }
+      ],
+      "flags": [],
+      "image": {
+        "file": "assets/img/crops/loquat.webp",
+        "alt": "Whole loquat and one cut open to show the seeds",
+        "width": 720,
+        "height": 480,
+        "credit": {
+          "title": "File:Loquat - whole and cross section.jpg",
+          "author": "Ivar Leidus",
+          "licence": "CC BY-SA 4.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Loquat_-_whole_and_cross_section.jpg",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      }
+    },
+    {
       "id": "pomegranate",
       "names": {
         "common": "Pomegranate",
@@ -14995,6 +15149,132 @@
       }
     },
     {
+      "id": "turnip",
+      "names": {
+        "common": "Turnip",
+        "es": "Nabo",
+        "alternative": [
+          "nabo"
+        ]
+      },
+      "taxon": {
+        "genus": "Brassica",
+        "species": "rapa",
+        "authority": "L.",
+        "infraspecific": "subsp. rapa",
+        "family": "Brassicaceae",
+        "note": "An Old World crop introduced to the Andes after 1492; included at the maintainer's request as an important crop of the Bolivian Yungas and inter-Andean valleys (scope decision of version 0.14.0)."
+      },
+      "crop_group": "vegetable",
+      "region": "andes",
+      "edible_part": "root",
+      "food": {
+        "description": "Root, raw",
+        "condition": "fresh",
+        "note": "The source gives no analytical data points for fibre, ash, zinc and vitamin A."
+      },
+      "composition": {
+        "source": "usda-sr-legacy-2018",
+        "source_record": "FDC ID 170465 (SR Legacy NDB 11564), 'Turnips, raw'",
+        "match": "direct",
+        "values": {
+          "energy": {
+            "value": 28,
+            "verification": "verified"
+          },
+          "water": {
+            "value": 91.87,
+            "verification": "verified"
+          },
+          "protein": {
+            "value": 0.9,
+            "verification": "verified"
+          },
+          "fat": {
+            "value": 0.1,
+            "verification": "verified"
+          },
+          "carbohydrate_total": {
+            "value": 6.43,
+            "verification": "verified"
+          },
+          "fibre": {
+            "value": 1.8,
+            "verification": "verified"
+          },
+          "ash": {
+            "value": 0.7,
+            "verification": "verified"
+          },
+          "calcium": {
+            "value": 30,
+            "verification": "verified"
+          },
+          "iron": {
+            "value": 0.3,
+            "verification": "verified"
+          },
+          "zinc": {
+            "value": 0.27,
+            "verification": "verified"
+          },
+          "vitamin_a_rae": {
+            "value": 0,
+            "verification": "verified",
+            "note": "Recorded as zero by the source without analytical data points."
+          },
+          "thiamine": {
+            "value": 0.04,
+            "verification": "verified"
+          },
+          "riboflavin": {
+            "value": 0.03,
+            "verification": "verified"
+          },
+          "niacin": {
+            "value": 0.4,
+            "verification": "verified"
+          },
+          "vitamin_c": {
+            "value": 21,
+            "verification": "verified"
+          }
+        }
+      },
+      "notes": [
+        {
+          "kind": "context",
+          "text": "Grown in one of six farming communities surveyed in the Serranía del Iñao, Chuquisaca (source, p. 188).",
+          "refs": [
+            "churqui-2014"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Grown on 195.3 ha in Bolivia in 2012–2013, according to the agricultural census (p. 50).",
+          "refs": [
+            "ine-2015-censo"
+          ],
+          "checked": true
+        }
+      ],
+      "flags": [],
+      "image": {
+        "file": "assets/img/crops/turnip.webp",
+        "alt": "Purple and white turnips with their stalks",
+        "width": 720,
+        "height": 479,
+        "credit": {
+          "title": "File:Turnip 2622027.jpg",
+          "author": "thebittenword.com",
+          "licence": "CC BY 2.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Turnip_2622027.jpg",
+          "licence_url": "https://creativecommons.org/licenses/by/2.0/"
+        }
+      }
+    },
+    {
       "id": "lettuce",
       "names": {
         "common": "Lettuce",
@@ -16747,6 +17027,122 @@
       }
     },
     {
+      "id": "rosemary",
+      "names": {
+        "common": "Rosemary",
+        "es": "Romero",
+        "alternative": [
+          "romero"
+        ]
+      },
+      "taxon": {
+        "genus": "Salvia",
+        "species": "rosmarinus",
+        "authority": "Spenn.",
+        "family": "Lamiaceae",
+        "note": "An Old World crop introduced to the Andes after 1492; included at the maintainer's request as an important crop of the Bolivian Yungas and inter-Andean valleys (scope decision of version 0.14.0). Also named Rosmarinus officinalis."
+      },
+      "crop_group": "vegetable",
+      "region": "andes",
+      "edible_part": "leaf",
+      "food": {
+        "description": "Leaves, raw",
+        "condition": "fresh",
+        "note": "Used in small amounts as a spice. The source gives no analytical data points for vitamin C."
+      },
+      "composition": {
+        "source": "usda-sr-legacy-2018",
+        "source_record": "FDC ID 173473 (SR Legacy NDB 02063), 'Rosemary, fresh'",
+        "match": "direct",
+        "values": {
+          "energy": {
+            "value": 131,
+            "verification": "verified"
+          },
+          "water": {
+            "value": 67.77,
+            "verification": "verified"
+          },
+          "protein": {
+            "value": 3.31,
+            "verification": "verified"
+          },
+          "fat": {
+            "value": 5.86,
+            "verification": "verified"
+          },
+          "carbohydrate_total": {
+            "value": 20.7,
+            "verification": "verified"
+          },
+          "fibre": {
+            "value": 14.1,
+            "verification": "verified"
+          },
+          "ash": {
+            "value": 2.35,
+            "verification": "verified"
+          },
+          "calcium": {
+            "value": 317,
+            "verification": "verified"
+          },
+          "iron": {
+            "value": 6.65,
+            "verification": "verified"
+          },
+          "zinc": {
+            "value": 0.93,
+            "verification": "verified"
+          },
+          "vitamin_a_rae": {
+            "value": 146,
+            "verification": "verified"
+          },
+          "thiamine": {
+            "value": 0.036,
+            "verification": "verified"
+          },
+          "riboflavin": {
+            "value": 0.152,
+            "verification": "verified"
+          },
+          "niacin": {
+            "value": 0.912,
+            "verification": "verified"
+          },
+          "vitamin_c": {
+            "value": 21.8,
+            "verification": "verified"
+          }
+        }
+      },
+      "notes": [
+        {
+          "kind": "context",
+          "text": "Recorded as a cultivated plant in the Apa-Apa mountains of Sud Yungas, La Paz (source, p. 132).",
+          "refs": [
+            "beck-2024"
+          ],
+          "checked": true
+        }
+      ],
+      "flags": [],
+      "image": {
+        "file": "assets/img/crops/rosemary.webp",
+        "alt": "Leafy rosemary stems on the plant",
+        "width": 720,
+        "height": 495,
+        "credit": {
+          "title": "File:Rosemary, Salvia rosmarinus.jpg",
+          "author": "Ultimateplantman",
+          "licence": "CC BY-SA 4.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Rosemary,_Salvia_rosmarinus.jpg",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      }
+    },
+    {
       "id": "anise",
       "names": {
         "common": "Anise",
@@ -16866,6 +17262,131 @@
       }
     },
     {
+      "id": "cumin",
+      "names": {
+        "common": "Cumin",
+        "es": "Comino",
+        "alternative": [
+          "comino"
+        ]
+      },
+      "taxon": {
+        "genus": "Cuminum",
+        "species": "cyminum",
+        "authority": "L.",
+        "family": "Apiaceae",
+        "note": "An Old World crop introduced to the Andes after 1492; included at the maintainer's request as an important crop of the Bolivian Yungas and inter-Andean valleys (scope decision of version 0.14.0)."
+      },
+      "crop_group": "vegetable",
+      "region": "andes",
+      "edible_part": "seed",
+      "food": {
+        "description": "Seed, dried",
+        "condition": "dried",
+        "note": "Used in small amounts as a spice. The source gives no analytical data points for fibre."
+      },
+      "composition": {
+        "source": "usda-sr-legacy-2018",
+        "source_record": "FDC ID 170923 (SR Legacy NDB 02014), 'Spices, cumin seed'",
+        "match": "direct",
+        "values": {
+          "energy": {
+            "value": 375,
+            "verification": "verified"
+          },
+          "water": {
+            "value": 8.06,
+            "verification": "verified"
+          },
+          "protein": {
+            "value": 17.81,
+            "verification": "verified"
+          },
+          "fat": {
+            "value": 22.27,
+            "verification": "verified"
+          },
+          "carbohydrate_total": {
+            "value": 44.24,
+            "verification": "verified"
+          },
+          "fibre": {
+            "value": 10.5,
+            "verification": "verified"
+          },
+          "ash": {
+            "value": 7.62,
+            "verification": "verified"
+          },
+          "calcium": {
+            "value": 931,
+            "verification": "verified"
+          },
+          "iron": {
+            "value": 66.36,
+            "verification": "verified",
+            "note": "The Peruvian tables print 1.20 mg (L 7); their other values match this record."
+          },
+          "zinc": {
+            "value": 4.8,
+            "verification": "verified"
+          },
+          "vitamin_a_rae": {
+            "value": 64,
+            "verification": "verified"
+          },
+          "thiamine": {
+            "value": 0.628,
+            "verification": "verified"
+          },
+          "riboflavin": {
+            "value": 0.327,
+            "verification": "verified"
+          },
+          "niacin": {
+            "value": 4.579,
+            "verification": "verified"
+          },
+          "vitamin_c": {
+            "value": 7.7,
+            "verification": "verified"
+          }
+        }
+      },
+      "notes": [
+        {
+          "kind": "context",
+          "text": "Grown in one of six farming communities surveyed in the Serranía del Iñao, Chuquisaca (source, p. 187).",
+          "refs": [
+            "churqui-2014"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Grown on 34.3 ha in Bolivia in 2012–2013, according to the agricultural census (p. 47).",
+          "refs": [
+            "ine-2015-censo"
+          ],
+          "checked": true
+        }
+      ],
+      "flags": [],
+      "image": {
+        "file": "assets/img/crops/cumin.webp",
+        "alt": "Dried cumin seeds on cinnamon sticks",
+        "width": 720,
+        "height": 478,
+        "credit": {
+          "title": "File:Cuminum seeds.jpg",
+          "author": "Retro Lenses",
+          "licence": "CC BY 4.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Cuminum_seeds.jpg",
+          "licence_url": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      }
+    },
+    {
       "id": "peppermint",
       "names": {
         "common": "Peppermint",
@@ -16980,6 +17501,122 @@
           "author": "Simon Eugster",
           "licence": "CC BY-SA 3.0",
           "source_url": "https://commons.wikimedia.org/wiki/File:Mentha_piperita_-_Pfefferminze.jpg",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+        }
+      }
+    },
+    {
+      "id": "spearmint",
+      "names": {
+        "common": "Spearmint",
+        "es": "Hierbabuena",
+        "alternative": [
+          "hierba buena"
+        ]
+      },
+      "taxon": {
+        "genus": "Mentha",
+        "species": "spicata",
+        "authority": "L.",
+        "family": "Lamiaceae",
+        "note": "An Old World crop introduced to the Andes after 1492; included at the maintainer's request as an important crop of the Bolivian Yungas and inter-Andean valleys (scope decision of version 0.14.0)."
+      },
+      "crop_group": "vegetable",
+      "region": "andes",
+      "edible_part": "leaf",
+      "food": {
+        "description": "Leaves, raw",
+        "condition": "fresh"
+      },
+      "composition": {
+        "source": "usda-sr-legacy-2018",
+        "source_record": "FDC ID 173475 (SR Legacy NDB 02065), 'Spearmint, fresh'",
+        "match": "direct",
+        "values": {
+          "energy": {
+            "value": 44,
+            "verification": "verified"
+          },
+          "water": {
+            "value": 85.55,
+            "verification": "verified"
+          },
+          "protein": {
+            "value": 3.29,
+            "verification": "verified"
+          },
+          "fat": {
+            "value": 0.73,
+            "verification": "verified"
+          },
+          "carbohydrate_total": {
+            "value": 8.41,
+            "verification": "verified"
+          },
+          "fibre": {
+            "value": 6.8,
+            "verification": "verified"
+          },
+          "ash": {
+            "value": 2.03,
+            "verification": "verified"
+          },
+          "calcium": {
+            "value": 199,
+            "verification": "verified"
+          },
+          "iron": {
+            "value": 11.87,
+            "verification": "verified"
+          },
+          "zinc": {
+            "value": 1.09,
+            "verification": "verified"
+          },
+          "vitamin_a_rae": {
+            "value": 203,
+            "verification": "verified"
+          },
+          "thiamine": {
+            "value": 0.078,
+            "verification": "verified"
+          },
+          "riboflavin": {
+            "value": 0.175,
+            "verification": "verified"
+          },
+          "niacin": {
+            "value": 0.948,
+            "verification": "verified"
+          },
+          "vitamin_c": {
+            "value": 13.3,
+            "verification": "verified"
+          }
+        }
+      },
+      "notes": [
+        {
+          "kind": "context",
+          "text": "Grown in four of six farming communities surveyed in the Serranía del Iñao, Chuquisaca (source, p. 190). Another study in Chuquisaca uses the name hierba buena for peppermint.",
+          "refs": [
+            "churqui-2014",
+            "quiroga-2012"
+          ],
+          "checked": true
+        }
+      ],
+      "flags": [],
+      "image": {
+        "file": "assets/img/crops/spearmint.webp",
+        "alt": "Fresh spearmint leaves",
+        "width": 720,
+        "height": 540,
+        "credit": {
+          "title": "File:FreshMint.jpg",
+          "author": "Jonathunder",
+          "licence": "CC BY-SA 3.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:FreshMint.jpg",
           "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/"
         }
       }
@@ -17199,6 +17836,14 @@
           "text": "Grown with cacao in a 15-year agroforestry trial in Bolivia, which describes it as a high-value crop.",
           "refs": [
             "ruegg-2025"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Recorded as a cultivated plant in the Apa-Apa mountains of Sud Yungas, La Paz (source, p. 148).",
+          "refs": [
+            "beck-2024"
           ],
           "checked": true
         }
