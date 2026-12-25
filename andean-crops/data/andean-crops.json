@@ -2,7 +2,7 @@
   "$schema": "./andean-crops.schema.json",
   "metadata": {
     "title": "Andean crops nutrient composition dataset",
-    "version": "0.43.0",
+    "version": "0.46.0",
     "date": "2026-12-25",
     "description": "Proximate composition, energy, selected minerals and vitamins (vitamin A, thiamine, riboflavin, niacin and vitamin C) of Andean crops and of Amazonian foods eaten in Bolivia, with per-value provenance and verification status.",
     "basis": "All values are per 100 g edible portion of the food in the state described for each crop (for example dry seed, dried hypocotyl, fresh tuber or fresh fruit). Values are not comparable across these states without conversion.",
@@ -1919,6 +1919,22 @@
       "language": "es"
     },
     {
+      "id": "ine-2025-superficie",
+      "type": "database",
+      "authors": [
+        {
+          "literal": "Instituto Nacional de Estadística"
+        }
+      ],
+      "year": 2025,
+      "title": "Bolivia: superficie cultivada, por año agrícola, según cultivo, 1984–2025",
+      "publisher": "Instituto Nacional de Estadística",
+      "url": "https://www.ine.gob.bo/index.php/estadisticas-economicas/agropecuaria/agricultura-cuadros-estadisticos/",
+      "record_check": "indexed-record",
+      "language": "es",
+      "place": "La Paz"
+    },
+    {
       "id": "bolivia-2009-rfaa",
       "type": "report",
       "authors": [
@@ -2189,6 +2205,44 @@
       "issue": "2",
       "pages": "57–82",
       "url": "https://www.scielo.org.bo/pdf/reb/v57n2/2075-5023-reb-57-02-57.pdf",
+      "record_check": "indexed-record"
+    },
+    {
+      "id": "huaycho-2016",
+      "type": "article",
+      "authors": [
+        {
+          "family": "Huaycho",
+          "given": "H."
+        },
+        {
+          "family": "Aruquipa",
+          "given": "R."
+        },
+        {
+          "family": "Mercado",
+          "given": "G."
+        },
+        {
+          "family": "Trigo",
+          "given": "R."
+        },
+        {
+          "family": "Bosque",
+          "given": "H."
+        },
+        {
+          "family": "Condori",
+          "given": "J."
+        }
+      ],
+      "year": 2016,
+      "title": "Conocimientos tradicionales en yacón o aricoma (Smallanthus sonchifolius) en comunidades de Mocomoco, Coroico e Irupana de La Paz",
+      "container": "RIIARn",
+      "volume": "3",
+      "issue": "2",
+      "pages": "152–165",
+      "url": "https://www.scielo.org.bo/pdf/riiarn/v3n2/v3n2_a05.pdf",
       "record_check": "indexed-record"
     }
   ],
@@ -2707,6 +2761,14 @@
             "villarroel-2021"
           ],
           "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Grown on 1,263.2 ha in Bolivia in 2012–2013, according to the agricultural census (p. 50).",
+          "refs": [
+            "ine-2015-censo"
+          ],
+          "checked": true
         }
       ],
       "flags": [],
@@ -3078,6 +3140,131 @@
           "author": "Sanjay Acharya",
           "licence": "CC BY-SA 4.0",
           "source_url": "https://commons.wikimedia.org/wiki/File:Barley_Seeds_with_Husk.jpg",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      }
+    },
+    {
+      "id": "rye",
+      "names": {
+        "common": "Rye",
+        "es": "Centeno",
+        "alternative": [
+          "centeno"
+        ]
+      },
+      "taxon": {
+        "genus": "Secale",
+        "species": "cereale",
+        "authority": "L.",
+        "family": "Poaceae",
+        "note": "An Old World crop introduced to the Andes after 1492; included as a crop grown mainly in the department of Potosí (scope decision of version 0.14.0)."
+      },
+      "crop_group": "cereal",
+      "region": "andes",
+      "edible_part": "seed",
+      "food": {
+        "description": "Whole grain, uncooked",
+        "condition": "dry",
+        "note": "The source gives no analytical data points for thiamine, riboflavin, niacin and vitamin A."
+      },
+      "composition": {
+        "source": "usda-sr-legacy-2018",
+        "source_record": "FDC ID 168884 (SR Legacy NDB 20062), 'Rye grain'",
+        "match": "direct",
+        "values": {
+          "energy": {
+            "value": 338,
+            "verification": "verified"
+          },
+          "water": {
+            "value": 10.6,
+            "verification": "verified"
+          },
+          "protein": {
+            "value": 10.34,
+            "verification": "verified"
+          },
+          "fat": {
+            "value": 1.63,
+            "verification": "verified"
+          },
+          "carbohydrate_total": {
+            "value": 75.86,
+            "verification": "verified"
+          },
+          "fibre": {
+            "value": 15.1,
+            "verification": "verified"
+          },
+          "ash": {
+            "value": 1.57,
+            "verification": "verified"
+          },
+          "calcium": {
+            "value": 24,
+            "verification": "verified"
+          },
+          "iron": {
+            "value": 2.63,
+            "verification": "verified"
+          },
+          "zinc": {
+            "value": 2.65,
+            "verification": "verified"
+          },
+          "vitamin_a_rae": {
+            "value": 1,
+            "verification": "verified"
+          },
+          "thiamine": {
+            "value": 0.316,
+            "verification": "verified"
+          },
+          "riboflavin": {
+            "value": 0.251,
+            "verification": "verified"
+          },
+          "niacin": {
+            "value": 4.27,
+            "verification": "verified"
+          },
+          "vitamin_c": {
+            "value": 0,
+            "verification": "verified",
+            "note": "Reported as zero by the source: not present, or below the detection limit."
+          }
+        }
+      },
+      "notes": [
+        {
+          "kind": "context",
+          "text": "Grown on 357.4 ha in Bolivia in 2024–2025, of which 348.7 ha in Potosí, according to preliminary official statistics.",
+          "refs": [
+            "ine-2025-superficie"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Grown on 389.0 ha in Bolivia in 2012–2013, according to the agricultural census (p. 47).",
+          "refs": [
+            "ine-2015-censo"
+          ],
+          "checked": true
+        }
+      ],
+      "flags": [],
+      "image": {
+        "file": "assets/img/crops/rye.webp",
+        "alt": "Ripe ears of rye on the plant",
+        "width": 720,
+        "height": 774,
+        "credit": {
+          "title": "File:Rogge (Secale cereale). Locatie De Kruidhof.JPG",
+          "author": "Dominicus Johannes Bergsma",
+          "licence": "CC BY-SA 4.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Rogge_(Secale_cereale)._Locatie_De_Kruidhof.JPG",
           "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/"
         }
       }
@@ -3565,6 +3752,14 @@
             "cocarico-2026"
           ],
           "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Grown on 118.3 ha in Bolivia in 2012–2013, according to the agricultural census (p. 52).",
+          "refs": [
+            "ine-2015-censo"
+          ],
+          "checked": true
         }
       ],
       "flags": [],
@@ -3942,7 +4137,8 @@
         "common": "Yacón",
         "es": "Yacón",
         "alternative": [
-          "yacon"
+          "yacon",
+          "aricoma"
         ]
       },
       "taxon": {
@@ -4023,6 +4219,22 @@
           "text": "Listed among the crops of which Bolivia is a centre of origin or diversity; the article cites a secondary source.",
           "refs": [
             "alem-2022"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Grown on a small scale, mainly for home use, in Mocomoco, Coroico and Irupana (La Paz), where it is also called aricoma and eaten raw as a fruit; its cultivation is declining (source, p. 152).",
+          "refs": [
+            "huaycho-2016"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Grown on 37.3 ha in Bolivia in 2012–2013, according to the agricultural census, which calls it aricoma (p. 52).",
+          "refs": [
+            "ine-2015-censo"
           ],
           "checked": true
         }
@@ -4144,6 +4356,14 @@
             "cocarico-2026"
           ],
           "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Among the crops sown at San Juan de la Miel, Coroico, in the Yungas of La Paz (source, p. 161).",
+          "refs": [
+            "huaycho-2016"
+          ],
+          "checked": true
         }
       ],
       "flags": [],
@@ -4242,6 +4462,22 @@
           "text": "Listed among the crops of which Bolivia is a centre of origin or diversity; the article cites a secondary source.",
           "refs": [
             "alem-2022"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Planted together with maize, yacón and other roots in the valleys and Yungas of La Paz (source, p. 152).",
+          "refs": [
+            "huaycho-2016"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Grown on 1.7 ha in Bolivia in 2012–2013, according to the agricultural census (p. 52).",
+          "refs": [
+            "ine-2015-censo"
           ],
           "checked": true
         }
@@ -4974,7 +5210,24 @@
           }
         }
       },
-      "notes": [],
+      "notes": [
+        {
+          "kind": "context",
+          "text": "Grown in all six farming communities surveyed in the Serranía del Iñao, Chuquisaca (source, p. 187).",
+          "refs": [
+            "churqui-2014"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Grown on 432.7 ha in Bolivia in 2012–2013, according to the agricultural census (p. 50).",
+          "refs": [
+            "ine-2015-censo"
+          ],
+          "checked": true
+        }
+      ],
       "flags": [],
       "image": {
         "file": "assets/img/crops/beetroot.webp",
@@ -5660,7 +5913,24 @@
           }
         }
       },
-      "notes": [],
+      "notes": [
+        {
+          "kind": "context",
+          "text": "Grown in three of six farming communities surveyed in the Serranía del Iñao, Chuquisaca (source, p. 189).",
+          "refs": [
+            "churqui-2014"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Grown on 15,692.5 ha in Bolivia in 2012–2013, according to the agricultural census (p. 49).",
+          "refs": [
+            "ine-2015-censo"
+          ],
+          "checked": true
+        }
+      ],
       "flags": [],
       "image": {
         "file": "assets/img/crops/pea.webp",
@@ -11458,7 +11728,24 @@
           }
         }
       },
-      "notes": [],
+      "notes": [
+        {
+          "kind": "context",
+          "text": "Grown in three of six farming communities surveyed in the Serranía del Iñao, Chuquisaca (source, p. 193).",
+          "refs": [
+            "churqui-2014"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Grown on 2,935.9 ha in Bolivia in 2012–2013, according to the agricultural census (p. 48).",
+          "refs": [
+            "ine-2015-censo"
+          ],
+          "checked": true
+        }
+      ],
       "flags": [],
       "image": {
         "file": "assets/img/crops/grape.webp",
@@ -11684,7 +11971,24 @@
           }
         }
       },
-      "notes": [],
+      "notes": [
+        {
+          "kind": "context",
+          "text": "Grown in four of six farming communities surveyed in the Serranía del Iñao, Chuquisaca (source, p. 190).",
+          "refs": [
+            "churqui-2014"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Grown on 122.2 ha in Bolivia in 2012–2013, according to the agricultural census (p. 48).",
+          "refs": [
+            "ine-2015-censo"
+          ],
+          "checked": true
+        }
+      ],
       "flags": [],
       "image": {
         "file": "assets/img/crops/fig.webp",
@@ -11790,7 +12094,24 @@
           }
         }
       },
-      "notes": [],
+      "notes": [
+        {
+          "kind": "context",
+          "text": "Grown on 41.0 ha in Bolivia in 2024–2025, mostly in Tarija and Chuquisaca, according to preliminary official statistics.",
+          "refs": [
+            "ine-2025-superficie"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Grown on 22.9 ha in Bolivia in 2012–2013, according to the agricultural census (p. 49).",
+          "refs": [
+            "ine-2015-censo"
+          ],
+          "checked": true
+        }
+      ],
       "flags": [],
       "image": {
         "file": "assets/img/crops/quince.webp",
@@ -16005,7 +16326,16 @@
           }
         }
       },
-      "notes": [],
+      "notes": [
+        {
+          "kind": "context",
+          "text": "Grown in five of six farming communities surveyed in the Serranía del Iñao, Chuquisaca (source, p. 187).",
+          "refs": [
+            "churqui-2014"
+          ],
+          "checked": true
+        }
+      ],
       "flags": [],
       "image": {
         "file": "assets/img/crops/cabbage.webp",
@@ -16238,7 +16568,24 @@
           }
         }
       },
-      "notes": [],
+      "notes": [
+        {
+          "kind": "context",
+          "text": "Grown in three of six farming communities surveyed in the Serranía del Iñao, Chuquisaca (source, p. 187).",
+          "refs": [
+            "churqui-2014"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Grown on 94.0 ha in Bolivia in 2012–2013, according to the agricultural census (p. 50).",
+          "refs": [
+            "ine-2015-censo"
+          ],
+          "checked": true
+        }
+      ],
       "flags": [],
       "image": {
         "file": "assets/img/crops/cauliflower.webp",

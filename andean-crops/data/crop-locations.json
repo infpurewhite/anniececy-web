@@ -297,6 +297,8 @@
     {"id": "mecapaca", "kind": "place", "names": {"en": "Cahuayuma, Mecapaca (La Paz)", "es": "Cahuayuma, Mecapaca (La Paz)"}, "centre": [-68.04, -16.71], "position": "source"},
     {"id": "inao", "kind": "place", "names": {"en": "Serranía del Iñao (Chuquisaca)", "es": "Serranía del Iñao (Chuquisaca)"}, "centre": [-63.99, -19.37], "position": "approximate"},
     {"id": "lomerio", "kind": "place", "names": {"en": "Lomerío (Santa Cruz)", "es": "Lomerío (Santa Cruz)"}, "centre": [-61.85, -16.75], "position": "approximate"},
+    {"id": "mocomoco", "kind": "place", "names": {"en": "Mocomoco (La Paz)", "es": "Mocomoco (La Paz)"}, "centre": [-69.00, -15.52], "position": "source"},
+    {"id": "irupana", "kind": "place", "names": {"en": "Irupana (Yungas, La Paz)", "es": "Irupana (Yungas, La Paz)"}, "centre": [-67.39, -16.48], "position": "source"},
     {"id": "bolivia", "kind": "country", "names": {"en": "Bolivia (department not stated)", "es": "Bolivia (sin departamento indicado)"}}
   ],
   "occurrences": [
@@ -321,6 +323,17 @@
     { "crop": "pomegranate", "location": "bolivia", "evidence": "grown", "source": "ine-2015-censo", "page": 49 },
     { "crop": "granadilla", "location": "bolivia", "evidence": "grown", "source": "ine-2015-censo", "page": 49 },
     { "crop": "melon", "location": "bolivia", "evidence": "grown", "source": "ine-2015-censo", "page": 50 },
+    { "crop": "cauliflower", "location": "inao", "evidence": "grown", "source": "churqui-2014", "page": 187 },
+    { "crop": "pea", "location": "inao", "evidence": "grown", "source": "churqui-2014", "page": 189 },
+    { "crop": "fig", "location": "inao", "evidence": "grown", "source": "churqui-2014", "page": 190 },
+    { "crop": "grape", "location": "inao", "evidence": "grown", "source": "churqui-2014", "page": 193 },
+    { "crop": "yacon", "location": "mocomoco", "evidence": "grown", "source": "huaycho-2016", "page": 152 },
+    { "crop": "yacon", "location": "irupana", "evidence": "grown", "source": "huaycho-2016", "page": 152 },
+    { "crop": "yacon", "location": "yungas", "evidence": "grown", "source": "huaycho-2016", "page": 152 },
+    { "crop": "achira", "location": "la-paz", "evidence": "grown", "source": "huaycho-2016", "page": 152 },
+    { "crop": "arracacha", "location": "yungas", "evidence": "grown", "source": "huaycho-2016", "page": 161 },
+    { "crop": "beetroot", "location": "inao", "evidence": "grown", "source": "churqui-2014", "page": 187 },
+    { "crop": "cabbage", "location": "inao", "evidence": "grown", "source": "churqui-2014", "page": 187 },
     { "crop": "coffee", "location": "yungas", "evidence": "grown", "source": "beck-2024", "page": 101 },
     { "crop": "coffee", "location": "la-paz", "evidence": "grown", "source": "ine-2015-censo", "page": 32 },
     { "crop": "rocoto", "location": "inao", "evidence": "grown", "source": "churqui-2014", "page": 192 },
@@ -551,21 +564,7 @@
     { "crop": "oregano", "location": "huacareta", "evidence": "use", "source": "quiroga-2012" },
     { "crop": "peppermint", "location": "huacareta", "evidence": "use", "source": "quiroga-2012" }
   ],
-  "sources": [
-    {
-      "id": "ine-2025-superficie",
-      "type": "dataset",
-      "authors": [
-        {
-          "literal": "Instituto Nacional de Estadística"
-        }
-      ],
-      "year": 2025,
-      "title": "Bolivia: superficie cultivada, por año agrícola, según cultivo, 1984–2025",
-      "publisher": "Instituto Nacional de Estadística",
-      "url": "https://www.ine.gob.bo/index.php/estadisticas-economicas/agropecuaria/agricultura-cuadros-estadisticos/"
-    }
-  ],
+  "sources": [],
   "statistics": {
     "source": "ine-2025-superficie",
     "season": "2024-2025",
@@ -574,9 +573,11 @@
       {"crop": "rice", "category": "Arroz con cáscara", "area_ha": {"santa-cruz": 136395.4, "beni": 38840.4, "la-paz": 7222.0, "cochabamba": 6334.0, "pando": 2468.7, "tarija": 324.9, "chuquisaca": 228.1}},
       {"crop": "oats", "category": "Avena", "area_ha": {"la-paz": 6317.1, "cochabamba": 4806.1, "potosi": 1914.1, "chuquisaca": 684.6, "tarija": 587.8, "oruro": 362.1, "santa-cruz": 247.0}},
       {"crop": "canihua", "category": "Cañahua", "area_ha": {"oruro": 3684.4, "la-paz": 678.2, "cochabamba": 155.1, "chuquisaca": 5, "potosi": 1.8}},
+      {"crop": "rye", "category": "Centeno", "area_ha": {"potosi": 348.7, "tarija": 6.6, "la-paz": 1.3}},
       {"crop": "barley", "category": "Cebada en grano", "area_ha": {"la-paz": 19520.1, "potosi": 13710.8, "chuquisaca": 7588.5, "oruro": 5104.4, "cochabamba": 3350.5, "tarija": 359.5, "santa-cruz": 50.2}},
       {"crop": "quinoa", "category": "Quínua", "area_ha": {"oruro": 78283.7, "potosi": 54582.6, "la-paz": 15114.8, "cochabamba": 392.0, "chuquisaca": 218.9, "santa-cruz": 16.2, "tarija": 14.0}},
       {"crop": "wheat", "category": "Trigo", "area_ha": {"santa-cruz": 138262, "chuquisaca": 21921.6, "cochabamba": 19896.7, "potosi": 19689.0, "tarija": 7172.6, "la-paz": 2603.5, "oruro": 886, "beni": 209.6, "pando": 13}},
+      {"crop": "coffee", "category": "Café", "area_ha": {"la-paz": 24294.3, "santa-cruz": 1148.8, "beni": 205.7, "cochabamba": 190.3, "pando": 183.1, "tarija": 14.1, "chuquisaca": 5.5}},
       {"crop": "cacao", "category": "Cacao", "area_ha": {"la-paz": 8231.9, "cochabamba": 1366.3, "beni": 1148.8, "pando": 504.5, "santa-cruz": 222.2}},
       {"crop": "banana", "category": "Banano", "area_ha": {"cochabamba": 12660.0, "la-paz": 6102.9, "beni": 906.0, "santa-cruz": 669, "pando": 136.8, "tarija": 27.6, "chuquisaca": 6.4}},
       {"crop": "cherimoya", "category": "Chirimoya", "area_ha": {"chuquisaca": 249.9, "la-paz": 239.7, "cochabamba": 217.1, "santa-cruz": 142.9, "beni": 10, "potosi": 8.1, "tarija": 5.8}},

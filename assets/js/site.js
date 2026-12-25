@@ -71,7 +71,7 @@
     'projects.intro': 'Free web projects in Spanish and English that bring data and evidence to more people.',
     'andean.status': 'Prototype with open data',
     'andean.title': 'Andean Crops Nutrient Explorer',
-    'andean.body': 'Compare 139 Andean and Amazonian foods, introduced crops included, all 139 of them with nutrient data. Every value shows its source and how far it has been checked.',
+    'andean.body': 'Compare 140 Andean and Amazonian foods, introduced crops included, all 140 of them with nutrient data. Every value shows its source and how far it has been checked.',
     'andean.go': 'Open the explorer',
     'phase.status': 'Published',
     'phase.title': 'In Phase: a menstrual cycle guide',
