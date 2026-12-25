@@ -1,7 +1,7 @@
 Pachamama Explorers / Exploradores de la Pachamama
 
 Built from https://github.com/infpurewhite/pachamama-bros
-at commit acab984a82adc9a052cfceae8c5c8267292b090b (pull request 24)
+at commit bd486ce50c8766ff3aca649b71fb49797058a545 (pull request 25)
 on 2026-12-25 with Node 22.24.0 and:
   npm ci && npm run check
 then dist/ copied into pachamama-bros/. It uses relative asset paths (./),
@@ -9,7 +9,7 @@ so it needs no base path configuration. The folder keeps its old name so
 existing links still work. Fonts (Nunito, Baloo 2) are bundled in
 assets/, with their licences in licenses/; nothing loads from another host.
 The food-card photos in crops/ and the nutrient values come from the
-andean-crops dataset (v0.47.0, commit 9fb998bade0844c23bdcc70dad27fcafdef34efc);
+andean-crops dataset (v0.48.0, commit 60f2d4564bbc6189d814910e6f58ba3e02afa63f);
 each card, and the Field Guide's "Sources and data" section, credits the
 photographer, licence and data source.
 
