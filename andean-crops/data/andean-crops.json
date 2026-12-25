@@ -2,7 +2,7 @@
   "$schema": "./andean-crops.schema.json",
   "metadata": {
     "title": "Andean crops nutrient composition dataset",
-    "version": "0.39.0",
+    "version": "0.40.0",
     "date": "2026-12-25",
     "description": "Proximate composition, energy, selected minerals and vitamins (vitamin A, thiamine, riboflavin, niacin and vitamin C) of Andean crops and of Amazonian foods eaten in Bolivia, with per-value provenance and verification status.",
     "basis": "All values are per 100 g edible portion of the food in the state described for each crop (for example dry seed, dried hypocotyl, fresh tuber or fresh fruit). Values are not comparable across these states without conversion.",
@@ -2040,6 +2040,80 @@
       "pages": "545–552",
       "doi": "10.1590/s0044-59672011000400011",
       "record_check": "crossref"
+    },
+    {
+      "id": "choque-colque-2026",
+      "type": "article",
+      "authors": [
+        {
+          "family": "Choque Colque",
+          "given": "V."
+        }
+      ],
+      "year": 2026,
+      "title": "Factores edafoclimáticos y fitoquímicos del maíz morado (Zea mays L.): revisión de su potencial productivo en Santa Cruz, Bolivia",
+      "container": "Revista de Investigación e Innovación Agropecuaria y de Recursos Naturales",
+      "volume": "13",
+      "issue": "1",
+      "pages": "100–116",
+      "doi": "10.53287/vrfy2674xo35e",
+      "record_check": "crossref"
+    },
+    {
+      "id": "beck-2024",
+      "type": "article",
+      "authors": [
+        {
+          "family": "Beck",
+          "given": "S.G."
+        },
+        {
+          "family": "Fuentes",
+          "given": "A.F."
+        },
+        {
+          "family": "López",
+          "given": "C.L."
+        },
+        {
+          "family": "Cuba-Orozco",
+          "given": "E."
+        },
+        {
+          "family": "Gallegos",
+          "given": "S.C."
+        }
+      ],
+      "year": 2024,
+      "title": "Los bosques montanos húmedos de la serranía de Apa-Apa (Sud Yungas, La Paz, Bolivia): un centro de diversidad de plantas y fuente esencial de agua",
+      "container": "Ecología en Bolivia",
+      "volume": "59",
+      "issue": "2",
+      "pages": "85–151",
+      "url": "https://www.scielo.org.bo/scielo.php?script=sci_arttext&pid=S1605-25282024000200085",
+      "record_check": "indexed-record"
+    },
+    {
+      "id": "espejo-quispe-2023",
+      "type": "article",
+      "authors": [
+        {
+          "family": "Espejo Quispe",
+          "given": "F."
+        },
+        {
+          "family": "Pozo Velázquez",
+          "given": "E."
+        }
+      ],
+      "year": 2023,
+      "title": "Identificación de malezas asociadas al cultivo de la sábila (Aloe vera barbadensis M.), en el departamento de La Paz, Bolivia",
+      "container": "Revista de Investigación e Innovación Agropecuaria y de Recursos Naturales",
+      "volume": "10",
+      "issue": "2",
+      "pages": "7–14",
+      "doi": "10.53287/akmo9760po36m",
+      "record_check": "crossref"
     }
   ],
   "crops": [
@@ -2708,7 +2782,8 @@
         "common": "Purple corn",
         "es": "Maíz morado",
         "alternative": [
-          "maíz morado"
+          "maíz morado",
+          "kulli"
         ]
       },
       "taxon": {
@@ -2787,6 +2862,14 @@
           "text": "Reported health effects of purple-corn phenolics come mainly from cell and animal studies; evidence from human studies is limited.",
           "refs": [
             "lao-2017"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "In Bolivia the purple maize type called kulli is grown mainly in the inter-Andean valleys and the Chaco; yields are low and local varieties are little studied, according to a review.",
+          "refs": [
+            "choque-colque-2026"
           ],
           "checked": true
         }
@@ -4458,13 +4541,14 @@
       "id": "taro",
       "names": {
         "common": "Taro",
-        "es": "Pituca",
+        "es": "Papa japonesa",
         "alternative_en": [
           "eddoe"
         ],
         "alternative": [
           "pituca",
-          "taro"
+          "taro",
+          "papa japonesa"
         ]
       },
       "taxon": {
@@ -4549,7 +4633,16 @@
           }
         }
       },
-      "notes": [],
+      "notes": [
+        {
+          "kind": "context",
+          "text": "Grown in the Apa-Apa mountains of Sud Yungas, La Paz, where it is called papa japonesa and is common in gardens and local markets (source, pp. 101, 104).",
+          "refs": [
+            "beck-2024"
+          ],
+          "checked": true
+        }
+      ],
       "flags": [],
       "image": {
         "file": "assets/img/crops/taro.webp",
@@ -11950,6 +12043,14 @@
             "agrecol-2018"
           ],
           "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Grown on 354.7 ha in Bolivia in 2012–2013, according to the agricultural census (p. 48).",
+          "refs": [
+            "ine-2015-censo"
+          ],
+          "checked": true
         }
       ],
       "flags": [],
@@ -13821,6 +13922,14 @@
           "text": "Tagetes minuta is native to southern South America and is used as a condiment and in a refreshing beverage.",
           "refs": [
             "jamali-nasimi-2014"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Grows as a weed in aloe fields at Cahuayuma, Mecapaca (La Paz), where people eat it (source, pp. 10, 12).",
+          "refs": [
+            "espejo-quispe-2023"
           ],
           "checked": true
         }
@@ -16972,6 +17081,14 @@
           "text": "Grown with cacao in a 15-year agroforestry trial in Bolivia, which describes it as a high-value crop.",
           "refs": [
             "ruegg-2025"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Grown on 15.7 ha in Bolivia in 2012–2013, according to the agricultural census (p. 47).",
+          "refs": [
+            "ine-2015-censo"
           ],
           "checked": true
         }
