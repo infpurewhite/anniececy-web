@@ -10,8 +10,8 @@ import { h } from "./dom.js";
 import { formatNumber } from "./nutrition.js";
 import { createTranslator, isLanguage, localeFor, resolveLanguage } from "./i18n.js";
 import {
-  EVIDENCE, MAP_SIZE, SHARE_CLASSES, groupByLocation, mappedCrops, project, projectRadius, ringsToPath, shareClass,
-  strongestEvidence, withStatistics,
+  EVIDENCE, MAP_SIZE, SHARE_CLASSES, groupByLocation, mappedCrops, nationalOnlyCrops, project, projectRadius, ringsToPath,
+  shareClass, strongestEvidence, withStatistics,
 } from "./locations.js";
 
 const SVG_NS = "http://www.w3.org/2000/svg";
@@ -46,6 +46,7 @@ class CropMap {
     this.crops = new Map(dataset.crops.map((crop) => [crop.id, crop]));
     this.locations = new Map(data.locations.map((location) => [location.id, location]));
     this.mapped = mappedCrops(data);
+    this.national = nationalOnlyCrops(data);
     const cited = new Set(data.occurrences.map((o) => o.source));
     this.sources = new Map([...dataset.sources, ...data.sources].filter((s) => cited.has(s.id)).map((s) => [s.id, s]));
     // Label years from the whole dataset, so that "2017a" means the same on both pages.
@@ -122,13 +123,16 @@ class CropMap {
     for (const button of document.querySelectorAll("[data-lang]")) {
       button.setAttribute("aria-pressed", String(button.dataset.lang === this.language));
     }
-    byId("map-lede").textContent = this.t("map.lede", { mapped: this.mapped.size, total: this.crops.size });
+    byId("map-lede").textContent = this.t("map.lede", {
+      mapped: this.mapped.size, national: this.national.size, total: this.crops.size,
+    });
 
     const option = (id) => h("option", { value: id }, this.cropName(id));
-    const unmapped = [...this.crops.keys()].filter((id) => !this.mapped.has(id));
+    const unmapped = [...this.crops.keys()].filter((id) => !this.mapped.has(id) && !this.national.has(id));
     byId("crop-select").replaceChildren(
       h("option", { value: "" }, this.t("map.allCrops")),
       h("optgroup", { label: this.t("map.withLocation") }, this.sortedCrops(this.mapped).map(option)),
+      h("optgroup", { label: this.t("map.nationalOnly") }, this.sortedCrops(this.national).map(option)),
       h("optgroup", { label: this.t("map.withoutLocation") }, this.sortedCrops(unmapped).map(option)),
     );
     byId("reference-list").replaceChildren(
@@ -152,6 +156,7 @@ class CropMap {
     const groups = new Map(groupByLocation(this.data, this.crop).map((g) => [g.location.id, g.occurrences]));
     const layers = { department: [], region: [], place: [] };
     for (const location of this.data.locations) {
+      if (location.kind === "country") continue;
       const occurrences = groups.get(location.id);
       if (location.kind !== "department" && !occurrences) continue;
       layers[location.kind].push(this.shape(location, occurrences));
@@ -269,7 +274,8 @@ class CropMap {
         location.position === "approximate" ? h("span", { class: "map-muted" }, ` ${this.t("map.approximate")}`) : null,
         h("ul", {}, occurrences.map((o) => h("li", {}, this.evidenceText(o), this.citation(o)))),
       ));
-    return [heading, combined, h("ul", { class: "map-list" }, items), this.resetButton()].filter(Boolean);
+    const national = this.national.has(this.crop) ? h("p", { class: "map-muted" }, this.t("map.nationalHint")) : null;
+    return [heading, combined, national, h("ul", { class: "map-list" }, items), this.resetButton()].filter(Boolean);
   }
 
   locationPanel() {
