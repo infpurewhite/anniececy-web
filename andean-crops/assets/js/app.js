@@ -6,7 +6,7 @@
  * @module app
  */
 
-import { h } from "./dom.js";
+import { citationAnchor, h, referenceDetails } from "./dom.js";
 import {
   BASES,
   effectiveBasis,
@@ -31,7 +31,14 @@ import {
   serialiseState,
   sortCrops,
 } from "./catalogue.js";
-import { inTextCitation, recordIdentifier, referenceSegments, sortReferences, yearLabels } from "./citations.js";
+import {
+  cropSourceIds,
+  inTextCitation,
+  recordIdentifier,
+  referenceSegments,
+  sortReferences,
+  yearLabels,
+} from "./citations.js";
 import {
   DATA_LANGUAGE,
   DEFAULT_LANGUAGE,
@@ -133,7 +140,6 @@ const ELEMENT_IDS = Object.freeze({
   status: "results-status",
   results: "results",
   methods: "methods-content",
-  references: "reference-list",
   credits: "photo-credits",
   version: "dataset-version",
 });
@@ -244,7 +250,6 @@ export class CropExplorer {
     this.syncControls();
     this.renderSummary();
     this.renderMethods();
-    this.renderReferences();
     this.renderCredits();
     this.render();
   }
@@ -531,6 +536,7 @@ export class CropExplorer {
         : null,
       isPending(crop) ? this.pendingPanel(crop) : this.valuesSection(crop),
       this.notesSection(crop),
+      this.sourcesList(crop.id, "sources.title", cropSourceIds(crop)),
       this.provenance(crop, summary),
     );
   }
@@ -606,38 +612,50 @@ export class CropExplorer {
         if (notes.length === 0) return null;
         return [
           h("h3", { class: "notes__heading" }, this.t(`noteKind.${kind}`)),
-          h("ul", { class: "notes__list" }, notes.map((note) => this.noteItem(note))),
+          h("ul", { class: "notes__list" }, notes.map((note) => this.noteItem(note, crop.id))),
         ];
       }),
     );
   }
 
-  noteItem(note) {
+  noteItem(note, scope) {
     return h(
       "li",
       {},
       this.text(note.text),
       " ",
-      this.citationGroup(note.refs),
+      this.citationGroup(note.refs, scope),
       note.refs.length > 0 && !note.checked
         ? [" ", h("span", { class: "note-flag", title: this.t("note.uncheckedTitle") }, this.t("note.unchecked"))]
         : null,
     );
   }
 
-  citationLink(sourceId) {
-    const source = this.sources.get(sourceId);
-    return h(
-      "a",
-      { class: "citation", href: `#ref-${sourceId}` },
-      inTextCitation(source, this.yearLabels.get(sourceId), this.terms),
-    );
+  /** In-text citation linked to the full reference in the expandable list named by the scope. */
+  citationLink(sourceId, scope) {
+    const text = inTextCitation(this.sources.get(sourceId), this.yearLabels.get(sourceId), this.terms);
+    return citationAnchor(scope, sourceId, text);
   }
 
-  citationGroup(refs) {
+  citationGroup(refs, scope) {
     if (refs.length === 0) return h("span", { class: "citation-needed" }, this.t("citation.needed"));
-    const links = refs.flatMap((id, index) => (index === 0 ? [this.citationLink(id)] : ["; ", this.citationLink(id)]));
+    const links = refs.flatMap((id, index) => (index === 0 ? [] : ["; "]).concat(this.citationLink(id, scope)));
     return h("span", { class: "citation-group" }, "(", links, ")");
+  }
+
+  /** Expandable list with the full references of one crop or section; null when it cites none. */
+  sourcesList(scope, titleKey, sourceIds) {
+    const sources = sourceIds.map((id) => this.sources.get(id)).filter((source) => source && source.type !== "internal");
+    if (sources.length === 0) return null;
+    const options = { terms: this.terms, translate: (value) => this.text(value) };
+    return referenceDetails(
+      scope,
+      this.t(titleKey, { count: sources.length }),
+      sortReferences(sources).map((source) => ({
+        id: source.id,
+        segments: referenceSegments(source, this.yearLabels.get(source.id), options),
+      })),
+    );
   }
 
   /**
@@ -680,7 +698,7 @@ export class CropExplorer {
       source.type === "internal"
         ? this.t("provenance.notDocumented")
         : [
-            this.citationLink(source.id),
+            this.citationLink(source.id, crop.id),
             crop.composition.source_record ? `, ${this.sourceRecord(crop.composition.source_record, source)}` : null,
           ];
     const identified = summary.verified + summary.corroborated;
@@ -817,11 +835,7 @@ export class CropExplorer {
   citedSources() {
     const ids = new Set();
     for (const method of this.dataset.metadata.methods) method.refs.forEach((id) => ids.add(id));
-    for (const crop of this.dataset.crops) {
-      if (crop.composition.source) ids.add(crop.composition.source);
-      for (const entry of Object.values(crop.composition.values)) if (entry.source) ids.add(entry.source);
-      for (const note of crop.notes) note.refs.forEach((id) => ids.add(id));
-    }
+    for (const crop of this.dataset.crops) cropSourceIds(crop).forEach((id) => ids.add(id));
     return [...ids].map((id) => this.sources.get(id)).filter((source) => source && source.type !== "internal");
   }
 
@@ -833,9 +847,10 @@ export class CropExplorer {
         "ul",
         { class: "methods-list" },
         metadata.methods.map((method) =>
-          h("li", {}, this.text(method.text), method.refs.length > 0 ? [" ", this.citationGroup(method.refs)] : null),
+          h("li", {}, this.text(method.text), method.refs.length > 0 ? [" ", this.citationGroup(method.refs, "methods")] : null),
         ),
       ),
+      this.sourcesList("methods", "sources.methods", [...new Set(metadata.methods.flatMap((method) => method.refs))]),
       h("h3", {}, this.t("methods.levels")),
       h(
         "dl",
@@ -862,23 +877,6 @@ export class CropExplorer {
       this.t("credits.by", { author: credit.author }),
       licenceNode(credit, this.text(credit.licence)),
       this.t("credits.via"),
-    );
-  }
-
-  renderReferences() {
-    const options = { terms: this.terms, translate: (value) => this.text(value) };
-    this.el.references.replaceChildren(
-      ...sortReferences(this.citedSources()).map((source) =>
-        h(
-          "li",
-          { id: `ref-${source.id}` },
-          referenceSegments(source, this.yearLabels.get(source.id), options).map((segment) => {
-            if (segment.href) return h("a", { href: segment.href, rel: "noopener" }, segment.text);
-            if (segment.italic) return h("i", {}, segment.text);
-            return segment.text;
-          }),
-        ),
-      ),
     );
   }
 }

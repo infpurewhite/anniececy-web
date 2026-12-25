@@ -99,7 +99,8 @@ const EN = {
   "results.label": "Crop records",
   "methods.heading": "Methods and data quality",
   "methods.levels": "Verification levels",
-  "references.heading": "References",
+  "sources.title": "Sources ({count})",
+  "sources.methods": "Sources for the methods ({count})",
   "credits.heading": "Photo credits",
   "credits.intro":
     "Photographs are from Wikimedia Commons, resized and converted to WebP. Each keeps its original licence and author.",
@@ -320,7 +321,8 @@ const ES = {
   "results.label": "Fichas de cultivos",
   "methods.heading": "Métodos y calidad de los datos",
   "methods.levels": "Niveles de verificación",
-  "references.heading": "Referencias",
+  "sources.title": "Fuentes ({count})",
+  "sources.methods": "Fuentes de los métodos ({count})",
   "credits.heading": "Créditos de las fotografías",
   "credits.intro":
     "Las fotografías proceden de Wikimedia Commons; se redimensionaron y se convirtieron a WebP. Cada una conserva su licencia y su autoría originales.",
