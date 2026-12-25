@@ -2,7 +2,7 @@
   "$schema": "./andean-crops.schema.json",
   "metadata": {
     "title": "Andean crops nutrient composition dataset",
-    "version": "0.38.0",
+    "version": "0.39.0",
     "date": "2026-12-25",
     "description": "Proximate composition, energy, selected minerals and vitamins (vitamin A, thiamine, riboflavin, niacin and vitamin C) of Andean crops and of Amazonian foods eaten in Bolivia, with per-value provenance and verification status.",
     "basis": "All values are per 100 g edible portion of the food in the state described for each crop (for example dry seed, dried hypocotyl, fresh tuber or fresh fruit). Values are not comparable across these states without conversion.",
@@ -4895,7 +4895,16 @@
           }
         }
       },
-      "notes": [],
+      "notes": [
+        {
+          "kind": "context",
+          "text": "Grown on 1.5 ha in Bolivia in 2012–2013, according to the agricultural census (p. 50).",
+          "refs": [
+            "ine-2015-censo"
+          ],
+          "checked": true
+        }
+      ],
       "flags": [],
       "image": {
         "file": "assets/img/crops/lima-bean.webp",
@@ -5111,7 +5120,16 @@
           }
         }
       },
-      "notes": [],
+      "notes": [
+        {
+          "kind": "context",
+          "text": "Grown on 7.9 ha in Bolivia in 2012–2013, according to the agricultural census (p. 50).",
+          "refs": [
+            "ine-2015-censo"
+          ],
+          "checked": true
+        }
+      ],
       "flags": [],
       "image": {
         "file": "assets/img/crops/nuna.webp",
@@ -5567,7 +5585,16 @@
           }
         }
       },
-      "notes": [],
+      "notes": [
+        {
+          "kind": "context",
+          "text": "Grown on 311.2 ha in Bolivia in 2012–2013, according to the agricultural census (p. 50).",
+          "refs": [
+            "ine-2015-censo"
+          ],
+          "checked": true
+        }
+      ],
       "flags": [],
       "image": {
         "file": "assets/img/crops/chickpea.webp",
@@ -5580,6 +5607,122 @@
           "licence": "CC BY-SA 4.0",
           "source_url": "https://commons.wikimedia.org/wiki/File:Chickpeas_2.jpg",
           "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      }
+    },
+    {
+      "id": "lentil",
+      "names": {
+        "common": "Lentil",
+        "es": "Lenteja",
+        "alternative": [
+          "lenteja"
+        ]
+      },
+      "taxon": {
+        "genus": "Lens",
+        "species": "culinaris",
+        "authority": "Medik.",
+        "family": "Fabaceae",
+        "note": "An Old World crop introduced to the Andes after 1492; included at the maintainer's request as an important crop of the Bolivian Yungas and inter-Andean valleys (scope decision of version 0.14.0)."
+      },
+      "crop_group": "grain_legume",
+      "region": "andes",
+      "edible_part": "seed",
+      "food": {
+        "description": "Seed, dry, raw",
+        "condition": "dry"
+      },
+      "composition": {
+        "source": "usda-sr-legacy-2018",
+        "source_record": "FDC ID 172420 (SR Legacy NDB 16069), 'Lentils, raw'",
+        "match": "direct",
+        "values": {
+          "energy": {
+            "value": 352,
+            "verification": "verified"
+          },
+          "water": {
+            "value": 8.26,
+            "verification": "verified"
+          },
+          "protein": {
+            "value": 24.63,
+            "verification": "verified"
+          },
+          "fat": {
+            "value": 1.06,
+            "verification": "verified"
+          },
+          "carbohydrate_total": {
+            "value": 63.35,
+            "verification": "verified"
+          },
+          "fibre": {
+            "value": 10.7,
+            "verification": "verified",
+            "note": "The Peruvian tables give much more fibre for lentils: 30.5 g (T 52, T 54)."
+          },
+          "ash": {
+            "value": 2.71,
+            "verification": "verified"
+          },
+          "calcium": {
+            "value": 35,
+            "verification": "verified"
+          },
+          "iron": {
+            "value": 6.51,
+            "verification": "verified"
+          },
+          "zinc": {
+            "value": 3.27,
+            "verification": "verified"
+          },
+          "vitamin_a_rae": {
+            "value": 2,
+            "verification": "verified"
+          },
+          "thiamine": {
+            "value": 0.873,
+            "verification": "verified"
+          },
+          "riboflavin": {
+            "value": 0.211,
+            "verification": "verified"
+          },
+          "niacin": {
+            "value": 2.605,
+            "verification": "verified"
+          },
+          "vitamin_c": {
+            "value": 4.5,
+            "verification": "verified"
+          }
+        }
+      },
+      "notes": [
+        {
+          "kind": "context",
+          "text": "Grown on 5.3 ha in Bolivia in 2012–2013, according to the agricultural census (p. 50).",
+          "refs": [
+            "ine-2015-censo"
+          ],
+          "checked": true
+        }
+      ],
+      "flags": [],
+      "image": {
+        "file": "assets/img/crops/lentil.webp",
+        "alt": "Dry green lentils",
+        "width": 720,
+        "height": 480,
+        "credit": {
+          "title": "File:Green Lentils.JPG",
+          "author": "Adiel lo",
+          "licence": "CC BY-SA 3.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Green_Lentils.JPG",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/"
         }
       }
     },
@@ -6946,7 +7089,16 @@
           }
         }
       },
-      "notes": [],
+      "notes": [
+        {
+          "kind": "context",
+          "text": "Grown on 21.8 ha in Bolivia in 2012–2013, according to the agricultural census (p. 49).",
+          "refs": [
+            "ine-2015-censo"
+          ],
+          "checked": true
+        }
+      ],
       "flags": [],
       "image": {
         "file": "assets/img/crops/soursop.webp",
@@ -7828,6 +7980,14 @@
             "akter-2011"
           ],
           "checked": false
+        },
+        {
+          "kind": "context",
+          "text": "Grown on 222.4 ha in Bolivia in 2012–2013, according to the agricultural census (p. 48).",
+          "refs": [
+            "ine-2015-censo"
+          ],
+          "checked": true
         }
       ],
       "flags": [],
@@ -14043,6 +14203,124 @@
       }
     },
     {
+      "id": "aubergine",
+      "names": {
+        "common": "Aubergine",
+        "es": "Berenjena",
+        "alternative_en": [
+          "eggplant"
+        ],
+        "alternative": [
+          "eggplant"
+        ]
+      },
+      "taxon": {
+        "genus": "Solanum",
+        "species": "melongena",
+        "authority": "L.",
+        "family": "Solanaceae",
+        "note": "An Asian crop introduced to South America after 1492; included at the maintainer's request as an important crop of the Bolivian Yungas and inter-Andean valleys (scope decision of version 0.14.0)."
+      },
+      "crop_group": "vegetable",
+      "region": "andes",
+      "edible_part": "fruit",
+      "food": {
+        "description": "Fruit, raw",
+        "condition": "fresh"
+      },
+      "composition": {
+        "source": "usda-sr-legacy-2018",
+        "source_record": "FDC ID 169228 (SR Legacy NDB 11209), 'Eggplant, raw'",
+        "match": "direct",
+        "values": {
+          "energy": {
+            "value": 25,
+            "verification": "verified"
+          },
+          "water": {
+            "value": 92.3,
+            "verification": "verified"
+          },
+          "protein": {
+            "value": 0.98,
+            "verification": "verified"
+          },
+          "fat": {
+            "value": 0.18,
+            "verification": "verified"
+          },
+          "carbohydrate_total": {
+            "value": 5.88,
+            "verification": "verified"
+          },
+          "fibre": {
+            "value": 3,
+            "verification": "verified"
+          },
+          "ash": {
+            "value": 0.66,
+            "verification": "verified"
+          },
+          "calcium": {
+            "value": 9,
+            "verification": "verified"
+          },
+          "iron": {
+            "value": 0.23,
+            "verification": "verified"
+          },
+          "zinc": {
+            "value": 0.16,
+            "verification": "verified"
+          },
+          "vitamin_a_rae": {
+            "value": 1,
+            "verification": "verified"
+          },
+          "thiamine": {
+            "value": 0.039,
+            "verification": "verified"
+          },
+          "riboflavin": {
+            "value": 0.037,
+            "verification": "verified"
+          },
+          "niacin": {
+            "value": 0.649,
+            "verification": "verified"
+          },
+          "vitamin_c": {
+            "value": 2.2,
+            "verification": "verified"
+          }
+        }
+      },
+      "notes": [
+        {
+          "kind": "context",
+          "text": "Grown on 32.3 ha in Bolivia in 2012–2013, according to the agricultural census (p. 50).",
+          "refs": [
+            "ine-2015-censo"
+          ],
+          "checked": true
+        }
+      ],
+      "flags": [],
+      "image": {
+        "file": "assets/img/crops/aubergine.webp",
+        "alt": "Purple aubergines hanging on the plant",
+        "width": 720,
+        "height": 675,
+        "credit": {
+          "title": "File:Solanum melongena 24 08 2012 (1).JPG",
+          "author": "Joydeep",
+          "licence": "CC BY-SA 3.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Solanum_melongena_24_08_2012_(1).JPG",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+        }
+      }
+    },
+    {
       "id": "onion",
       "names": {
         "common": "Onion",
@@ -15884,6 +16162,124 @@
           "licence": "CC0 1.0",
           "source_url": "https://commons.wikimedia.org/wiki/File:20170126Petroselinum_crispum1.jpg",
           "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+        }
+      }
+    },
+    {
+      "id": "coriander",
+      "names": {
+        "common": "Coriander",
+        "es": "Cilantro",
+        "alternative_en": [
+          "cilantro"
+        ],
+        "alternative": [
+          "culantro"
+        ]
+      },
+      "taxon": {
+        "genus": "Coriandrum",
+        "species": "sativum",
+        "authority": "L.",
+        "family": "Apiaceae",
+        "note": "An Old World crop introduced to the Andes after 1492; included at the maintainer's request as an important crop of the Bolivian Yungas and inter-Andean valleys (scope decision of version 0.14.0)."
+      },
+      "crop_group": "vegetable",
+      "region": "andes",
+      "edible_part": "leaf",
+      "food": {
+        "description": "Leaves without stalks, fresh",
+        "condition": "fresh"
+      },
+      "composition": {
+        "source": "ins-2023-tpca",
+        "source_record": "B 39, 'Culantro sin tallo'",
+        "match": "direct",
+        "values": {
+          "energy": {
+            "value": 34,
+            "verification": "verified"
+          },
+          "water": {
+            "value": 85.6,
+            "verification": "verified"
+          },
+          "protein": {
+            "value": 3.3,
+            "verification": "verified"
+          },
+          "fat": {
+            "value": 1.3,
+            "verification": "verified"
+          },
+          "carbohydrate_total": {
+            "value": 7,
+            "verification": "verified"
+          },
+          "fibre": {
+            "value": 2.8,
+            "verification": "verified"
+          },
+          "ash": {
+            "value": 2.8,
+            "verification": "verified"
+          },
+          "calcium": {
+            "value": 259,
+            "verification": "verified"
+          },
+          "iron": {
+            "value": 5.3,
+            "verification": "verified"
+          },
+          "zinc": {
+            "value": 0.5,
+            "verification": "verified"
+          },
+          "vitamin_a_re": {
+            "value": 1431,
+            "verification": "verified"
+          },
+          "thiamine": {
+            "value": 0.08,
+            "verification": "verified"
+          },
+          "riboflavin": {
+            "value": 0.27,
+            "verification": "verified"
+          },
+          "niacin": {
+            "value": 1.86,
+            "verification": "verified"
+          },
+          "vitamin_c": {
+            "value": 37.2,
+            "verification": "verified"
+          }
+        }
+      },
+      "notes": [
+        {
+          "kind": "context",
+          "text": "Grown on 37.0 ha in Bolivia in 2012–2013, according to the agricultural census (p. 50). In Santa Cruz it is grown under irrigation in winter (p. 44).",
+          "refs": [
+            "ine-2015-censo"
+          ],
+          "checked": true
+        }
+      ],
+      "flags": [],
+      "image": {
+        "file": "assets/img/crops/coriander.webp",
+        "alt": "Fresh coriander leaves and stalks",
+        "width": 720,
+        "height": 540,
+        "credit": {
+          "title": "File:A scene of Coriander leaves.JPG",
+          "author": "Thamizhpparithi Maari",
+          "licence": "CC BY-SA 3.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:A_scene_of_Coriander_leaves.JPG",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/"
         }
       }
     },
