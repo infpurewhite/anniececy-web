@@ -27,13 +27,13 @@ export const LANGUAGE_NAMES = Object.freeze({ en: "English", es: "Español" });
 const EN = {
   "meta.title": "Andean Crops Nutrient Composition Explorer",
   "meta.description":
-    "Proximate composition, energy, selected minerals and vitamin C of Andean crops and Amazonian foods eaten in Bolivia, with food state, source and verification status for every value.",
+    "Proximate composition, energy, selected minerals and vitamins of Andean crops and Amazonian foods eaten in Bolivia, with food state, source and verification status for every value.",
   "skip.results": "Skip to results",
   "lang.label": "Language",
   "header.eyebrow": "Food composition · Open data",
   "header.title": "Andean Crops Nutrient Composition Explorer",
   "header.lede":
-    "Proximate composition, energy, selected minerals and vitamin C of Andean crops and of Amazonian foods eaten in Bolivia. Each value shows the state of the food, its source and how far it has been verified.",
+    "Proximate composition, energy, selected minerals and vitamins of Andean crops and of Amazonian foods eaten in Bolivia. Each value shows the state of the food, its source and how far it has been verified.",
   "summary.label": "Dataset summary",
   "summary.crops": "Crops",
   "summary.withData": "With composition data",
@@ -128,6 +128,11 @@ const EN = {
   "table.fat": "Fat",
   "table.carbohydrate_total": "Carbohydrate, total",
   "table.fibre": "Fibre",
+  "table.vitamin_a_re": "Vit. A (RE)",
+  "table.vitamin_a_rae": "Vit. A (RAE)",
+  "table.thiamine": "Vit. B1",
+  "table.riboflavin": "Vit. B2",
+  "table.niacin": "Niacin",
   "table.vitamin_c": "Vit. C",
 
   "noteKind.bioactive": "Bioactive compounds",
@@ -204,13 +209,13 @@ const EN = {
 const ES = {
   "meta.title": "Explorador de la composición nutricional de cultivos andinos",
   "meta.description":
-    "Composición proximal, energía, minerales seleccionados y vitamina C de cultivos andinos y de alimentos amazónicos consumidos en Bolivia, con el estado del alimento, la fuente y el nivel de verificación de cada valor.",
+    "Composición proximal, energía, minerales seleccionados y vitaminas de cultivos andinos y de alimentos amazónicos consumidos en Bolivia, con el estado del alimento, la fuente y el nivel de verificación de cada valor.",
   "skip.results": "Ir a los resultados",
   "lang.label": "Idioma",
   "header.eyebrow": "Composición de alimentos · Datos abiertos",
   "header.title": "Explorador de la composición nutricional de cultivos andinos",
   "header.lede":
-    "Composición proximal, energía, minerales seleccionados y vitamina C de cultivos andinos y de alimentos amazónicos consumidos en Bolivia. Cada valor indica el estado del alimento, su fuente y hasta qué punto se ha verificado.",
+    "Composición proximal, energía, minerales seleccionados y vitaminas de cultivos andinos y de alimentos amazónicos consumidos en Bolivia. Cada valor indica el estado del alimento, su fuente y hasta qué punto se ha verificado.",
   "summary.label": "Resumen del conjunto de datos",
   "summary.crops": "Cultivos",
   "summary.withData": "Con datos de composición",
@@ -305,6 +310,11 @@ const ES = {
   "table.fat": "Grasa",
   "table.carbohydrate_total": "Carbohidratos totales",
   "table.fibre": "Fibra",
+  "table.vitamin_a_re": "Vit. A (ER)",
+  "table.vitamin_a_rae": "Vit. A (EAR)",
+  "table.thiamine": "Vit. B1",
+  "table.riboflavin": "Vit. B2",
+  "table.niacin": "Niacina",
   "table.vitamin_c": "Vit. C",
 
   "noteKind.bioactive": "Compuestos bioactivos",
@@ -388,6 +398,11 @@ const ES = {
   "component.calcium": "Calcio",
   "component.iron": "Hierro",
   "component.zinc": "Zinc",
+  "component.vitamin_a_re": "Vitamina A (equivalentes de retinol)",
+  "component.vitamin_a_rae": "Vitamina A (equivalentes de actividad de retinol)",
+  "component.thiamine": "Tiamina",
+  "component.riboflavin": "Riboflavina",
+  "component.niacin": "Niacina",
   "component.vitamin_c": "Vitamina C",
 };
 
