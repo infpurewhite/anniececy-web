@@ -2,7 +2,7 @@
   "$schema": "./andean-crops.schema.json",
   "metadata": {
     "title": "Andean crops nutrient composition dataset",
-    "version": "0.42.0",
+    "version": "0.43.0",
     "date": "2026-12-25",
     "description": "Proximate composition, energy, selected minerals and vitamins (vitamin A, thiamine, riboflavin, niacin and vitamin C) of Andean crops and of Amazonian foods eaten in Bolivia, with per-value provenance and verification status.",
     "basis": "All values are per 100 g edible portion of the food in the state described for each crop (for example dry seed, dried hypocotyl, fresh tuber or fresh fruit). Values are not comparable across these states without conversion.",
@@ -4597,7 +4597,24 @@
           }
         }
       },
-      "notes": [],
+      "notes": [
+        {
+          "kind": "context",
+          "text": "Grown in all six farming communities surveyed in the Serranía del Iñao, Chuquisaca (source, p. 188).",
+          "refs": [
+            "churqui-2014"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Grown on 1,138.4 ha in Bolivia in 2012–2013, according to the agricultural census (p. 52).",
+          "refs": [
+            "ine-2015-censo"
+          ],
+          "checked": true
+        }
+      ],
       "flags": [],
       "image": {
         "file": "assets/img/crops/sweet-potato.webp",
@@ -13289,7 +13306,24 @@
           }
         }
       },
-      "notes": [],
+      "notes": [
+        {
+          "kind": "context",
+          "text": "Grown in three of six farming communities surveyed in the Serranía del Iñao, Chuquisaca (source, p. 192).",
+          "refs": [
+            "churqui-2014"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Grown on 1,514.3 ha in Bolivia in 2012–2013, according to the agricultural census (p. 49).",
+          "refs": [
+            "ine-2015-censo"
+          ],
+          "checked": true
+        }
+      ],
       "flags": [],
       "image": {
         "file": "assets/img/crops/rocoto.webp",
@@ -14992,7 +15026,24 @@
           }
         }
       },
-      "notes": [],
+      "notes": [
+        {
+          "kind": "context",
+          "text": "Grown in five of six farming communities surveyed in the Serranía del Iñao, Chuquisaca (source, p. 187).",
+          "refs": [
+            "churqui-2014"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Grown on 438.3 ha in Bolivia in 2012–2013, according to the agricultural census (p. 50).",
+          "refs": [
+            "ine-2015-censo"
+          ],
+          "checked": true
+        }
+      ],
       "flags": [],
       "image": {
         "file": "assets/img/crops/garlic.webp",
@@ -15330,7 +15381,24 @@
           }
         }
       },
-      "notes": [],
+      "notes": [
+        {
+          "kind": "context",
+          "text": "Grown in all six farming communities surveyed in the Serranía del Iñao, Chuquisaca (source, p. 188).",
+          "refs": [
+            "churqui-2014"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Grown on 149.2 ha in Bolivia in 2012–2013, according to the agricultural census (p. 50).",
+          "refs": [
+            "ine-2015-censo"
+          ],
+          "checked": true
+        }
+      ],
       "flags": [],
       "image": {
         "file": "assets/img/crops/radish.webp",
@@ -15562,7 +15630,24 @@
           }
         }
       },
-      "notes": [],
+      "notes": [
+        {
+          "kind": "context",
+          "text": "Grown in all six farming communities surveyed in the Serranía del Iñao, Chuquisaca (source, p. 187).",
+          "refs": [
+            "churqui-2014"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Grown on 3,099.9 ha in Bolivia in 2012–2013, according to the agricultural census (p. 49).",
+          "refs": [
+            "ine-2015-censo"
+          ],
+          "checked": true
+        }
+      ],
       "flags": [],
       "image": {
         "file": "assets/img/crops/lettuce.webp",
@@ -16295,6 +16380,127 @@
           "licence": "CC BY-SA 3.0",
           "source_url": "https://commons.wikimedia.org/wiki/File:Artichoke_J1.jpg",
           "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+        }
+      }
+    },
+    {
+      "id": "coffee",
+      "names": {
+        "common": "Coffee",
+        "es": "Café",
+        "alternative_en": [
+          "arabica coffee"
+        ],
+        "alternative": [
+          "café"
+        ]
+      },
+      "taxon": {
+        "genus": "Coffea",
+        "species": "arabica",
+        "authority": "L.",
+        "family": "Rubiaceae",
+        "note": "An Old World crop introduced to the Andes after 1492; included at the maintainer's request as an important crop of the Bolivian Yungas and inter-Andean valleys (scope decision of version 0.14.0)."
+      },
+      "crop_group": "vegetable",
+      "region": "andes",
+      "edible_part": "seed",
+      "food": {
+        "description": "Coffee beans, unroasted",
+        "condition": "dried",
+        "note": "These values describe the raw bean, which is not eaten as it is, and not the drink: only part of the bean passes into the cup."
+      },
+      "composition": {
+        "source": "ins-2023-tpca",
+        "source_record": "L 4, 'Café grano sin tostar'",
+        "match": "proxy",
+        "values": {
+          "energy": {
+            "value": 203,
+            "verification": "verified",
+            "note": "Less than half of the 417 kcal given by the general factors; the tables do not state which factors were used."
+          },
+          "water": {
+            "value": 6.3,
+            "verification": "verified"
+          },
+          "protein": {
+            "value": 11.7,
+            "verification": "verified"
+          },
+          "fat": {
+            "value": 10.8,
+            "verification": "verified"
+          },
+          "carbohydrate_total": {
+            "value": 68.2,
+            "verification": "verified"
+          },
+          "ash": {
+            "value": 3.0,
+            "verification": "verified"
+          },
+          "calcium": {
+            "value": 120,
+            "verification": "verified"
+          },
+          "iron": {
+            "value": 2.9,
+            "verification": "verified"
+          },
+          "vitamin_a_re": {
+            "value": 3,
+            "verification": "verified"
+          },
+          "thiamine": {
+            "value": 0.22,
+            "verification": "verified"
+          },
+          "riboflavin": {
+            "value": 0.06,
+            "verification": "verified"
+          },
+          "niacin": {
+            "value": 1.3,
+            "verification": "verified"
+          }
+        }
+      },
+      "notes": [
+        {
+          "kind": "context",
+          "text": "Grown in Sud Yungas, La Paz, where it used to be very common and is now seen less and less (source, p. 101).",
+          "refs": [
+            "beck-2024"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Grown on 22,685.9 ha in Bolivia in 2012–2013, of which 21,670.7 ha in La Paz, according to the agricultural census (p. 32).",
+          "refs": [
+            "ine-2015-censo"
+          ],
+          "checked": true
+        }
+      ],
+      "flags": [
+        {
+          "code": "proxy-match",
+          "text": "The source record does not name the species; it is used as a proxy for Coffea arabica."
+        }
+      ],
+      "image": {
+        "file": "assets/img/crops/coffee.webp",
+        "alt": "Unroasted coffee beans in a hand, Piura, Peru",
+        "width": 500,
+        "height": 400,
+        "credit": {
+          "title": "File:Raw coffee beans.jpg",
+          "author": "Kızıldeniz",
+          "licence": "CC BY-SA 4.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Raw_coffee_beans.jpg",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/"
         }
       }
     },
