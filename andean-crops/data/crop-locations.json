@@ -298,6 +298,8 @@
     { "crop": "oats", "location": "totora", "evidence": "grown", "source": "villarroel-2021", "page": 14 },
     { "crop": "quinoa", "location": "totora", "evidence": "grown", "source": "villarroel-2021", "page": 14 },
     { "crop": "carrot", "location": "chacobo", "evidence": "use", "source": "paniagua-zambrana-2017-chacobo" },
+    { "crop": "watermelon", "location": "chacobo", "evidence": "use", "source": "paniagua-zambrana-2017-chacobo" },
+    { "crop": "chard", "location": "altiplano", "evidence": "grown", "source": "cocarico-2026" },
     { "crop": "cassava", "location": "amazonia", "evidence": "grown", "source": "agrecol-2018", "page": 92 },
     { "crop": "rice", "location": "amazonia", "evidence": "grown", "source": "agrecol-2018", "page": 92 },
     { "crop": "common-bean", "location": "amazonia", "evidence": "grown", "source": "agrecol-2018", "page": 92 },

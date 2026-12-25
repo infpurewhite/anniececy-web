@@ -2,7 +2,7 @@
   "$schema": "./andean-crops.schema.json",
   "metadata": {
     "title": "Andean crops nutrient composition dataset",
-    "version": "0.35.0",
+    "version": "0.35.1",
     "date": "2026-12-25",
     "description": "Proximate composition, energy, selected minerals and vitamins (vitamin A, thiamine, riboflavin, niacin and vitamin C) of Andean crops and of Amazonian foods eaten in Bolivia, with per-value provenance and verification status.",
     "basis": "All values are per 100 g edible portion of the food in the state described for each crop (for example dry seed, dried hypocotyl, fresh tuber or fresh fruit). Values are not comparable across these states without conversion.",
@@ -201,6 +201,28 @@
     }
   ],
   "sources": [
+    {
+      "id": "toro-mamani-2023",
+      "type": "article",
+      "authors": [
+        {
+          "family": "Toro Mamani",
+          "given": "G.W."
+        },
+        {
+          "family": "Fernández Chávez",
+          "given": "C.M."
+        }
+      ],
+      "year": 2023,
+      "title": "Evaluación de diferentes marcos de plantación en dos variedades de espinaca (Spinacea oleracea L.) en el Centro Experimental Cota Cota",
+      "container": "Revista Apthapi",
+      "volume": "9",
+      "issue": "1",
+      "pages": "2495–2504",
+      "doi": "10.53287/asfr1036jp96j",
+      "record_check": "crossref"
+    },
     {
       "id": "usda-sr-legacy-2018",
       "type": "database",
@@ -11792,7 +11814,16 @@
           }
         }
       },
-      "notes": [],
+      "notes": [
+        {
+          "kind": "context",
+          "text": "The Chácobo people of Beni, in the Bolivian Amazon, eat the fruit.",
+          "refs": [
+            "paniagua-zambrana-2017-chacobo"
+          ],
+          "checked": true
+        }
+      ],
       "flags": [],
       "image": {
         "file": "assets/img/crops/watermelon.webp",
@@ -14275,7 +14306,16 @@
           }
         }
       },
-      "notes": [],
+      "notes": [
+        {
+          "kind": "context",
+          "text": "Among the European crops that have complemented the traditional crops of Aymara communities in the Bolivian Altiplano.",
+          "refs": [
+            "cocarico-2026"
+          ],
+          "checked": true
+        }
+      ],
       "flags": [],
       "image": {
         "file": "assets/img/crops/chard.webp",
@@ -14381,7 +14421,16 @@
           }
         }
       },
-      "notes": [],
+      "notes": [
+        {
+          "kind": "context",
+          "text": "Two varieties were grown in a greenhouse trial at the Cota Cota experimental centre of the Universidad Mayor de San Andrés, Bolivia (abstract read).",
+          "refs": [
+            "toro-mamani-2023"
+          ],
+          "checked": true
+        }
+      ],
       "flags": [],
       "image": {
         "file": "assets/img/crops/spinach.webp",
