@@ -2,8 +2,8 @@
   "$schema": "./andean-crops.schema.json",
   "metadata": {
     "title": "Andean crops nutrient composition dataset",
-    "version": "0.48.0",
-    "date": "2026-12-25",
+    "version": "0.84.0",
+    "date": "2026-12-27",
     "description": "Proximate composition, energy, selected minerals and vitamins (vitamin A, thiamine, riboflavin, niacin and vitamin C) of Andean crops and of Amazonian foods eaten in Bolivia, with per-value provenance and verification status.",
     "basis": "All values are per 100 g edible portion of the food in the state described for each crop (for example dry seed, dried hypocotyl, fresh tuber or fresh fruit). Values are not comparable across these states without conversion.",
     "verification_levels": {
@@ -725,24 +725,37 @@
       "record_check": "crossref"
     },
     {
-      "id": "wang-zhu-2019",
+      "id": "shin-2010",
       "type": "article",
       "authors": [
         {
-          "family": "Wang",
-          "given": "S."
+          "family": "Shin",
+          "given": "B.-C."
         },
         {
-          "family": "Zhu",
-          "given": "F."
+          "family": "Lee",
+          "given": "M.S."
+        },
+        {
+          "family": "Yang",
+          "given": "E.J."
+        },
+        {
+          "family": "Lim",
+          "given": "H.-S."
+        },
+        {
+          "family": "Ernst",
+          "given": "E."
         }
       ],
-      "year": 2019,
-      "title": "Chemical composition and health effects of maca (Lepidium meyenii)",
-      "container": "Food Chemistry",
-      "volume": "288",
-      "pages": "422–443",
-      "doi": "10.1016/j.foodchem.2019.02.071",
+      "year": 2010,
+      "title": "Maca (L. meyenii) for improving sexual function: a systematic review",
+      "container": "BMC Complementary and Alternative Medicine",
+      "volume": "10",
+      "issue": "1",
+      "pages": "44",
+      "doi": "10.1186/1472-6882-10-44",
       "record_check": "crossref"
     },
     {
@@ -866,34 +879,30 @@
       "record_check": "crossref"
     },
     {
-      "id": "akter-2011",
+      "id": "arellano-acuna-2016",
       "type": "article",
       "authors": [
         {
-          "family": "Akter",
-          "given": "M.S."
+          "family": "Arellano-Acuña",
+          "given": "E."
         },
         {
-          "family": "Oh",
-          "given": "S."
+          "family": "Rojas-Zavaleta",
+          "given": "I."
         },
         {
-          "family": "Eun",
-          "given": "J.-B."
-        },
-        {
-          "family": "Ahmed",
-          "given": "M."
+          "family": "Paucar-Menacho",
+          "given": "L.M."
         }
       ],
-      "year": 2011,
-      "title": "Nutritional compositions and health promoting phytochemicals of camu-camu (Myrciaria dubia) fruit: a review",
-      "container": "Food Research International",
-      "volume": "44",
-      "issue": "7",
-      "pages": "1728–1732",
-      "record_check": "crossref",
-      "doi": "10.1016/j.foodres.2011.03.045"
+      "year": 2016,
+      "title": "Camu-camu (Myrciaria dubia): fruta tropical de excelentes propiedades funcionales que ayudan a mejorar la calidad de vida",
+      "container": "Scientia Agropecuaria",
+      "volume": "7",
+      "issue": "4",
+      "pages": "433–443",
+      "doi": "10.17268/sci.agropecu.2016.04.08",
+      "record_check": "crossref"
     },
     {
       "id": "el-mostafa-2014",
@@ -2372,6 +2381,2245 @@
       "pages": "152–165",
       "url": "https://www.scielo.org.bo/pdf/riiarn/v3n2/v3n2_a05.pdf",
       "record_check": "indexed-record"
+    },
+    {
+      "id": "el-hazzam-2020",
+      "type": "article",
+      "authors": [
+        {
+          "family": "El Hazzam",
+          "given": "K."
+        },
+        {
+          "family": "Hafsa",
+          "given": "J."
+        },
+        {
+          "family": "Sobeh",
+          "given": "M."
+        },
+        {
+          "family": "Mhada",
+          "given": "M."
+        },
+        {
+          "family": "Taourirte",
+          "given": "M."
+        },
+        {
+          "family": "El Kacimi",
+          "given": "K."
+        },
+        {
+          "family": "Yasri",
+          "given": "A."
+        }
+      ],
+      "year": 2020,
+      "title": "An insight into saponins from quinoa (Chenopodium quinoa Willd): a review",
+      "container": "Molecules",
+      "volume": "25",
+      "issue": "5",
+      "pages": "1059",
+      "doi": "10.3390/molecules25051059",
+      "record_check": "crossref"
+    },
+    {
+      "id": "amare-2021",
+      "type": "article",
+      "authors": [
+        {
+          "family": "Amare",
+          "given": "E."
+        },
+        {
+          "family": "Grigoletto",
+          "given": "L."
+        },
+        {
+          "family": "Corich",
+          "given": "V."
+        },
+        {
+          "family": "Giacomini",
+          "given": "A."
+        },
+        {
+          "family": "Lante",
+          "given": "A."
+        }
+      ],
+      "year": 2021,
+      "title": "Fatty acid profile, lipid quality and squalene content of teff (Eragrostis teff (Zucc.) Trotter) and amaranth (Amaranthus caudatus L.) varieties from Ethiopia",
+      "container": "Applied Sciences",
+      "volume": "11",
+      "issue": "8",
+      "pages": "3590",
+      "doi": "10.3390/app11083590",
+      "record_check": "crossref"
+    },
+    {
+      "id": "limachi-2023",
+      "type": "article",
+      "authors": [
+        {
+          "family": "Limachi",
+          "given": "J."
+        },
+        {
+          "family": "Huanca",
+          "given": "S."
+        },
+        {
+          "family": "Castañeta",
+          "given": "G."
+        },
+        {
+          "family": "Miranda-Flores",
+          "given": "D."
+        },
+        {
+          "family": "Palma",
+          "given": "V."
+        },
+        {
+          "family": "Yañiquez",
+          "given": "J."
+        },
+        {
+          "family": "Tejeda",
+          "given": "L."
+        },
+        {
+          "family": "Mollinedo",
+          "given": "P."
+        },
+        {
+          "family": "Dimov",
+          "given": "K."
+        },
+        {
+          "family": "Popova",
+          "given": "T."
+        },
+        {
+          "family": "Peñarrieta",
+          "given": "M."
+        }
+      ],
+      "year": 2023,
+      "title": "Antioxidant potential and fatty acid profile of different canihua (Chenopodium pallidicaule) cultivars, raised in Bolivian Altiplano",
+      "container": "Food Science and Applied Biotechnology",
+      "volume": "6",
+      "issue": "2",
+      "pages": "383",
+      "doi": "10.30721/fsab2023.v6.i2.284",
+      "record_check": "crossref"
+    },
+    {
+      "id": "campos-2019",
+      "type": "article",
+      "authors": [
+        {
+          "family": "Campos",
+          "given": "D."
+        },
+        {
+          "family": "Aguilar-Galvez",
+          "given": "A."
+        },
+        {
+          "family": "García-Ríos",
+          "given": "D."
+        },
+        {
+          "family": "Chirinos",
+          "given": "R."
+        },
+        {
+          "family": "Limaymanta",
+          "given": "E."
+        },
+        {
+          "family": "Pedreschi",
+          "given": "R."
+        }
+      ],
+      "year": 2019,
+      "title": "Postharvest storage and cooking techniques affect the stability of glucosinolates and myrosinase activity of Andean mashua tubers (Tropaeolum tuberosum)",
+      "container": "International Journal of Food Science & Technology",
+      "volume": "54",
+      "issue": "7",
+      "pages": "2387–2395",
+      "doi": "10.1111/ijfs.14150",
+      "record_check": "crossref"
+    },
+    {
+      "id": "chuntakaruk-2021",
+      "type": "article",
+      "authors": [
+        {
+          "family": "Chuntakaruk",
+          "given": "H."
+        },
+        {
+          "family": "Kongtawelert",
+          "given": "P."
+        },
+        {
+          "family": "Pothacharoen",
+          "given": "P."
+        }
+      ],
+      "year": 2021,
+      "title": "Chondroprotective effects of purple corn anthocyanins on advanced glycation end products induction through suppression of NF-κB and MAPK signaling",
+      "container": "Scientific Reports",
+      "volume": "11",
+      "issue": "1",
+      "pages": "1895",
+      "doi": "10.1038/s41598-021-81384-4",
+      "record_check": "crossref"
+    },
+    {
+      "id": "choque-arragan-2022",
+      "type": "article",
+      "authors": [
+        {
+          "family": "Choque Choque",
+          "given": "Y."
+        },
+        {
+          "family": "Arragan Tancara",
+          "given": "F.B."
+        }
+      ],
+      "year": 2022,
+      "title": "Programación de riego deficitario controlado y volumen de agua consumido por tres ecotipos de papalisa (Ullucus tuberosus Caldas.)",
+      "container": "Revista Apthapi",
+      "volume": "8",
+      "issue": "2",
+      "pages": "2381–2392",
+      "doi": "10.53287/aevy8046fp84j",
+      "record_check": "crossref"
+    },
+    {
+      "id": "teran-2022",
+      "type": "article",
+      "authors": [
+        {
+          "family": "Terán Céspedes",
+          "given": "R."
+        }
+      ],
+      "year": 2022,
+      "title": "Fuentes de energía, modelos de uso y su influencia en los costos de producción de papa y cebada, Pucarani",
+      "container": "Revista de Investigación e Innovación Agropecuaria y de Recursos Naturales",
+      "volume": "9",
+      "issue": "2",
+      "pages": "52–62",
+      "doi": "10.53287/qtei2439sq61o",
+      "record_check": "crossref"
+    },
+    {
+      "id": "condori-2016",
+      "type": "article",
+      "authors": [
+        {
+          "family": "Condori",
+          "given": "B."
+        },
+        {
+          "family": "Devaux",
+          "given": "A."
+        },
+        {
+          "family": "Mamani",
+          "given": "P."
+        },
+        {
+          "family": "Vallejos",
+          "given": "J."
+        },
+        {
+          "family": "Blajos",
+          "given": "J."
+        }
+      ],
+      "year": 2016,
+      "title": "Efecto residual de la fertilización del cultivo de papa sobre el cultivo de haba (Vicia faba L) en el sistema de rotación",
+      "container": "Revista Latinoamericana de la Papa",
+      "volume": "9",
+      "issue": "1",
+      "pages": "171–187",
+      "doi": "10.37066/ralap.v9i1.88",
+      "record_check": "crossref"
+    },
+    {
+      "id": "ticona-zanga-2025",
+      "type": "article",
+      "authors": [
+        {
+          "family": "Ticona Quispe",
+          "given": "C."
+        },
+        {
+          "family": "Zanga Pérez",
+          "given": "R."
+        }
+      ],
+      "year": 2025,
+      "title": "Caracterización morfológica de especies de portainjertos y variedades para copa en cítricos (Citrus spp.), Estación Experimental Sapecho",
+      "container": "Revista Apthapi",
+      "volume": "11",
+      "issue": "1",
+      "pages": "2781–2788",
+      "doi": "10.53287/ttjq5564gx12w",
+      "record_check": "indexed-record"
+    },
+    {
+      "id": "manzaneda-2015",
+      "type": "article",
+      "authors": [
+        {
+          "family": "Manzaneda Delgado",
+          "given": "F."
+        }
+      ],
+      "year": 2015,
+      "title": "Evaluación de la producción de dos variedades de Chia (Salvia hispánica L.), en dos densidades de siembra",
+      "container": "Revista Apthapi",
+      "volume": "1",
+      "issue": "1",
+      "pages": "13–18",
+      "url": "https://apthapi.umsa.bo/index.php/ATP/article/view/125",
+      "record_check": "indexed-record"
+    },
+    {
+      "id": "pearson-2012",
+      "type": "article",
+      "authors": [
+        {
+          "family": "Pearson",
+          "given": "C.H."
+        },
+        {
+          "family": "Ogg",
+          "given": "J.B."
+        },
+        {
+          "family": "Brick",
+          "given": "M.A."
+        },
+        {
+          "family": "Berrada",
+          "given": "A."
+        }
+      ],
+      "year": 2012,
+      "title": "Popping and yield characteristics of nuña bean lines developed for temperate climates",
+      "container": "Agronomy Journal",
+      "volume": "104",
+      "issue": "6",
+      "pages": "1574–1578",
+      "doi": "10.2134/agronj2012.0144",
+      "record_check": "crossref"
+    },
+    {
+      "id": "pietrysiak-2020",
+      "type": "article",
+      "authors": [
+        {
+          "family": "Pietrysiak",
+          "given": "E."
+        },
+        {
+          "family": "Zhu",
+          "given": "Y."
+        },
+        {
+          "family": "Gu",
+          "given": "B.-J."
+        },
+        {
+          "family": "Ganjyal",
+          "given": "G.M."
+        }
+      ],
+      "year": 2020,
+      "title": "Whole nuña bean (Phaseolus vulgaris L.) flour showed higher direct expansion during extrusion processing at relatively lower temperatures",
+      "container": "Journal of Food Science",
+      "volume": "85",
+      "issue": "7",
+      "pages": "2134–2142",
+      "doi": "10.1111/1750-3841.15180",
+      "record_check": "crossref"
+    },
+    {
+      "id": "gutierrez-duran-2019",
+      "type": "article",
+      "authors": [
+        {
+          "family": "Gutierrez Durán",
+          "given": "M.P."
+        },
+        {
+          "family": "Mamani Mayta",
+          "given": "D.D."
+        },
+        {
+          "family": "Gonzales Dávalos",
+          "given": "E."
+        }
+      ],
+      "year": 2019,
+      "title": "Evaluación de los extractos de Amaranthus caudatus (Amaranto), Lupinus mutabilis (Tarwi) y Linum usitatissimum (Linaza), sobre la hiperglicemia inducida por aloxano en ratones",
+      "container": "Revista CON-CIENCIA",
+      "volume": "7",
+      "issue": "2",
+      "pages": "21–28",
+      "url": "https://www.scielo.org.bo/scielo.php?script=sci_arttext&pid=S2310-02652019000200003",
+      "record_check": "indexed-record"
+    },
+    {
+      "id": "blair-2012",
+      "type": "article",
+      "authors": [
+        {
+          "family": "Blair",
+          "given": "M.W."
+        },
+        {
+          "family": "Dávila",
+          "given": "A.M."
+        },
+        {
+          "family": "Reyes",
+          "given": "X."
+        },
+        {
+          "family": "Ávila",
+          "given": "T."
+        }
+      ],
+      "year": 2012,
+      "title": "Genetic diversity of Bolivian accessions of Phaseolus species evaluated with fluorescent microsatellite markers",
+      "container": "Crop Science",
+      "volume": "52",
+      "issue": "6",
+      "pages": "2619–2627",
+      "doi": "10.2135/cropsci2012.01.0034",
+      "record_check": "crossref"
+    },
+    {
+      "id": "avila-2012",
+      "type": "article",
+      "authors": [
+        {
+          "family": "Avila",
+          "given": "T."
+        },
+        {
+          "family": "Blair",
+          "given": "M.W."
+        },
+        {
+          "family": "Reyes",
+          "given": "X."
+        },
+        {
+          "family": "Bertin",
+          "given": "P."
+        }
+      ],
+      "year": 2012,
+      "title": "Genetic diversity of bean (Phaseolus) landraces and wild relatives from the primary centre of origin of the Southern Andes",
+      "container": "Plant Genetic Resources",
+      "volume": "10",
+      "issue": "1",
+      "pages": "83–92",
+      "doi": "10.1017/S1479262112000020",
+      "record_check": "crossref"
+    },
+    {
+      "id": "benquique-claure-2018",
+      "type": "article",
+      "authors": [
+        {
+          "family": "Benquique Claure",
+          "given": "C.M."
+        }
+      ],
+      "year": 2018,
+      "title": "Las plantas de la amazonia, una puerta a la gestión empresarial",
+      "container": "Investigación & Negocios",
+      "volume": "11",
+      "issue": "18",
+      "pages": "123–129",
+      "url": "https://www.scielo.org.bo/scielo.php?script=sci_arttext&pid=S2521-27372018000200012",
+      "record_check": "indexed-record"
+    },
+    {
+      "id": "espinel-ortiz-2024",
+      "type": "article",
+      "authors": [
+        {
+          "family": "Espinel Ortiz",
+          "given": "D.A."
+        },
+        {
+          "family": "Romoleroux",
+          "given": "K."
+        },
+        {
+          "family": "Böhnert",
+          "given": "T."
+        },
+        {
+          "family": "Weigend",
+          "given": "M."
+        }
+      ],
+      "year": 2024,
+      "title": "Annotated checklist of Rubus L. (Rosaceae) from South America",
+      "container": "PhytoKeys",
+      "volume": "247",
+      "pages": "75–110",
+      "doi": "10.3897/phytokeys.247.127527",
+      "record_check": "crossref"
+    },
+    {
+      "id": "becerra-cardona-2021",
+      "type": "article",
+      "authors": [
+        {
+          "family": "Becerra Cardona",
+          "given": "C.A."
+        }
+      ],
+      "year": 2021,
+      "title": "Transformaciones urbano-rurales: Hampaturi y Retamani",
+      "container": "Temas Sociales",
+      "volume": "49",
+      "pages": "194–215",
+      "doi": "10.53287/hepf3778en19j",
+      "record_check": "crossref"
+    },
+    {
+      "id": "manzaneda-2016",
+      "type": "article",
+      "authors": [
+        {
+          "family": "Manzaneda Delgado",
+          "given": "F."
+        }
+      ],
+      "year": 2016,
+      "title": "El Sacha Inchi (Plukenetia volubilis) y los aceites funcionales Omega",
+      "container": "Revista Apthapi",
+      "volume": "2",
+      "issue": "1",
+      "pages": "96–100",
+      "url": "https://apthapi.umsa.bo/index.php/ATP/article/view/145",
+      "record_check": "indexed-record"
+    },
+    {
+      "id": "mamani-sanchez-2020",
+      "type": "article",
+      "authors": [
+        {
+          "family": "Mamani-Sánchez",
+          "given": "B."
+        },
+        {
+          "family": "Murillo-García",
+          "given": "R.A."
+        }
+      ],
+      "year": 2020,
+      "title": "Micropropagación de dos variedades de frutilla (Fragaria ananassa Duch.) en diferentes medios de cultivo",
+      "container": "Revista de Investigación e Innovación Agropecuaria y de Recursos Naturales",
+      "volume": "7",
+      "issue": "1",
+      "pages": "69–78",
+      "url": "https://www.scielo.org.bo/scielo.php?script=sci_arttext&pid=S2409-16182020000100010",
+      "record_check": "indexed-record"
+    },
+    {
+      "id": "mamani-vargas-2024",
+      "type": "article",
+      "authors": [
+        {
+          "family": "Mamani Vargas",
+          "given": "R.G."
+        },
+        {
+          "family": "Blanco Villacorta",
+          "given": "M.W."
+        }
+      ],
+      "year": 2024,
+      "title": "Aptitud productiva de trece líneas élites de trigo harinero (Triticum aestivum L.) en la Estación Experimental Patacamaya",
+      "container": "Revista de Investigación e Innovación Agropecuaria y de Recursos Naturales",
+      "volume": "11",
+      "issue": "2",
+      "pages": "7–17",
+      "doi": "10.53287/vanj1681kg60p",
+      "record_check": "crossref"
+    },
+    {
+      "id": "chipana-mendoza-2014",
+      "type": "article",
+      "authors": [
+        {
+          "family": "Chipana Mendoza",
+          "given": "G.J."
+        },
+        {
+          "family": "Trigo Riveros",
+          "given": "R.J."
+        },
+        {
+          "family": "Bosque Sánchez",
+          "given": "H."
+        },
+        {
+          "family": "Jacobsen",
+          "given": "S.-E."
+        },
+        {
+          "family": "Mercado Ramos",
+          "given": "G."
+        },
+        {
+          "family": "Rodríguez Calle",
+          "given": "J.P."
+        },
+        {
+          "family": "Callisaya Estrada",
+          "given": "I."
+        },
+        {
+          "family": "Contreras Fernández",
+          "given": "E."
+        },
+        {
+          "family": "Condori Mamani",
+          "given": "J."
+        }
+      ],
+      "year": 2014,
+      "title": "El tarwi (Lupinus mutabilis) y su importancia social y económica en las familias del Altiplano Norte de Bolivia",
+      "container": "Revista de Investigación e Innovación Agropecuaria y de Recursos Naturales",
+      "volume": "1",
+      "issue": "1",
+      "pages": "49–57",
+      "url": "https://riiarn.umsa.bo/index.php/RIIARn/article/view/33",
+      "record_check": "indexed-record"
+    },
+    {
+      "id": "mamani-vargas-2026",
+      "type": "article",
+      "authors": [
+        {
+          "family": "Mamani-Vargas",
+          "given": "R.G."
+        },
+        {
+          "family": "Yana-Ali",
+          "given": "E."
+        },
+        {
+          "family": "Mayán-Cabezas",
+          "given": "C.H."
+        }
+      ],
+      "year": 2026,
+      "title": "Evaluación agronómica y selección de genotipos precoces de amaranto (Amaranthus caudatus L.) en el municipio de Alcalá, Chuquisaca-Bolivia",
+      "container": "Revista de Investigación e Innovación Agropecuaria y de Recursos Naturales",
+      "volume": "13",
+      "issue": "1",
+      "pages": "48–59",
+      "doi": "10.53287/ywqa1913rw57f",
+      "record_check": "indexed-record"
+    },
+    {
+      "id": "valdivia-zambrana-2013",
+      "type": "article",
+      "authors": [
+        {
+          "family": "Valdivia Zambrana",
+          "given": "H.B."
+        },
+        {
+          "family": "Almanza",
+          "given": "G."
+        }
+      ],
+      "year": 2013,
+      "title": "Evaluación del contenido de minerales de Lepidium meyenii, maca natural boliviana",
+      "container": "Revista Boliviana de Química",
+      "volume": "30",
+      "issue": "1",
+      "pages": "74–79",
+      "url": "https://www.scielo.org.bo/scielo.php?script=sci_arttext&pid=S0250-54602013000100010",
+      "record_check": "indexed-record"
+    },
+    {
+      "id": "velarde-2008",
+      "type": "article",
+      "authors": [
+        {
+          "family": "Velarde V.",
+          "given": "M.J."
+        },
+        {
+          "family": "Moraes R.",
+          "given": "M."
+        }
+      ],
+      "year": 2008,
+      "title": "Densidad de individuos adultos y producción de frutos del asaí (Euterpe precatoria, Arecaceae) en Riberalta, Bolivia",
+      "container": "Ecología en Bolivia",
+      "volume": "43",
+      "issue": "2",
+      "pages": "99–110",
+      "url": "https://www.scielo.org.bo/pdf/reb/v43n2/v43n2a3.pdf",
+      "record_check": "indexed-record"
+    },
+    {
+      "id": "aguilar-2009",
+      "type": "article",
+      "authors": [
+        {
+          "family": "Aguilar",
+          "given": "L.C."
+        },
+        {
+          "family": "Piepenstock",
+          "given": "A."
+        },
+        {
+          "family": "Burgoa",
+          "given": "W."
+        }
+      ],
+      "year": 2009,
+      "title": "Especies nativas kewiña (Polylepis sp.) y kiswara (Buddleja sp.) en barreras vivas: una alternativa para reducir la degradación de suelos y mejorar las condiciones de vida en la zona altoandina de Bolivia",
+      "container": "Acta Nova",
+      "volume": "4",
+      "issue": "2–3",
+      "pages": "425–438",
+      "url": "https://www.scielo.org.bo/scielo.php?script=sci_arttext&pid=S1683-07892009000100021",
+      "record_check": "indexed-record"
+    },
+    {
+      "id": "hurtado-ulloa-2010",
+      "type": "article",
+      "authors": [
+        {
+          "family": "Hurtado Ulloa",
+          "given": "R."
+        },
+        {
+          "family": "Moraes R.",
+          "given": "M."
+        }
+      ],
+      "year": 2010,
+      "title": "Comparación del uso de plantas por dos comunidades campesinas del bosque tucumano-boliviano de Vallegrande (Santa Cruz, Bolivia)",
+      "container": "Ecología en Bolivia",
+      "volume": "45",
+      "issue": "1",
+      "pages": "20–54",
+      "url": "https://www.scielo.org.bo/scielo.php?script=sci_arttext&pid=S1605-25282010000100003",
+      "record_check": "indexed-record"
+    },
+    {
+      "id": "conde-blanco-2018",
+      "type": "article",
+      "authors": [
+        {
+          "family": "Conde-Blanco",
+          "given": "E.A."
+        },
+        {
+          "family": "Loza-Murguia",
+          "given": "M.G."
+        },
+        {
+          "family": "Asturizaga-Aruquipa",
+          "given": "L.B."
+        },
+        {
+          "family": "Ugarte-Anaya",
+          "given": "D."
+        },
+        {
+          "family": "Jiménez-Espinoza",
+          "given": "R."
+        }
+      ],
+      "year": 2018,
+      "title": "Modelo de fluctuación poblacional de moscas de la fruta Ceratitis capitata (Wiedemann 1824) y Anastrepha spp (Díptera: Tephritidae) en dos rutas en el municipio de Caranavi, Bolivia",
+      "container": "Journal of the Selva Andina Research Society",
+      "volume": "9",
+      "issue": "1",
+      "pages": "3–24",
+      "url": "https://www.scielo.org.bo/scielo.php?script=sci_arttext&pid=S2072-92942018000100002",
+      "record_check": "indexed-record"
+    },
+    {
+      "id": "blanco-villacorta-2024",
+      "type": "article",
+      "authors": [
+        {
+          "family": "Blanco Villacorta",
+          "given": "M.W."
+        },
+        {
+          "family": "Ticona Nina",
+          "given": "E.C."
+        }
+      ],
+      "year": 2024,
+      "title": "Producción agroecológica de cuatro especies de hortalizas de fruto en la Estación Experimental Patacamaya",
+      "container": "Revista Apthapi",
+      "volume": "10",
+      "issue": "1",
+      "pages": "2661–2674",
+      "doi": "10.53287/yrdc5620jq80o",
+      "record_check": "crossref"
+    },
+    {
+      "id": "chipana-machaca-2017",
+      "type": "article",
+      "authors": [
+        {
+          "family": "Chipana Machaca",
+          "given": "G."
+        },
+        {
+          "family": "Calle M.",
+          "given": "B.H."
+        }
+      ],
+      "year": 2017,
+      "title": "Comportamiento agronómico de ocho variedades de soya (Glycine max) en relación a tres densidades de siembra, en Alto Beni-La Paz",
+      "container": "Revista de Investigación e Innovación Agropecuaria y de Recursos Naturales",
+      "volume": "4",
+      "issue": "2",
+      "pages": "37–47",
+      "url": "https://www.scielo.org.bo/scielo.php?script=sci_arttext&pid=S2409-16182017000200006",
+      "record_check": "indexed-record"
+    },
+    {
+      "id": "jacobi-2018",
+      "type": "article",
+      "authors": [
+        {
+          "family": "Jacobi",
+          "given": "J."
+        },
+        {
+          "family": "Lohse",
+          "given": "L."
+        },
+        {
+          "family": "Milz",
+          "given": "J."
+        }
+      ],
+      "year": 2018,
+      "title": "El cultivo de la hoja de coca en sistemas agroforestales dinámicos en los Yungas de La Paz",
+      "container": "Acta Nova",
+      "volume": "8",
+      "issue": "4",
+      "pages": "604–630",
+      "url": "https://www.scielo.org.bo/scielo.php?script=sci_arttext&pid=S1683-07892018000200008",
+      "record_check": "indexed-record"
+    },
+    {
+      "id": "mendoza-garcia-2020",
+      "type": "article",
+      "authors": [
+        {
+          "family": "Mendoza García",
+          "given": "E."
+        }
+      ],
+      "year": 2020,
+      "title": "Efecto de la acumulación de horas frío en el porcentaje de floración de cultivares de ciruelo, manzano y duraznero en zonas de valle alto",
+      "container": "Revista de Investigación e Innovación Agropecuaria y de Recursos Naturales",
+      "volume": "7",
+      "issue": "2",
+      "pages": "73–79",
+      "url": "https://www.scielo.org.bo/scielo.php?script=sci_arttext&pid=S2409-16182020000200010",
+      "record_check": "indexed-record"
+    },
+    {
+      "id": "flores-quispe-2017",
+      "type": "article",
+      "authors": [
+        {
+          "family": "Flores Quispe",
+          "given": "G."
+        }
+      ],
+      "year": 2017,
+      "title": "Luribay: Tierra de presidentes",
+      "container": "Temas Sociales",
+      "volume": "41",
+      "pages": "259–278",
+      "url": "https://www.scielo.org.bo/scielo.php?script=sci_arttext&pid=S0040-29152017000200011",
+      "record_check": "indexed-record"
+    },
+    {
+      "id": "rosales-2026",
+      "type": "article",
+      "authors": [
+        {
+          "family": "Rosales",
+          "given": "C."
+        },
+        {
+          "family": "Mejía",
+          "given": "C."
+        },
+        {
+          "family": "Luján",
+          "given": "M."
+        },
+        {
+          "family": "Zabalaga",
+          "given": "R."
+        },
+        {
+          "family": "Larrea-Alcázar",
+          "given": "D.M."
+        }
+      ],
+      "year": 2026,
+      "title": "Physicochemical characterization and valorization potential of açaí berry (Euterpe precatoria) and bataua (Oenocarpus bataua) seeds: lignocellulosic biomass and antioxidants from Bolivian Amazon agroindustrial residues",
+      "container": "Frontiers in Nutrition",
+      "volume": "13",
+      "pages": "1835492",
+      "doi": "10.3389/fnut.2026.1835492",
+      "record_check": "crossref"
+    },
+    {
+      "id": "miranda-flores-2025",
+      "type": "article",
+      "authors": [
+        {
+          "family": "Miranda-Flores",
+          "given": "D."
+        },
+        {
+          "family": "Castañeta",
+          "given": "G."
+        },
+        {
+          "family": "Loayza",
+          "given": "E."
+        },
+        {
+          "family": "Peñarrieta",
+          "given": "J.M."
+        }
+      ],
+      "year": 2025,
+      "title": "Assessment of functional and nutritional characteristics in Bolivians oilseed varieties",
+      "container": "Revista Boliviana de Química",
+      "volume": "42",
+      "issue": "2",
+      "pages": "133–144",
+      "url": "https://www.scielo.org.bo/scielo.php?script=sci_arttext&pid=S0250-54602025000200133",
+      "record_check": "indexed-record"
+    },
+    {
+      "id": "cordero-flores-2021",
+      "type": "article",
+      "authors": [
+        {
+          "family": "Cordero Flores",
+          "given": "P."
+        },
+        {
+          "family": "Manzaneda Delgado",
+          "given": "F."
+        }
+      ],
+      "year": 2021,
+      "title": "Evaluación agronómica de seis variedades de arroz (Oryza sativa L.) sembradas en dos épocas bajo riego, en el municipio de San Buenaventura, Bolivia",
+      "container": "Revista de Investigación e Innovación Agropecuaria y de Recursos Naturales",
+      "volume": "8",
+      "issue": "1",
+      "pages": "3–16",
+      "doi": "10.53287/xivu8492oe20n",
+      "record_check": "crossref"
+    },
+    {
+      "id": "ticona-quispe-2022",
+      "type": "article",
+      "authors": [
+        {
+          "family": "Ticona Quispe",
+          "given": "H."
+        },
+        {
+          "family": "Céspedes Paredes",
+          "given": "R."
+        },
+        {
+          "family": "Chipana Mendoza",
+          "given": "G.J."
+        }
+      ],
+      "year": 2022,
+      "title": "Calidad nutritiva de seis ecotipos de trigo (Triticum aestivum L.) en el municipio Charazani, valle interandino del departamento de La Paz",
+      "container": "Revista de Investigación e Innovación Agropecuaria y de Recursos Naturales",
+      "volume": "9",
+      "issue": "3",
+      "pages": "7–15",
+      "doi": "10.53287/ohlr9191yo77y",
+      "record_check": "crossref"
+    },
+    {
+      "id": "lopez-2003",
+      "type": "article",
+      "authors": [
+        {
+          "family": "López",
+          "given": "R.P."
+        }
+      ],
+      "year": 2003,
+      "title": "Diversidad florística y endemismo de los valles secos bolivianos",
+      "container": "Ecología en Bolivia",
+      "volume": "38",
+      "issue": "1",
+      "pages": "27–60",
+      "url": "https://www.scielo.org.bo/scielo.php?script=sci_arttext&pid=S1605-25282003000100004",
+      "record_check": "indexed-record"
+    },
+    {
+      "id": "quispe-choque-2024",
+      "type": "article",
+      "authors": [
+        {
+          "family": "Quispe Choque",
+          "given": "G."
+        },
+        {
+          "family": "Gutiérrez Limachi",
+          "given": "I."
+        },
+        {
+          "family": "Santivañez Aguilar",
+          "given": "A."
+        },
+        {
+          "family": "Huanca Alanoca",
+          "given": "N."
+        }
+      ],
+      "year": 2024,
+      "title": "Estabilidad fenotípica y tolerancia a la floración prematura en cultivares de cebolla de fotoperiodo intermedio en la región Altiplánica de Bolivia",
+      "container": "Journal of the Selva Andina Research Society",
+      "volume": "15",
+      "issue": "2",
+      "pages": "100–112",
+      "doi": "10.36610/j.jsars.2024.150200100",
+      "record_check": "crossref"
+    },
+    {
+      "id": "teran-cespedes-2023",
+      "type": "article",
+      "authors": [
+        {
+          "family": "Terán Céspedes",
+          "given": "R."
+        },
+        {
+          "family": "Claure Herrera",
+          "given": "A.A."
+        },
+        {
+          "family": "Alba Maydana",
+          "given": "R."
+        }
+      ],
+      "year": 2023,
+      "title": "La producción de avena (Avena sativa) en grano: un integrador agroecológico en los sistemas de producción familiar",
+      "container": "Revista de Investigación e Innovación Agropecuaria y de Recursos Naturales",
+      "volume": "10",
+      "issue": "2",
+      "pages": "41–51",
+      "doi": "10.53287/dfte6896cy60d",
+      "record_check": "crossref"
+    },
+    {
+      "id": "barrientos-llanos-2015",
+      "type": "article",
+      "authors": [
+        {
+          "family": "Barrientos Llanos",
+          "given": "H."
+        },
+        {
+          "family": "del Castillo Gutiérrez",
+          "given": "C.R."
+        },
+        {
+          "family": "García Cárdenas",
+          "given": "M."
+        }
+      ],
+      "year": 2015,
+      "title": "Análisis de crecimiento funcional, acumulación de biomasa y translocación de materia seca de ocho hortalizas cultivadas en invernadero",
+      "container": "Revista de Investigación e Innovación Agropecuaria y de Recursos Naturales",
+      "volume": "2",
+      "issue": "1",
+      "pages": "76–86",
+      "url": "https://www.scielo.org.bo/scielo.php?script=sci_arttext&pid=S2409-16182015000100010",
+      "record_check": "indexed-record"
+    },
+    {
+      "id": "ledezma-2013",
+      "type": "article",
+      "authors": [
+        {
+          "family": "Ledezma A.",
+          "given": "J."
+        },
+        {
+          "family": "Amaya L.",
+          "given": "M."
+        },
+        {
+          "family": "Magne S.",
+          "given": "C."
+        },
+        {
+          "family": "Ramos C.",
+          "given": "A.C."
+        },
+        {
+          "family": "Torrico S.",
+          "given": "J."
+        },
+        {
+          "family": "Quisberth R.",
+          "given": "E."
+        }
+      ],
+      "year": 2013,
+      "title": "Parasitoides para el control biológico de las moscas de la fruta en Santa Cruz",
+      "container": "T'inkazos",
+      "volume": "16",
+      "issue": "34",
+      "pages": "93–117",
+      "url": "https://www.scielo.org.bo/scielo.php?script=sci_arttext&pid=S1990-74512013000200006",
+      "record_check": "indexed-record"
+    },
+    {
+      "id": "yuste-lisbona-2012",
+      "type": "article",
+      "authors": [
+        {
+          "family": "Yuste-Lisbona",
+          "given": "F.J."
+        },
+        {
+          "family": "Santalla",
+          "given": "M."
+        },
+        {
+          "family": "Capel",
+          "given": "C."
+        },
+        {
+          "family": "García-Alcázar",
+          "given": "M."
+        },
+        {
+          "family": "De La Fuente",
+          "given": "M."
+        },
+        {
+          "family": "Capel",
+          "given": "J."
+        },
+        {
+          "family": "De Ron",
+          "given": "A.M."
+        },
+        {
+          "family": "Lozano",
+          "given": "R."
+        }
+      ],
+      "year": 2012,
+      "title": "Marker-based linkage map of Andean common bean (Phaseolus vulgaris L.) and mapping of QTLs underlying popping ability traits",
+      "container": "BMC Plant Biology",
+      "volume": "12",
+      "pages": "136",
+      "doi": "10.1186/1471-2229-12-136",
+      "record_check": "crossref"
+    },
+    {
+      "id": "lino-2016",
+      "type": "article",
+      "authors": [
+        {
+          "family": "Lino",
+          "given": "F."
+        },
+        {
+          "family": "Padilla",
+          "given": "V."
+        }
+      ],
+      "year": 2016,
+      "title": "El saber agrícola del Pueblo Tacana: Cultivos ancestrales de las comunidades San Silvestre, Macahua, Carmen del Emero y Tumupasa",
+      "container": "Apthapi",
+      "volume": "2",
+      "issue": "2",
+      "pages": "26–35",
+      "url": "https://apthapi.umsa.bo/index.php/ATP/article/view/148",
+      "record_check": "indexed-record"
+    },
+    {
+      "id": "aguilar-paredes-2021",
+      "type": "article",
+      "authors": [
+        {
+          "family": "Aguilar Paredes",
+          "given": "G.M."
+        },
+        {
+          "family": "Blanco Villacorta",
+          "given": "M.W."
+        }
+      ],
+      "year": 2021,
+      "title": "Evaluación de seis variedades de tomate (Solanum lycopersicum) en cultivo hidropónico con sustrato sólido en el municipio de El Alto",
+      "container": "Apthapi",
+      "volume": "7",
+      "issue": "3",
+      "pages": "2236–2241",
+      "url": "https://apthapi.umsa.bo/index.php/ATP/article/view/110",
+      "record_check": "indexed-record"
+    },
+    {
+      "id": "maiza-2015",
+      "type": "article",
+      "authors": [
+        {
+          "family": "Maiza",
+          "given": "B."
+        },
+        {
+          "family": "Siles",
+          "given": "M."
+        },
+        {
+          "family": "Ríos",
+          "given": "R."
+        },
+        {
+          "family": "Gabriel",
+          "given": "J."
+        }
+      ],
+      "year": 2015,
+      "title": "Comportamiento de catorce líneas mejoradas de arveja (Pisum sativum L.) en la zona de Challapata, Oruro",
+      "container": "Journal of the Selva Andina Research Society",
+      "volume": "6",
+      "issue": "1",
+      "pages": "10–22",
+      "url": "https://www.scielo.org.bo/scielo.php?script=sci_arttext&pid=S2072-92942015000100003",
+      "record_check": "indexed-record"
+    },
+    {
+      "id": "gonzales-2011",
+      "type": "article",
+      "authors": [
+        {
+          "family": "Gonzáles",
+          "given": "M."
+        },
+        {
+          "family": "Loza-Murguía",
+          "given": "M."
+        },
+        {
+          "family": "Smeltekop",
+          "given": "H."
+        },
+        {
+          "family": "Cuba",
+          "given": "N."
+        },
+        {
+          "family": "Almanza",
+          "given": "J.C."
+        },
+        {
+          "family": "Ruiz",
+          "given": "M."
+        }
+      ],
+      "year": 2011,
+      "title": "Dinámica poblacional de adultos de la mosca boliviana de la fruta Anastrepha sp. (Díptera: Tephritidae) en el Municipio de Coroico, Departamento de La Paz, Bolivia",
+      "container": "Journal of the Selva Andina Research Society",
+      "volume": "2",
+      "issue": "2",
+      "pages": "2–12",
+      "url": "https://www.scielo.org.bo/scielo.php?script=sci_arttext&pid=S2072-92942011000200002",
+      "record_check": "indexed-record"
+    },
+    {
+      "id": "gonzales-torrico-2022",
+      "type": "article",
+      "authors": [
+        {
+          "family": "Gonzales-Torrico",
+          "given": "E.M."
+        },
+        {
+          "family": "Pacasa-Quisbert",
+          "given": "F."
+        },
+        {
+          "family": "Hurtado-Barrero",
+          "given": "J."
+        }
+      ],
+      "year": 2022,
+      "title": "Sistemas de producción biointensiva y tradicional sobre parámetros agronómicos de hortalizas",
+      "container": "Journal of the Selva Andina Biosphere",
+      "volume": "10",
+      "issue": "1",
+      "pages": "57–65",
+      "doi": "10.36610/j.jsab.2022.100100057",
+      "record_check": "crossref"
+    },
+    {
+      "id": "candia-2018",
+      "type": "article",
+      "authors": [
+        {
+          "family": "Candia Pacheco",
+          "given": "L.R."
+        },
+        {
+          "family": "Quiroga Sossa",
+          "given": "M."
+        }
+      ],
+      "year": 2018,
+      "title": "Producción de acelga (Beta vulgaris) en sistema vertical a diferentes distancias en ambiente protegido",
+      "container": "Revista de Investigación e Innovación Agropecuaria y de Recursos Naturales",
+      "volume": "5",
+      "issue": "2",
+      "pages": "101–116",
+      "url": "https://www.scielo.org.bo/scielo.php?script=sci_arttext&pid=S2409-16182018000200012",
+      "record_check": "indexed-record"
+    },
+    {
+      "id": "choque-2021",
+      "type": "article",
+      "authors": [
+        {
+          "family": "Choque P.",
+          "given": "G.N."
+        },
+        {
+          "family": "Oviedo F.",
+          "given": "E."
+        },
+        {
+          "family": "Mamani R.",
+          "given": "F."
+        },
+        {
+          "family": "Aparicio P.",
+          "given": "J.J."
+        }
+      ],
+      "year": 2021,
+      "title": "Producción de semilla a partir de brotes de tres variedades de papas nativas (Saq'ampaya, Imilla Negra y Waych'a) bajo ambiente protegido tipo túnel - La Paz",
+      "container": "Revista de Investigación e Innovación Agropecuaria y de Recursos Naturales",
+      "volume": "8",
+      "issue": "2",
+      "pages": "46–53",
+      "doi": "10.53287/txas9876tc90q",
+      "record_check": "crossref"
+    },
+    {
+      "id": "blanco-chura-2020",
+      "type": "article",
+      "authors": [
+        {
+          "family": "Blanco Chura",
+          "given": "A."
+        },
+        {
+          "family": "Arragan Tancara",
+          "given": "F.B."
+        }
+      ],
+      "year": 2020,
+      "title": "Concentraciones de Abono Orgánico Líquido Aeróbico (AOLA) en el cultivo de brócoli (Brassica oleracea) mediante riego por goteo",
+      "container": "Revista de Investigación e Innovación Agropecuaria y de Recursos Naturales",
+      "volume": "7",
+      "issue": "2",
+      "pages": "66–72",
+      "url": "https://www.scielo.org.bo/scielo.php?script=sci_arttext&pid=S2409-16182020000200009",
+      "record_check": "indexed-record"
+    },
+    {
+      "id": "ceppi-2008",
+      "type": "article",
+      "authors": [
+        {
+          "family": "Ceppi de Lecco",
+          "given": "C."
+        },
+        {
+          "family": "Castillo",
+          "given": "I.P."
+        }
+      ],
+      "year": 2008,
+      "title": "Caracterización de cepas y vinos Syrah y Cabernet Sauvignon en cuatro zonas del Valle Central de Tarija",
+      "container": "Revista Boliviana de Química",
+      "volume": "25",
+      "issue": "1",
+      "pages": "62–69",
+      "url": "https://www.scielo.org.bo/scielo.php?script=sci_arttext&pid=S0250-54602008000100010",
+      "record_check": "indexed-record"
+    },
+    {
+      "id": "quelali-2024",
+      "type": "article",
+      "authors": [
+        {
+          "family": "Quelali Mamani",
+          "given": "L."
+        },
+        {
+          "family": "Morales Magne",
+          "given": "H.N."
+        }
+      ],
+      "year": 2024,
+      "title": "Análisis técnico y económico de los sistemas agroforestales (SAF's) que emplean los productores de banano en el municipio de Alto Beni (Análisis de la producción y problemáticas del banano)",
+      "container": "Apthapi",
+      "volume": "10",
+      "issue": "3",
+      "pages": "2744–2757",
+      "doi": "10.53287/nvpx9453ja94j",
+      "record_check": "crossref"
+    },
+    {
+      "id": "ticona-quispe-2023",
+      "type": "article",
+      "authors": [
+        {
+          "family": "Ticona Quispe",
+          "given": "C."
+        },
+        {
+          "family": "Choque Tarqui",
+          "given": "C.E."
+        },
+        {
+          "family": "Mamani",
+          "given": "E."
+        }
+      ],
+      "year": 2023,
+      "title": "Evaluación agronómica de cuatro variedades de platanos (Musa paradisiaca) en la Estación Experimental de Sapecho",
+      "container": "Apthapi",
+      "volume": "9",
+      "issue": "1",
+      "pages": "2488–2494",
+      "doi": "10.53287/guth6633mb18g",
+      "record_check": "crossref"
+    },
+    {
+      "id": "mamani-pucho-2019",
+      "type": "article",
+      "authors": [
+        {
+          "family": "Mamani Pucho",
+          "given": "A."
+        },
+        {
+          "family": "Ticona Aliaga",
+          "given": "J."
+        }
+      ],
+      "year": 2019,
+      "title": "Evaluación del comportamiento agronómico de la variedad “Red Lady” en la producción de papaya (Carica papaya L.), en la localidad de Bajo Inicua, del municipio de Palos Blancos",
+      "container": "Apthapi",
+      "volume": "5",
+      "issue": "1",
+      "pages": "1464–1473",
+      "url": "https://apthapi.umsa.bo/index.php/ATP/article/view/25",
+      "record_check": "indexed-record"
+    },
+    {
+      "id": "palombo-2024",
+      "type": "article",
+      "authors": [
+        {
+          "family": "Palombo",
+          "given": "N.E."
+        },
+        {
+          "family": "Weiss-Schneeweiss",
+          "given": "H."
+        },
+        {
+          "family": "Carrizo García",
+          "given": "C."
+        }
+      ],
+      "year": 2024,
+      "title": "Evolutionary relationships, hybridization and diversification under domestication of the locoto chile (Capsicum pubescens) and its wild relatives",
+      "container": "Frontiers in Plant Science",
+      "volume": "15",
+      "pages": "1353991",
+      "doi": "10.3389/fpls.2024.1353991",
+      "record_check": "crossref"
+    },
+    {
+      "id": "van-zonneveld-2015",
+      "type": "article",
+      "authors": [
+        {
+          "family": "van Zonneveld",
+          "given": "M."
+        },
+        {
+          "family": "Ramirez",
+          "given": "M."
+        },
+        {
+          "family": "Williams",
+          "given": "D.E."
+        },
+        {
+          "family": "Petz",
+          "given": "M."
+        },
+        {
+          "family": "Meckelmann",
+          "given": "S."
+        },
+        {
+          "family": "Avila",
+          "given": "T."
+        },
+        {
+          "family": "Bejarano",
+          "given": "C."
+        },
+        {
+          "family": "Ríos",
+          "given": "L."
+        },
+        {
+          "family": "Peña",
+          "given": "K."
+        },
+        {
+          "family": "Jäger",
+          "given": "M."
+        },
+        {
+          "family": "Libreros",
+          "given": "D."
+        },
+        {
+          "family": "Amaya",
+          "given": "K."
+        },
+        {
+          "family": "Scheldeman",
+          "given": "X."
+        }
+      ],
+      "year": 2015,
+      "title": "Screening genetic resources of Capsicum peppers in their primary center of diversity in Bolivia and Peru",
+      "container": "PLoS ONE",
+      "volume": "10",
+      "issue": "9",
+      "pages": "e0134663",
+      "doi": "10.1371/journal.pone.0134663",
+      "record_check": "crossref"
+    },
+    {
+      "id": "choquechambi-2019",
+      "type": "article",
+      "authors": [
+        {
+          "family": "Choquechambi",
+          "given": "L.A."
+        },
+        {
+          "family": "Callisaya",
+          "given": "I.R."
+        },
+        {
+          "family": "Ramos",
+          "given": "A."
+        },
+        {
+          "family": "Bosque",
+          "given": "H."
+        },
+        {
+          "family": "Mújica",
+          "given": "A."
+        },
+        {
+          "family": "Jacobsen",
+          "given": "S.-E."
+        },
+        {
+          "family": "Sørensen",
+          "given": "M."
+        },
+        {
+          "family": "Leidi",
+          "given": "E.O."
+        }
+      ],
+      "year": 2019,
+      "title": "Assessing the nutritional value of root and tuber crops from Bolivia and Peru",
+      "container": "Foods",
+      "volume": "8",
+      "issue": "11",
+      "pages": "526",
+      "doi": "10.3390/foods8110526",
+      "record_check": "crossref"
+    },
+    {
+      "id": "soriano-2017",
+      "type": "article",
+      "authors": [
+        {
+          "family": "Soriano",
+          "given": "M."
+        },
+        {
+          "family": "Mohren",
+          "given": "F."
+        },
+        {
+          "family": "Ascarrunz",
+          "given": "N."
+        },
+        {
+          "family": "Dressler",
+          "given": "W."
+        },
+        {
+          "family": "Peña-Claros",
+          "given": "M."
+        }
+      ],
+      "year": 2017,
+      "title": "Socio-ecological costs of Amazon nut and timber production at community household forests in the Bolivian Amazon",
+      "container": "PLoS ONE",
+      "volume": "12",
+      "issue": "2",
+      "pages": "e0170594",
+      "doi": "10.1371/journal.pone.0170594",
+      "record_check": "crossref"
+    },
+    {
+      "id": "araujo-murakami-2021",
+      "type": "article",
+      "authors": [
+        {
+          "family": "Araujo-Murakami",
+          "given": "A."
+        },
+        {
+          "family": "Milliken",
+          "given": "W."
+        },
+        {
+          "family": "Klitgaard",
+          "given": "B."
+        },
+        {
+          "family": "Carrion-Cuellar",
+          "given": "A.M."
+        },
+        {
+          "family": "Vargas-Lucindo",
+          "given": "S."
+        },
+        {
+          "family": "Parada-Arias",
+          "given": "R."
+        },
+        {
+          "family": "Alvez de Oliveira",
+          "given": "P.S."
+        },
+        {
+          "family": "Vasquez-Colomo",
+          "given": "G."
+        }
+      ],
+      "year": 2021,
+      "title": "Diversidad, estructura y composición florística de los bosques de tierra firme y várzea en el oeste de Pando, Bolivia",
+      "container": "Ecología en Bolivia",
+      "volume": "56",
+      "issue": "2",
+      "pages": "78–90",
+      "url": "https://www.scielo.org.bo/pdf/reb/v56n2/v56n2-a03.pdf",
+      "record_check": "indexed-record"
+    },
+    {
+      "id": "campos-2016",
+      "type": "article",
+      "authors": [
+        {
+          "family": "Campos",
+          "given": "H."
+        },
+        {
+          "family": "Lazarte",
+          "given": "L."
+        },
+        {
+          "family": "Ramírez",
+          "given": "K."
+        },
+        {
+          "family": "Meneses",
+          "given": "R."
+        },
+        {
+          "family": "Espinoza",
+          "given": "J."
+        },
+        {
+          "family": "Achá",
+          "given": "N."
+        }
+      ],
+      "year": 2016,
+      "title": "Recuperación y valorización de cactáceas, para uso forrajero, como una forma de adaptación al cambio climático para apoyar la producción animal en zonas áridas y semiáridas de Bolivia",
+      "container": "Revista Ciencia, Tecnología e Innovación",
+      "volume": "13",
+      "issue": "14",
+      "pages": "815–826",
+      "url": "https://www.scielo.org.bo/scielo.php?script=sci_arttext&pid=S2225-87872016000200006",
+      "record_check": "indexed-record"
+    },
+    {
+      "id": "quelali-2025",
+      "type": "article",
+      "authors": [
+        {
+          "family": "Quelali Mamani",
+          "given": "L."
+        },
+        {
+          "family": "Morales Magne",
+          "given": "H.N."
+        }
+      ],
+      "year": 2025,
+      "title": "Conocimiento técnico y percepción del riesgo de los productores de Alto Beni frente a la leprosis de los cítricos: un diagnóstico participativo",
+      "container": "Apthapi",
+      "volume": "11",
+      "issue": "2",
+      "pages": "2871–2883",
+      "doi": "10.53287/swks7378cx54d",
+      "record_check": "crossref"
+    },
+    {
+      "id": "aruquipa-2016",
+      "type": "article",
+      "authors": [
+        {
+          "family": "Aruquipa",
+          "given": "R."
+        },
+        {
+          "family": "Trigo",
+          "given": "R."
+        },
+        {
+          "family": "Bosque",
+          "given": "H."
+        },
+        {
+          "family": "Mercado",
+          "given": "G."
+        },
+        {
+          "family": "Condori",
+          "given": "J."
+        }
+      ],
+      "year": 2016,
+      "title": "El isaño (Tropaeolum tuberosum) un cultivo de consumo y medicina tradicional en Huatacana para el beneficio de la población boliviana",
+      "container": "Revista de Investigación e Innovación Agropecuaria y de Recursos Naturales",
+      "volume": "3",
+      "issue": "2",
+      "pages": "146–151",
+      "url": "https://www.scielo.org.bo/scielo.php?script=sci_arttext&pid=S2409-16182016000200004",
+      "record_check": "indexed-record"
+    },
+    {
+      "id": "ticona-guanto-2016",
+      "type": "article",
+      "authors": [
+        {
+          "family": "Ticona Guanto",
+          "given": "O."
+        },
+        {
+          "family": "Céspedes",
+          "given": "R."
+        },
+        {
+          "family": "Martínez",
+          "given": "Z."
+        },
+        {
+          "family": "Chipana",
+          "given": "G."
+        }
+      ],
+      "year": 2016,
+      "title": "Aplicación de biol y riego por aspersión en la producción de cebada forrajera (Hordeum vulgare) en el municipio de Viacha",
+      "container": "Revista de Investigación e Innovación Agropecuaria y de Recursos Naturales",
+      "volume": "3",
+      "issue": "1",
+      "pages": "39–47",
+      "url": "https://www.scielo.org.bo/scielo.php?script=sci_arttext&pid=S2409-16182016000100006",
+      "record_check": "indexed-record"
+    },
+    {
+      "id": "carrasco-nina-2018",
+      "type": "article",
+      "authors": [
+        {
+          "family": "Carrasco Nina",
+          "given": "K.E."
+        },
+        {
+          "family": "Chilon Camacho",
+          "given": "E."
+        },
+        {
+          "family": "Mena Herrera",
+          "given": "C."
+        }
+      ],
+      "year": 2018,
+      "title": "Efecto de tres niveles de abono orgánico líquido aeróbico en la producción de espinaca (Spinacea oleracea L.) en el Centro Experimental Cota Cota",
+      "container": "Revista de Investigación e Innovación Agropecuaria y de Recursos Naturales",
+      "volume": "5",
+      "issue": "1",
+      "pages": "79–88",
+      "url": "https://www.scielo.org.bo/scielo.php?script=sci_arttext&pid=S2409-16182018000100010",
+      "record_check": "indexed-record"
+    },
+    {
+      "id": "diaz-reviriego-2016",
+      "type": "article",
+      "authors": [
+        {
+          "family": "Díaz-Reviriego",
+          "given": "I."
+        },
+        {
+          "family": "González-Segura",
+          "given": "L."
+        },
+        {
+          "family": "Fernández-Llamazares",
+          "given": "Á."
+        },
+        {
+          "family": "Howard",
+          "given": "P.L."
+        },
+        {
+          "family": "Molina",
+          "given": "J.L."
+        },
+        {
+          "family": "Reyes-García",
+          "given": "V."
+        }
+      ],
+      "year": 2016,
+      "title": "Social organization influences the exchange and species richness of medicinal plants in Amazonian homegardens",
+      "container": "Ecology and Society",
+      "volume": "21",
+      "issue": "1",
+      "pages": "1",
+      "doi": "10.5751/ES-07944-210101",
+      "record_check": "crossref"
+    },
+    {
+      "id": "espejo-quispe-2023b",
+      "type": "article",
+      "authors": [
+        {
+          "family": "Espejo Quispe",
+          "given": "F."
+        }
+      ],
+      "year": 2023,
+      "title": "Recuperación de suelo abandonado ex cocal (Erythroxylum coca var. coca) mediante el manejo orgánico de sábila (Aloe vera barbadensis M.), en Nor Yungas de Bolivia",
+      "container": "Revista de Investigación e Innovación Agropecuaria y de Recursos Naturales",
+      "volume": "10",
+      "issue": "3",
+      "pages": "29–38",
+      "doi": "10.53287/vsck1816ar39i",
+      "record_check": "crossref"
+    },
+    {
+      "id": "mayta-riveros-2023",
+      "type": "article",
+      "authors": [
+        {
+          "family": "Mayta Riveros",
+          "given": "E."
+        },
+        {
+          "family": "Manzaneda Delgado",
+          "given": "F."
+        }
+      ],
+      "year": 2023,
+      "title": "Comportamiento agronómico de diez variedades de yuca (Manihot esculenta Crantz), en la Estación Experimental Sapecho - Alto Beni",
+      "container": "Revista de Investigación e Innovación Agropecuaria y de Recursos Naturales",
+      "volume": "10",
+      "issue": "2",
+      "pages": "114–125",
+      "doi": "10.53287/jokm8050ea90h",
+      "record_check": "crossref"
+    },
+    {
+      "id": "mamani-callisaya-2021",
+      "type": "article",
+      "authors": [
+        {
+          "family": "Mamani Callisaya",
+          "given": "D."
+        },
+        {
+          "family": "Tinco Mamani",
+          "given": "E."
+        }
+      ],
+      "year": 2021,
+      "title": "Efecto de métodos de escarificación de la semilla de lúcumo (Pouteria lúcuma (Ruiz & Pav.) Kuntze)",
+      "container": "Apthapi",
+      "volume": "7",
+      "issue": "2",
+      "pages": "2158–2163",
+      "url": "https://apthapi.umsa.bo/index.php/ATP/article/view/100",
+      "record_check": "indexed-record"
+    },
+    {
+      "id": "mendoza-2021",
+      "type": "article",
+      "authors": [
+        {
+          "family": "Mendoza",
+          "given": "F.M."
+        },
+        {
+          "family": "Ortuño Rojas",
+          "given": "L.H."
+        }
+      ],
+      "year": 2021,
+      "title": "Evaluación del efecto de soluciones nutritivas con fertirrigación en variedades de pimiento morrón (Capsicum annuum L.)",
+      "container": "Apthapi",
+      "volume": "7",
+      "issue": "1",
+      "pages": "2152–2159",
+      "url": "https://apthapi.umsa.bo/index.php/ATP/article/view/83",
+      "record_check": "indexed-record"
+    },
+    {
+      "id": "sucojayo-2021",
+      "type": "article",
+      "authors": [
+        {
+          "family": "Sucojayo Choque",
+          "given": "E."
+        },
+        {
+          "family": "Tarqui Delgado",
+          "given": "M."
+        },
+        {
+          "family": "Bosque Sanchez",
+          "given": "H.D."
+        },
+        {
+          "family": "Murillo Oporto",
+          "given": "W.A."
+        }
+      ],
+      "year": 2021,
+      "title": "Producción de plantines de frutilla (Fragaria sp.) con la aplicación de enraizadores naturales, en esquejes, bajo ambiente protegido",
+      "container": "Apthapi",
+      "volume": "7",
+      "issue": "2",
+      "pages": "2119–2133",
+      "url": "https://apthapi.umsa.bo/index.php/ATP/article/view/96",
+      "record_check": "indexed-record"
+    },
+    {
+      "id": "mamani-clemente-2021",
+      "type": "article",
+      "authors": [
+        {
+          "family": "Mamani Clemente",
+          "given": "S.E."
+        },
+        {
+          "family": "Blanco Villacorta",
+          "given": "M.W."
+        },
+        {
+          "family": "Vicente Rojas",
+          "given": "J.J."
+        }
+      ],
+      "year": 2021,
+      "title": "Evaluación de tres variedades de albahaca (Ocimum basilicum l.) en tres soluciones nutritivas en Sistema Hidropónico de raíz flotante en el Municipio de El Alto",
+      "container": "Apthapi",
+      "volume": "7",
+      "issue": "3",
+      "pages": "2201–2207",
+      "url": "https://apthapi.umsa.bo/index.php/ATP/article/view/106",
+      "record_check": "indexed-record"
+    },
+    {
+      "id": "ticona-quenta-2023",
+      "type": "article",
+      "authors": [
+        {
+          "family": "Ticona Quenta",
+          "given": "M.E."
+        },
+        {
+          "family": "Fernández Chávez",
+          "given": "C.M."
+        }
+      ],
+      "year": 2023,
+      "title": "Comparación de diferentes frecuencias de iluminación con luz led en el cultivo de menta (Mentha piperita L.)",
+      "container": "Apthapi",
+      "volume": "9",
+      "issue": "1",
+      "pages": "2477–2487",
+      "doi": "10.53287/txbn5623vk83k",
+      "record_check": "crossref"
+    },
+    {
+      "id": "valdivieso-2025",
+      "type": "article",
+      "authors": [
+        {
+          "family": "Valdivieso",
+          "given": "F."
+        },
+        {
+          "family": "Bravo",
+          "given": "J.A."
+        },
+        {
+          "family": "Mollinedo",
+          "given": "P."
+        }
+      ],
+      "year": 2025,
+      "title": "Chuño prepared experimentally from three varieties of Bolivian potatoes (Solanum spp.): starch extraction, amylose quantification, and microscopy imaging",
+      "container": "Revista Boliviana de Química",
+      "volume": "42",
+      "issue": "1",
+      "pages": "16–25",
+      "url": "https://www.scielo.org.bo/scielo.php?script=sci_arttext&pid=S0250-54602025000100016",
+      "record_check": "indexed-record"
+    },
+    {
+      "id": "agreda-2009",
+      "type": "article",
+      "authors": [
+        {
+          "family": "Agreda Vargas",
+          "given": "A."
+        },
+        {
+          "family": "Cuajera Nahui",
+          "given": "D."
+        }
+      ],
+      "year": 2009,
+      "title": "Manejo de frutales (Passiflora mollisima y Prunus persica) en asociación con cultivos agrícolas y plantas arbóreas nativas en las comunidades de Totorani, Capellani y Chacapaya, cantón Sipe Sipe, provincia Quillacollo, Cochabamba",
+      "container": "Acta Nova",
+      "volume": "4",
+      "issue": "2-3",
+      "pages": "201–216",
+      "url": "https://www.scielo.org.bo/scielo.php?script=sci_arttext&pid=S1683-07892009000100002",
+      "record_check": "indexed-record"
+    },
+    {
+      "id": "toledo-1996",
+      "type": "article",
+      "authors": [
+        {
+          "family": "Toledo Gutiérrez",
+          "given": "M."
+        }
+      ],
+      "year": 1996,
+      "title": "Etnobotánica de los chiquitanos de la región de Lomerío, en Santa Cruz, Bolivia",
+      "container": "Ecología en Bolivia",
+      "volume": "27",
+      "pages": "31–42",
+      "url": "https://www.scielo.org.bo/scielo.php?script=sci_arttext&pid=S1605-25281996000200031",
+      "record_check": "indexed-record"
+    },
+    {
+      "id": "ayma-2011",
+      "type": "article",
+      "authors": [
+        {
+          "family": "Ayma Romay",
+          "given": "A.I."
+        }
+      ],
+      "year": 2011,
+      "title": "Beneficios y maleficios de los árboles para los campesinos y su rol en el arreglo de sistemas agroforestales tradicionales en el Norte de Independencia, Bolivia",
+      "container": "Acta Nova",
+      "volume": "5",
+      "issue": "2",
+      "pages": "225–246",
+      "url": "https://www.scielo.org.bo/scielo.php?script=sci_arttext&pid=S1683-07892011000200002",
+      "record_check": "indexed-record"
+    },
+    {
+      "id": "taboada-1997",
+      "type": "article",
+      "authors": [
+        {
+          "family": "Taboada",
+          "given": "C."
+        },
+        {
+          "family": "Salm",
+          "given": "H."
+        }
+      ],
+      "year": 1997,
+      "title": "Caracterización morfológica y contenido de bixina en diferentes variedades de achiote (Bixa orellana) de los Yungas de La Paz",
+      "container": "Ecología en Bolivia",
+      "volume": "29",
+      "pages": "45–50",
+      "url": "https://www.scielo.org.bo/scielo.php?script=sci_arttext&pid=S1605-25281997000100045",
+      "record_check": "indexed-record"
+    },
+    {
+      "id": "vargas-1997",
+      "type": "article",
+      "authors": [
+        {
+          "family": "Vargas R.",
+          "given": "L."
+        }
+      ],
+      "year": 1997,
+      "title": "Vida y Medicina Tradicional de los Mosetenes de Muchanes",
+      "container": "Ecología en Bolivia",
+      "volume": "29",
+      "pages": "19–44",
+      "url": "https://www.scielo.org.bo/scielo.php?script=sci_arttext&pid=S1605-25281997000100019",
+      "record_check": "indexed-record"
+    },
+    {
+      "id": "coppens-2014",
+      "type": "article",
+      "authors": [
+        {
+          "family": "Coppens",
+          "given": "H."
+        }
+      ],
+      "year": 2014,
+      "title": "El Sistema Agroforestal de Tarata - Bolivia: una adopción dependiente de los conocimientos, actitudes y prácticas de los agricultores en relación con la implementación de un nuevo sistema",
+      "container": "Acta Nova",
+      "volume": "6",
+      "issue": "3",
+      "pages": "268–287",
+      "url": "https://www.scielo.org.bo/scielo.php?script=sci_arttext&pid=S1683-07892014000100007",
+      "record_check": "indexed-record"
+    },
+    {
+      "id": "enriquez-2013",
+      "type": "article",
+      "authors": [
+        {
+          "family": "Enriquez E.",
+          "given": "R."
+        }
+      ],
+      "year": 2013,
+      "title": "Productos agroindustriales con alto valor nutricional en la Amazonía boliviana",
+      "container": "Tinkazos",
+      "volume": "16",
+      "issue": "34",
+      "pages": "119–131",
+      "url": "https://www.scielo.org.bo/scielo.php?script=sci_arttext&pid=S1990-74512013000200007",
+      "record_check": "indexed-record"
+    },
+    {
+      "id": "chambi-2012",
+      "type": "article",
+      "authors": [
+        {
+          "family": "Chambi",
+          "given": "L.J."
+        },
+        {
+          "family": "Orsag",
+          "given": "V."
+        },
+        {
+          "family": "Niura",
+          "given": "A."
+        }
+      ],
+      "year": 2012,
+      "title": "Evaluación de la presencia de metales pesados y arsénico en suelos agrícolas y cultivos en tres micro-cuencas del municipio de Poopó",
+      "container": "Revista Boliviana de Química",
+      "volume": "29",
+      "issue": "1",
+      "pages": "111–119",
+      "url": "https://www.scielo.org.bo/scielo.php?script=sci_arttext&pid=S0250-54602012000100012",
+      "record_check": "indexed-record"
     }
   ],
   "crops": [
@@ -2473,7 +4721,8 @@
           "kind": "antinutrient",
           "text": "Bitter saponins are concentrated in the outer seed layers; grain is usually dehulled or polished and washed before use, and low-saponin ('sweet') cultivars are being developed.",
           "refs": [
-            "nowak-2016"
+            "nowak-2016",
+            "el-hazzam-2020"
           ],
           "checked": true
         },
@@ -2498,6 +4747,14 @@
           "text": "Grown in the highlands of Totora, Cochabamba, Bolivia (source, p. 14).",
           "refs": [
             "villarroel-2021"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Grown in two of six farming communities surveyed in the Serranía del Iñao, Chuquisaca (source, p. 187).",
+          "refs": [
+            "churqui-2014"
           ],
           "checked": true
         }
@@ -2624,6 +4881,22 @@
             "he-2002"
           ],
           "checked": true
+        },
+        {
+          "kind": "bioactive",
+          "text": "In three Ethiopian varieties of this species, the seeds contained 328 to 487 mg of squalene per 100 g of dry matter.",
+          "refs": [
+            "amare-2021"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Ten early lines were compared in a field trial at Alcalá, in the valleys of Chuquisaca, Bolivia, in 2023–2024 (source, pp. 48–49).",
+          "refs": [
+            "mamani-vargas-2026"
+          ],
+          "checked": true
         }
       ],
       "flags": [
@@ -2743,6 +5016,14 @@
           "text": "Seed oil with linoleic acid as the main fatty acid and a high tocopherol content (reported jointly for quinoa and cañahua).",
           "refs": [
             "repo-carrasco-2003"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "In 28 cultivars from the Bolivian Altiplano, linoleic and oleic acid were among the main fatty acids; those with light brown grains had the most phenols and flavonoids.",
+          "refs": [
+            "limachi-2023"
           ],
           "checked": true
         },
@@ -2897,6 +5178,14 @@
             "ine-2015-censo"
           ],
           "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Sown by 25 % of the farmers surveyed in Puerto Mayor Carabuco, in the northern Altiplano of La Paz, Bolivia, in 2010–2012; little of it is eaten there (source, p. 49).",
+          "refs": [
+            "chipana-mendoza-2014"
+          ],
+          "checked": true
         }
       ],
       "flags": [],
@@ -3014,9 +5303,9 @@
         },
         {
           "kind": "context",
-          "text": "Clinical evidence for the health effects attributed to maca is limited.",
+          "text": "Evidence that maca improves sexual function is limited: a systematic review found only four small trials.",
           "refs": [
-            "wang-zhu-2019"
+            "shin-2010"
           ],
           "checked": true
         },
@@ -3025,6 +5314,14 @@
           "text": "In 2014, five producers in La Paz, Bolivia, held organic certification for maca (source, p. 40).",
           "refs": [
             "agrecol-2018"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Had almost disappeared as a crop in Bolivia; plantations were reported in 2013 to be expanding in La Paz, Potosí, Oruro and Cochabamba (source, p. 74).",
+          "refs": [
+            "valdivia-zambrana-2013"
           ],
           "checked": true
         }
@@ -3121,13 +5418,14 @@
           "kind": "bioactive",
           "text": "Anthocyanins (cyanidin-3-glucoside, pelargonidin-3-glucoside and peonidin-3-glucoside, with acylated forms), together with p-coumaric and ferulic acids and quercetin derivatives.",
           "refs": [
-            "pedreschi-2007"
+            "pedreschi-2007",
+            "chuntakaruk-2021"
           ],
           "checked": true
         },
         {
           "kind": "context",
-          "text": "Reported health effects of purple-corn phenolics come mainly from cell and animal studies; evidence from human studies is limited.",
+          "text": "A review of the health effects of purple-corn phenolics finds promising evidence from cell and animal studies and calls for more research on their value for human health.",
           "refs": [
             "lao-2017"
           ],
@@ -3135,7 +5433,7 @@
         },
         {
           "kind": "context",
-          "text": "In Bolivia the purple maize type called kulli is grown mainly in the inter-Andean valleys and the Chaco; yields are low and local varieties are little studied, according to a review.",
+          "text": "In Bolivia the purple maize type called kulli is grown mainly in the inter-Andean valleys and the Chaco; yields are low and local varieties are little studied, according to a review (source, p. 117).",
           "refs": [
             "choque-colque-2026"
           ],
@@ -3255,6 +5553,22 @@
           "text": "Grown in the highlands of the municipality of Totora, Cochabamba, Bolivia (source, p. 14).",
           "refs": [
             "villarroel-2021"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "One of the two main crops of Pucarani, La Paz, Bolivia, with potato (source, p. 53).",
+          "refs": [
+            "teran-2022"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Grown as cattle fodder on the Bolivian Altiplano; the variety IBTA-80 was tested with liquid manure and sprinkler irrigation at Choquenaira, near Viacha, La Paz (source, p. 39).",
+          "refs": [
+            "ticona-guanto-2016"
           ],
           "checked": true
         }
@@ -3382,6 +5696,14 @@
             "ine-2015-censo"
           ],
           "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Named with potato as a staple energy food of Sacaca, in the north of Potosí, Bolivia, where farming depends on rain (source, p. 427).",
+          "refs": [
+            "aguilar-2009"
+          ],
+          "checked": true
         }
       ],
       "flags": [],
@@ -3505,6 +5827,22 @@
           "text": "Grown by farming families in the valleys and highlands of Totora, Cochabamba, Bolivia.",
           "refs": [
             "villarroel-2021"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Fifteen bread wheats were compared at the Patacamaya experimental station, in the Altiplano of La Paz, Bolivia, in 2022–2023 (source, p. 7).",
+          "refs": [
+            "mamani-vargas-2024"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Farmers in the inter-Andean valleys of Charazani, La Paz, Bolivia, grow local types of wheat, mostly for their own food (source, p. 8).",
+          "refs": [
+            "ticona-quispe-2022"
           ],
           "checked": true
         }
@@ -3633,6 +5971,14 @@
             "villarroel-2021"
           ],
           "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Five types of oats for grain were tested in the valleys of Mocomoco, La Paz, Bolivia (source, p. 42).",
+          "refs": [
+            "teran-cespedes-2023"
+          ],
+          "checked": true
         }
       ],
       "flags": [],
@@ -3753,6 +6099,14 @@
             "villarroel-2021"
           ],
           "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Six varieties were compared under irrigation in San Buenaventura, in the Amazonian north of La Paz, Bolivia; the best dry-season yield was about 5 t/ha (source, abstract).",
+          "refs": [
+            "cordero-flores-2021"
+          ],
+          "checked": true
         }
       ],
       "flags": [],
@@ -3869,6 +6223,14 @@
         },
         {
           "kind": "bioactive",
+          "text": "In ten cultivars, 96–99 % of the glucosinolates were glucoaubrietin. Boiling, baking and microwaving did not change the content.",
+          "refs": [
+            "campos-2019"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "bioactive",
           "text": "Highest antioxidant capacity and phenolic, anthocyanin and carotenoid contents of the four Andean tuber crops compared (native potato, isaño, oca and papalisa).",
           "refs": [
             "campos-2006"
@@ -3888,6 +6250,22 @@
           "text": "Grown on 118.3 ha in Bolivia in 2012–2013, according to the agricultural census (p. 52).",
           "refs": [
             "ine-2015-censo"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Compared with arracacha and yacón in samples from farmers’ fields in Bolivia and Peru, it had the most protein.",
+          "refs": [
+            "choquechambi-2019"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Five local varieties are grown in the community of Huatacana, Mocomoco, La Paz, Bolivia, where isaño is eaten and used in traditional medicine; output is small because demand is low.",
+          "refs": [
+            "aruquipa-2016"
           ],
           "checked": true
         }
@@ -4027,6 +6405,14 @@
             "villarroel-2021"
           ],
           "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Among the main crops of the community of Huatacana, Mocomoco, La Paz, Bolivia (source, p. 147), where it is grown together with isaño.",
+          "refs": [
+            "aruquipa-2016"
+          ],
+          "checked": true
         }
       ],
       "flags": [],
@@ -4151,6 +6537,14 @@
             "churqui-2014"
           ],
           "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "The native varieties Saq'ampaya, Imilla Negra and Waych'a were grown for seed in two communities near Tiahuanacu and Taraco, La Paz, Bolivia (source, pp. 46, 48).",
+          "refs": [
+            "choque-2021"
+          ],
+          "checked": true
         }
       ],
       "flags": [],
@@ -4257,9 +6651,25 @@
       "notes": [
         {
           "kind": "context",
+          "text": "A traditional high-altitude tuber in Bolivia, grown at 3,000–4,000 m; three local ecotypes were tested in an irrigation trial at Choquenaira, near Viacha, La Paz (source, p. 2382).",
+          "refs": [
+            "choque-arragan-2022"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
           "text": "Grown in the highlands of Totora, Cochabamba, Bolivia (source, p. 14).",
           "refs": [
             "villarroel-2021"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Grown with isaño in the community of Huatacana, Mocomoco, La Paz, Bolivia, at about 3,470 m (source, p. 147).",
+          "refs": [
+            "aruquipa-2016"
           ],
           "checked": true
         }
@@ -4383,6 +6793,14 @@
           "text": "Grown on 37.3 ha in Bolivia in 2012–2013, according to the agricultural census, which calls it aricoma (p. 52).",
           "refs": [
             "ine-2015-censo"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "In samples from farmers’ fields in Bolivia and Peru, carotenoids were found mostly in an orange-fleshed Bolivian landrace, kulli Mocomoco.",
+          "refs": [
+            "choquechambi-2019"
           ],
           "checked": true
         }
@@ -4512,6 +6930,14 @@
             "huaycho-2016"
           ],
           "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Compared with isaño and yacón in samples from farmers’ fields in Bolivia and Peru, it had the most starch.",
+          "refs": [
+            "choquechambi-2019"
+          ],
+          "checked": true
         }
       ],
       "flags": [],
@@ -4628,6 +7054,14 @@
             "ine-2015-censo"
           ],
           "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Grown in Loma Larga, Vallegrande, Santa Cruz, Bolivia, where the source records no use as food (p. 39).",
+          "refs": [
+            "hurtado-ulloa-2010"
+          ],
+          "checked": true
         }
       ],
       "flags": [],
@@ -4728,6 +7162,14 @@
           "text": "Black chuño served with cheese is a traditional dish of Aymara communities in the Bolivian highlands.",
           "refs": [
             "cocarico-2026"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "In Bolivia, chuño was traditionally made from bitter potatoes such as Luki; it is now also made from other varieties that cannot be sold as fresh potatoes (source, p. 17).",
+          "refs": [
+            "valdivieso-2025"
           ],
           "checked": true
         }
@@ -4873,6 +7315,22 @@
             "paniagua-zambrana-2017-chacobo"
           ],
           "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "One of the four crops that Tacana communities in the north of La Paz, Bolivia, generally grow in their fields, with rice, maize and plantain (source, p. 28).",
+          "refs": [
+            "lino-2016"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Ten varieties were compared in a field trial at Sapecho, Alto Beni, Bolivia, in 2019–2020; the root yield was 12.3 to 29.3 t/ha (source, p. 114).",
+          "refs": [
+            "mayta-riveros-2023"
+          ],
+          "checked": true
         }
       ],
       "flags": [],
@@ -4997,6 +7455,14 @@
             "ine-2015-censo"
           ],
           "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "An ancestral crop of the Tacana people in the north of La Paz, Bolivia; few families still grow it, and little is eaten (source, p. 33).",
+          "refs": [
+            "lino-2016"
+          ],
+          "checked": true
         }
       ],
       "flags": [],
@@ -5116,6 +7582,14 @@
           "text": "Grown in the Apa-Apa mountains of Sud Yungas, La Paz, where it is called papa japonesa and is common in gardens and local markets (source, pp. 101, 104).",
           "refs": [
             "beck-2024"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Grown under the name hualusa by Tacana communities in the north of La Paz, Bolivia (source, pp. 32–33). In the Yungas, walusa usually means another species, Xanthosoma sagittifolium.",
+          "refs": [
+            "lino-2016"
           ],
           "checked": true
         }
@@ -5248,6 +7722,14 @@
             "paniagua-zambrana-2017-chacobo"
           ],
           "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Grown for local consumption in Coroico, in the Yungas of La Paz, Bolivia (source, p. 5).",
+          "refs": [
+            "gonzales-2011"
+          ],
+          "checked": true
         }
       ],
       "flags": [],
@@ -5374,6 +7856,14 @@
             "ine-2015-censo"
           ],
           "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Beetroot was one of six vegetables in a field trial of the Technical University of Oruro, in the Bolivian Altiplano, in 2017–2018 (source, p. 58).",
+          "refs": [
+            "gonzales-torrico-2022"
+          ],
+          "checked": true
         }
       ],
       "flags": [],
@@ -5488,6 +7978,14 @@
           "text": "Grown on 1.5 ha in Bolivia in 2012–2013, according to the agricultural census (p. 50).",
           "refs": [
             "ine-2015-censo"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "A genetic study of Phaseolus species native to Bolivia included 22 lima beans (abstract).",
+          "refs": [
+            "blair-2012"
           ],
           "checked": true
         }
@@ -5608,6 +8106,22 @@
             "agrecol-2018"
           ],
           "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Grown in five of six farming communities surveyed in the Serranía del Iñao, Chuquisaca (source, p. 189).",
+          "refs": [
+            "churqui-2014"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "The inter-Andean valleys of southern Bolivia are a probable place of domestication of the Andean common bean (abstract).",
+          "refs": [
+            "avila-2012"
+          ],
+          "checked": true
         }
       ],
       "flags": [],
@@ -5713,6 +8227,23 @@
           "text": "Grown on 7.9 ha in Bolivia in 2012–2013, according to the agricultural census (p. 50).",
           "refs": [
             "ine-2015-censo"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Indigenous to the Andes of Ecuador, Peru and Bolivia, where it is an important food crop eaten mainly as a snack; the seed expands quickly when heated (abstracts).",
+          "refs": [
+            "pearson-2012",
+            "pietrysiak-2020"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "A popping bean from Bolivia, with purple flowers and large red seeds, was used to map the genes behind popping.",
+          "refs": [
+            "yuste-lisbona-2012"
           ],
           "checked": true
         }
@@ -5839,6 +8370,14 @@
             "churqui-2014"
           ],
           "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "An ancestral crop that Tacana communities in the north of La Paz, Bolivia, sow in May on sandy river beaches (source, p. 32).",
+          "refs": [
+            "lino-2016"
+          ],
+          "checked": true
         }
       ],
       "flags": [],
@@ -5956,6 +8495,30 @@
           "text": "Grown by 6 of the 15 wheat farmers interviewed in a study of Totora, Cochabamba, Bolivia (source, p. 15).",
           "refs": [
             "villarroel-2021"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Grown in rotation after potato in a field trial at Toralapa, Cochabamba, Bolivia, where it was the second most profitable crop of the rotation (abstract).",
+          "refs": [
+            "condori-2016"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Grown in one of six farming communities surveyed in the Serranía del Iñao, Chuquisaca (source, p. 189).",
+          "refs": [
+            "churqui-2014"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Grown in the mining municipality of Poopó, Oruro, Bolivia, where some samples exceeded the limits used by the study for arsenic or lead (source, p. 118).",
+          "refs": [
+            "chambi-2012"
           ],
           "checked": true
         }
@@ -6085,6 +8648,14 @@
             "ine-2015-censo"
           ],
           "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Fourteen improved lines were compared with the local variety at three sites around Challapata, Oruro, Bolivia, at 3,750–3,860 m (source, p. 12).",
+          "refs": [
+            "maiza-2015"
+          ],
+          "checked": true
         }
       ],
       "flags": [],
@@ -6203,6 +8774,14 @@
           "text": "Grown on 311.2 ha in Bolivia in 2012–2013, according to the agricultural census (p. 50).",
           "refs": [
             "ine-2015-censo"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Grown in two of six farming communities surveyed in the Serranía del Iñao, Chuquisaca (source, p. 189).",
+          "refs": [
+            "churqui-2014"
           ],
           "checked": true
         }
@@ -6562,6 +9141,22 @@
             "agrecol-2018"
           ],
           "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Grown in four of six farming communities surveyed in the Serranía del Iñao, Chuquisaca (source, p. 189).",
+          "refs": [
+            "churqui-2014"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Eight varieties were compared in a trial at Sapecho, Alto Beni, La Paz, Bolivia (source, p. 37).",
+          "refs": [
+            "chipana-machaca-2017"
+          ],
+          "checked": true
         }
       ],
       "flags": [],
@@ -6576,6 +9171,136 @@
           "licence": "CC BY 3.0",
           "source_url": "https://commons.wikimedia.org/wiki/File:CSIRO_ScienceImage_3272_Soybeans.jpg",
           "licence_url": "https://creativecommons.org/licenses/by/3.0/"
+        }
+      }
+    },
+    {
+      "id": "pigeon-pea",
+      "names": {
+        "common": "Pigeon pea",
+        "es": "Frijol de árbol",
+        "alternative_en": [
+          "red gram"
+        ],
+        "alternative": [
+          "alverjita",
+          "frejol de palo",
+          "gandul"
+        ]
+      },
+      "taxon": {
+        "genus": "Cajanus",
+        "species": "cajan",
+        "authority": "(L.) Millsp.",
+        "family": "Fabaceae",
+        "note": "An Asian crop introduced to South America after 1492; included at the maintainer's request as an important crop of the Bolivian Yungas and inter-Andean valleys (scope decision of version 0.14.0)."
+      },
+      "crop_group": "grain_legume",
+      "region": "andes",
+      "edible_part": "seed",
+      "food": {
+        "description": "Seed, dry, raw",
+        "condition": "dry",
+        "note": "The source gives no analytical data points for fibre and vitamin C."
+      },
+      "composition": {
+        "source": "usda-sr-legacy-2018",
+        "source_record": "FDC ID 172436 (SR Legacy NDB 16101), 'Pigeon peas (red gram), mature seeds, raw'",
+        "match": "direct",
+        "values": {
+          "energy": {
+            "value": 343,
+            "verification": "verified"
+          },
+          "water": {
+            "value": 10.59,
+            "verification": "verified"
+          },
+          "protein": {
+            "value": 21.7,
+            "verification": "verified"
+          },
+          "fat": {
+            "value": 1.49,
+            "verification": "verified"
+          },
+          "carbohydrate_total": {
+            "value": 62.78,
+            "verification": "verified"
+          },
+          "fibre": {
+            "value": 15,
+            "verification": "verified"
+          },
+          "ash": {
+            "value": 3.45,
+            "verification": "verified"
+          },
+          "calcium": {
+            "value": 130,
+            "verification": "verified"
+          },
+          "iron": {
+            "value": 5.23,
+            "verification": "verified"
+          },
+          "zinc": {
+            "value": 2.76,
+            "verification": "verified"
+          },
+          "vitamin_a_rae": {
+            "value": 1,
+            "verification": "verified"
+          },
+          "thiamine": {
+            "value": 0.643,
+            "verification": "verified"
+          },
+          "riboflavin": {
+            "value": 0.187,
+            "verification": "verified"
+          },
+          "niacin": {
+            "value": 2.965,
+            "verification": "verified"
+          },
+          "vitamin_c": {
+            "value": 0,
+            "verification": "verified",
+            "note": "Recorded as zero by the source without analytical data points."
+          }
+        }
+      },
+      "notes": [
+        {
+          "kind": "context",
+          "text": "Listed as an edible cultivated plant in Masicurí, Vallegrande, Santa Cruz, Bolivia, but almost never used (source, p. 44).",
+          "refs": [
+            "hurtado-ulloa-2010"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Tested in the Yungas of La Paz, Bolivia, as a plant that covers and improves the soil of agroforestry plots with coca (source, p. 622).",
+          "refs": [
+            "jacobi-2018"
+          ],
+          "checked": true
+        }
+      ],
+      "flags": [],
+      "image": {
+        "file": "assets/img/crops/pigeon-pea.webp",
+        "alt": "Freshly shelled green and cream pigeon peas in a metal bowl",
+        "width": 720,
+        "height": 521,
+        "credit": {
+          "title": "File:Pigeon peas.jpg",
+          "author": "C.L. Ramjohn",
+          "licence": "CC BY-SA 3.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Pigeon_peas.jpg",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/"
         }
       }
     },
@@ -6662,6 +9387,14 @@
           "text": "The seed oil is dominated by α-linolenic acid (50.8 % of fatty acids) and linoleic acid (33.4 %).",
           "refs": [
             "gutierrez-2011"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Native to the Bolivian Amazon but not widely grown in the country; two ecotypes were grown in a trial at Sapecho, Alto Beni, La Paz (source, p. 97).",
+          "refs": [
+            "manzaneda-2016"
           ],
           "checked": true
         }
@@ -6773,6 +9506,22 @@
           "text": "Certified organic chia was produced in Santa Cruz and Chuquisaca, Bolivia, in 2014 (source, p. 40).",
           "refs": [
             "agrecol-2018"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Two varieties, black and white, were grown in a field trial at Sapecho, Alto Beni, Bolivia; the seed yield was 718 to 745 kg/ha (source, pp. 13–14).",
+          "refs": [
+            "manzaneda-2015"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Chia is among the oilseeds produced in Bolivia; the black and white seed studied came from an exporter in Warnes, Santa Cruz (source, pp. 134–135).",
+          "refs": [
+            "miranda-flores-2025"
           ],
           "checked": true
         }
@@ -6892,6 +9641,14 @@
             "agrecol-2018"
           ],
           "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "White sesame bought in markets of Cochabamba and black sesame said to come from Chuquisaca were analysed in a study of Bolivian oilseeds (source, p. 135).",
+          "refs": [
+            "miranda-flores-2025"
+          ],
+          "checked": true
         }
       ],
       "flags": [],
@@ -7008,6 +9765,22 @@
           "text": "Grown alongside wheat by a farming family in Totora, Cochabamba, Bolivia (source, p. 15).",
           "refs": [
             "villarroel-2021"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Whole linseed from Aiquile, Cochabamba, obtained in La Paz, was used in a laboratory study of Bolivian medicinal plants.",
+          "refs": [
+            "gutierrez-duran-2019"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Linseed is among the oilseeds produced in Bolivia; the seed studied came from an exporter in Warnes, Santa Cruz (source, pp. 134–135).",
+          "refs": [
+            "miranda-flores-2025"
           ],
           "checked": true
         }
@@ -7130,6 +9903,14 @@
             "zuidema-boot-2002"
           ],
           "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "The largest single source of income of 24 households surveyed in six farming communities of the Bolivian Amazon in 2014–2015.",
+          "refs": [
+            "soriano-2017"
+          ],
+          "checked": true
         }
       ],
       "flags": [],
@@ -7237,6 +10018,14 @@
           "text": "Bolivia harbours truly wild cacao populations, genetically distinct from cultivated cacao; in the populations studied, 16–20 % of pollination events were between cultivated and wild trees.",
           "refs": [
             "chumacero-de-schawe-2013"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "One of the most important tree species in the flooded forests (várzea) surveyed in western Pando, Bolivia (source, p. 78).",
+          "refs": [
+            "araujo-murakami-2021"
           ],
           "checked": true
         }
@@ -7356,6 +10145,22 @@
             "agrecol-2018"
           ],
           "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "The Chácobo people of Beni, in the Bolivian Amazon, eat the fruit.",
+          "refs": [
+            "paniagua-zambrana-2017-chacobo"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "A few coconut palms were planted among aloe in an organic plot at Incapampa, Coroico, in the Yungas of La Paz, Bolivia, at 1,500 m (source, pp. 31–32 and 34).",
+          "refs": [
+            "espejo-quispe-2023b"
+          ],
+          "checked": true
         }
       ],
       "flags": [],
@@ -7464,6 +10269,14 @@
           "text": "Named among the little-known, mostly wild fruits of Bolivia with potential as a crop (p. 10).",
           "refs": [
             "bolivia-2009-rfaa"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Listed among the plants of the dry inter-Andean valleys of Bolivia, between 1,500 and 3,200 m (source, p. 58).",
+          "refs": [
+            "lopez-2003"
           ],
           "checked": true
         }
@@ -7594,6 +10407,30 @@
             "larranaga-2017"
           ],
           "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Grown in four of six farming communities surveyed in the Serranía del Iñao, Chuquisaca (source, p. 187).",
+          "refs": [
+            "churqui-2014"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Produced in the temperate valleys of Santa Cruz, Bolivia, with peach, plum and strawberry.",
+          "refs": [
+            "ledezma-2013"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Planted near houses or in small orchards by farmers in the north of Independencia, Cochabamba, Bolivia (source, p. 235).",
+          "refs": [
+            "ayma-2011"
+          ],
+          "checked": true
         }
       ],
       "flags": [],
@@ -7709,6 +10546,22 @@
             "ine-2015-censo"
           ],
           "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "In Cobija, Pando, where it is called sinini, its leaf was the most used medicinal plant in a survey of 190 people; the source does not cover the fruit as food.",
+          "refs": [
+            "benquique-claure-2018"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Planted among aloe in an organic plot on former coca land at Incapampa, Coroico, in the Yungas of La Paz, Bolivia, at 1,500 m (source, pp. 31–32 and 34).",
+          "refs": [
+            "espejo-quispe-2023b"
+          ],
+          "checked": true
         }
       ],
       "flags": [],
@@ -7817,6 +10670,14 @@
           "text": "The Chácobo people of Beni, in the Bolivian Amazon, eat the fruit.",
           "refs": [
             "paniagua-zambrana-2017-chacobo"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Grown at Río Abajo, in the valleys near La Paz, Bolivia, and sold in the city’s Rodríguez market; no production figures exist (source, p. 2159).",
+          "refs": [
+            "mamani-callisaya-2021"
           ],
           "checked": true
         }
@@ -8156,6 +11017,14 @@
             "ine-2015-censo"
           ],
           "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Recorded in areas altered by people in the Apa-Apa mountains of Sud Yungas, La Paz, where several species called granadilla are common fruits (source, pp. 104, 140).",
+          "refs": [
+            "beck-2024"
+          ],
+          "checked": true
         }
       ],
       "flags": [],
@@ -8274,6 +11143,22 @@
           "text": "Grown on 126.8 ha in Bolivia in 2012–2013, according to the agricultural census (p. 48).",
           "refs": [
             "ine-2015-censo"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Listed among the cultivated species of Retamani, a farming community in the municipality of Mecapaca, La Paz (source, p. 209).",
+          "refs": [
+            "becerra-cardona-2021"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Planted among native molle trees by farmers in three communities of Sipe Sipe, Cochabamba, Bolivia, where it yielded 10 to 15 kg of fruit per plant in 2008 and 2009 (source, p. 213).",
+          "refs": [
+            "agreda-2009"
           ],
           "checked": true
         }
@@ -8587,11 +11472,11 @@
       "notes": [
         {
           "kind": "bioactive",
-          "text": "The fruit is known for an exceptionally high ascorbic acid (vitamin C) content.",
+          "text": "The fruit is very rich in vitamin C (ascorbic acid). The species is native to the Amazon, including Bolivia.",
           "refs": [
-            "akter-2011"
+            "arellano-acuna-2016"
           ],
-          "checked": false
+          "checked": true
         },
         {
           "kind": "context",
@@ -8830,6 +11715,22 @@
             "paniagua-zambrana-2017-chacobo"
           ],
           "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Its fruit is harvested in the Bolivian Amazon to make pulp, and is a source of income for communities in Pando.",
+          "refs": [
+            "rosales-2026"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Suppliers in three communities of Pando, Bolivia, took part in trials of a pasteurised majo milk at the Amazonian University of Pando in 2011–2012.",
+          "refs": [
+            "enriquez-2013"
+          ],
+          "checked": true
         }
       ],
       "flags": [],
@@ -8959,6 +11860,14 @@
             "paniagua-zambrana-2017-chacobo"
           ],
           "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "One of the plants found most often in the home gardens of two Tsimane’ villages on the Maniqui River, Beni, Bolivia, in 2012.",
+          "refs": [
+            "diaz-reviriego-2016"
+          ],
+          "checked": true
         }
       ],
       "flags": [],
@@ -9071,6 +11980,30 @@
             "yuyama-2011"
           ],
           "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Wild palms at Riberalta, Beni, Bolivia, were denser and bore more fruit in seasonally flooded forest than on dry ground (source, p. 99).",
+          "refs": [
+            "velarde-2008"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Its fruit is harvested in the Bolivian Amazon to make pulp; a wildlife reserve in Pando reported over 150 tonnes of pulp processed in 2024.",
+          "refs": [
+            "rosales-2026"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Suppliers in three communities of Pando, Bolivia, took part in trials of pasteurised juice at the Amazonian University of Pando in 2011–2012; its season there lasts about six months.",
+          "refs": [
+            "enriquez-2013"
+          ],
+          "checked": true
         }
       ],
       "flags": [],
@@ -9162,6 +12095,14 @@
           "text": "Analyses of fruit grown in Brazil differ: water in the pulp ranges from 79 to 87 g/100 g, and one study reports far more protein (3.23 g/100 g) than the value shown here.",
           "refs": [
             "virgolin-2017"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Achachairú is one of the main fruits of growers in Porongo and La Guardia, Santa Cruz, Bolivia, where it is harvested from December to February (source, Table 1).",
+          "refs": [
+            "ledezma-2013"
           ],
           "checked": true
         }
@@ -9489,6 +12430,30 @@
             "paniagua-zambrana-2017-chacobo"
           ],
           "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Eaten by the Chiquitano people of Lomerío, Santa Cruz, Bolivia, who call it bi (source, p. 36).",
+          "refs": [
+            "toledo-1996"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Grown in Masicurí, Vallegrande, Santa Cruz, Bolivia, for food and animal feed (source, p. 50).",
+          "refs": [
+            "hurtado-ulloa-2010"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Commonly grown in the house yards of the Monkoxɨ communities of Lomerío, Santa Cruz, Bolivia, as a food plant (source, p. 62).",
+          "refs": [
+            "lino-villalba-2022"
+          ],
+          "checked": true
         }
       ],
       "flags": [],
@@ -9603,6 +12568,22 @@
           "text": "Maracuyá is grown by farmers in the Chapare, Cochabamba, Bolivia; the source does not say which form (p. 129).",
           "refs": [
             "agrecol-2018"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Grown in two of six farming communities surveyed in the Serranía del Iñao, Chuquisaca (source, p. 190).",
+          "refs": [
+            "churqui-2014"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Maracuyá is grown and eaten in Masicurí, Vallegrande, Santa Cruz, Bolivia; the source does not say which form (p. 48).",
+          "refs": [
+            "hurtado-ulloa-2010"
           ],
           "checked": true
         }
@@ -9720,6 +12701,22 @@
             "agrecol-2018"
           ],
           "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Grown in two of six farming communities surveyed in the Serranía del Iñao, Chuquisaca (source, p. 188).",
+          "refs": [
+            "churqui-2014"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Planted with coffee, banana and other fruit in an organic plot of aloe on former coca land at Incapampa, Coroico, in the Yungas of La Paz, Bolivia, at 1,500 m (source, pp. 31–32 and 34).",
+          "refs": [
+            "espejo-quispe-2023b"
+          ],
+          "checked": true
         }
       ],
       "flags": [],
@@ -9835,6 +12832,14 @@
             "tejerina-1997"
           ],
           "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Grand Nain was the most common variety among the banana growers surveyed in the municipality of Alto Beni, La Paz, Bolivia, in 2024 (source, p. 2750).",
+          "refs": [
+            "quelali-2024"
+          ],
+          "checked": true
         }
       ],
       "flags": [],
@@ -9944,6 +12949,14 @@
           "text": "French and Horn plantains are grown in the Chapare, Bolivia.",
           "refs": [
             "tejerina-1997"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Four varieties, Dominico, Guayana, Señorita and Turco, were compared at the Sapecho experimental station, Alto Beni, Bolivia (source, pp. 2488–2489).",
+          "refs": [
+            "ticona-quispe-2023"
           ],
           "checked": true
         }
@@ -10059,6 +13072,30 @@
           "text": "Grown in the cacao agroforestry plots of the Bolivian Yungas (source, p. 131).",
           "refs": [
             "agrecol-2018"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Grown in five of six farming communities surveyed in the Serranía del Iñao, Chuquisaca (source, p. 190).",
+          "refs": [
+            "churqui-2014"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "A main crop, with citrus and avocado, of the farm plots sampled in a fruit-fly study in Coroico, in the Yungas of La Paz, Bolivia (source, p. 2).",
+          "refs": [
+            "gonzales-2011"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Commonly grown in the house yards of the Monkoxɨ communities of Lomerío, Santa Cruz, Bolivia (source, p. 62).",
+          "refs": [
+            "lino-villalba-2022"
           ],
           "checked": true
         }
@@ -10298,6 +13335,22 @@
             "agrecol-2018"
           ],
           "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Grown in four of six farming communities surveyed in the Serranía del Iñao, Chuquisaca (source, p. 188).",
+          "refs": [
+            "churqui-2014"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Sixty-seven spineless prickly pear accessions were collected in five departments of Bolivia and planted at Pasorapa and Tiquipaya, Cochabamba, as fodder for dry areas; the source names them only as Opuntia spp.",
+          "refs": [
+            "campos-2016"
+          ],
+          "checked": true
         }
       ],
       "flags": [],
@@ -10504,6 +13557,22 @@
             "keleman-saxena-2023"
           ],
           "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Pacay was reportedly among the crops grown on an estate at Luribay, La Paz, Bolivia, in 1952 (source, p. 274).",
+          "refs": [
+            "flores-quispe-2017"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Planted with lemon and olive in trial agroforestry plots on three small farms in Tarata, Cochabamba, Bolivia, in 2012–2013 (source, pp. 271–272); the source does not name the species.",
+          "refs": [
+            "coppens-2014"
+          ],
+          "checked": true
         }
       ],
       "flags": [],
@@ -10611,7 +13680,16 @@
           }
         }
       },
-      "notes": [],
+      "notes": [
+        {
+          "kind": "context",
+          "text": "Ranges from Mexico to the Andes of Ecuador. A checklist of the South American species knows of no collection from Bolivia: the one cited earlier proved to be another species, Rubus ruizii.",
+          "refs": [
+            "espinel-ortiz-2024"
+          ],
+          "checked": true
+        }
+      ],
       "flags": [
         {
           "code": "proxy-match",
@@ -10727,6 +13805,22 @@
           "text": "Listed as a native tree in a study of medicinal plants in Huacareta, Chuquisaca, Bolivia, where its leaves and fruit are used.",
           "refs": [
             "quiroga-2012"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Grown in Loma Larga, Vallegrande, Santa Cruz, Bolivia, where the source records its use as animal feed but not as food for people (p. 39).",
+          "refs": [
+            "hurtado-ulloa-2010"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Farmers in the north of Independencia, Cochabamba, Bolivia, encourage it at the edges of their fields as part of living fences (source, p. 232).",
+          "refs": [
+            "ayma-2011"
           ],
           "checked": true
         }
@@ -10849,6 +13943,22 @@
             "paniagua-zambrana-2017-chacobo"
           ],
           "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Mandarin is among the fruits of growers in Porongo and La Guardia, Santa Cruz, Bolivia, where it is harvested from March to August (source, Table 1).",
+          "refs": [
+            "ledezma-2013"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Grown for food in Masicurí, Vallegrande, Santa Cruz, Bolivia (source, p. 51).",
+          "refs": [
+            "hurtado-ulloa-2010"
+          ],
+          "checked": true
         }
       ],
       "flags": [],
@@ -10965,6 +14075,30 @@
           "text": "Grown in the cacao agroforestry plots of the Bolivian Yungas (source, p. 131).",
           "refs": [
             "agrecol-2018"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Sweet orange, Valencia and Washington Navel trees are kept at the Sapecho experimental station, Alto Beni, Bolivia.",
+          "refs": [
+            "ticona-zanga-2025"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Grown in all six farming communities surveyed in the Serranía del Iñao, Chuquisaca (source, p. 192).",
+          "refs": [
+            "churqui-2014"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Orange trees were among the plants found most often in the home gardens of two Tsimane’ villages on the Maniqui River, Beni, Bolivia, in 2012.",
+          "refs": [
+            "diaz-reviriego-2016"
           ],
           "checked": true
         }
@@ -11090,6 +14224,22 @@
             "quiroga-2012"
           ],
           "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Grown together with orange by some of the 157 citrus growers surveyed in the Alto Beni region, La Paz, Bolivia (source, pp. 2871 and 2875).",
+          "refs": [
+            "quelali-2025"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Planted with pacay and olive in trial agroforestry plots on three small farms in Tarata, Cochabamba, Bolivia, in 2012–2013 (source, pp. 271–272).",
+          "refs": [
+            "coppens-2014"
+          ],
+          "checked": true
         }
       ],
       "flags": [],
@@ -11210,6 +14360,14 @@
             "agrecol-2022"
           ],
           "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Grown under the name limón grande in all six farming communities surveyed in the Serranía del Iñao, Chuquisaca (source, p. 192).",
+          "refs": [
+            "churqui-2014"
+          ],
+          "checked": true
         }
       ],
       "flags": [],
@@ -11323,6 +14481,22 @@
           "text": "Grown in the cacao agroforestry plots of the Bolivian Yungas (source, p. 131), where the fruit is listed as toronja.",
           "refs": [
             "agrecol-2018"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Grown in two of six farming communities surveyed in the Serranía del Iñao, Chuquisaca (source, p. 192), under the name pomelo.",
+          "refs": [
+            "churqui-2014"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Listed as toronja among the main crops of the farm plots sampled in a fruit-fly study in Coroico, in the Yungas of La Paz, Bolivia (source, p. 2).",
+          "refs": [
+            "gonzales-2011"
           ],
           "checked": true
         }
@@ -11558,6 +14732,30 @@
             "agrecol-2022"
           ],
           "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Grown in two of six farming communities surveyed in the Serranía del Iñao, Chuquisaca (source, p. 190).",
+          "refs": [
+            "churqui-2014"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Among the main crops of the farm plots sampled in a fruit-fly study in Coroico, in the Yungas of La Paz, Bolivia (source, p. 2).",
+          "refs": [
+            "gonzales-2011"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Grown in the home gardens of the Mosetén community of Muchanes, La Paz, Bolivia, as one of the medicinal plants used most often (source, p. 32).",
+          "refs": [
+            "vargas-1997"
+          ],
+          "checked": true
         }
       ],
       "flags": [],
@@ -11671,6 +14869,22 @@
           "text": "Grown in the cacao agroforestry plots of the Bolivian Yungas (source, p. 131).",
           "refs": [
             "agrecol-2018"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Grown in all six farming communities surveyed in the Serranía del Iñao, Chuquisaca (source, p. 188).",
+          "refs": [
+            "churqui-2014"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "The variety Red Lady was grown in a trial at Bajo Inicua, Palos Blancos, in the Alto Beni region of La Paz, Bolivia, in 2016–2017 (source, p. 1464).",
+          "refs": [
+            "mamani-pucho-2019"
           ],
           "checked": true
         }
@@ -11900,6 +15114,14 @@
             "ine-2015-censo"
           ],
           "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "The vineyards of the Central Valley of Tarija supply 80 % of the output of the grape and wine sector of Bolivia (source, p. 62; published in 2008).",
+          "refs": [
+            "ceppi-2008"
+          ],
+          "checked": true
         }
       ],
       "flags": [],
@@ -12014,6 +15236,14 @@
           "text": "The Chácobo people of Beni, in the Bolivian Amazon, eat the fruit.",
           "refs": [
             "paniagua-zambrana-2017-chacobo"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Mango is one of the main fruits of growers in Porongo and La Guardia, Santa Cruz, Bolivia, where it is harvested from November to January (source, Table 1).",
+          "refs": [
+            "ledezma-2013"
           ],
           "checked": true
         }
@@ -12143,6 +15373,14 @@
             "ine-2015-censo"
           ],
           "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Figs were reportedly among the crops grown on an estate at Luribay, La Paz, Bolivia, in 1952 (source, p. 274).",
+          "refs": [
+            "flores-quispe-2017"
+          ],
+          "checked": true
         }
       ],
       "flags": [],
@@ -12264,6 +15502,14 @@
           "text": "Grown on 22.9 ha in Bolivia in 2012–2013, according to the agricultural census (p. 49).",
           "refs": [
             "ine-2015-censo"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Among the cultivated plants with the highest use value in Loma Larga, Vallegrande, Santa Cruz, Bolivia (source, pp. 26 and 50).",
+          "refs": [
+            "hurtado-ulloa-2010"
           ],
           "checked": true
         }
@@ -12388,6 +15634,14 @@
           "text": "Grown on 102.5 ha in Bolivia in 2012–2013, according to the agricultural census (p. 48).",
           "refs": [
             "ine-2015-censo"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Loquat is among the fruits of growers in Porongo and La Guardia, Santa Cruz, Bolivia, where it is harvested in June and July (source, Table 1).",
+          "refs": [
+            "ledezma-2013"
           ],
           "checked": true
         }
@@ -12630,6 +15884,22 @@
             "agrecol-2018"
           ],
           "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Grown in two of six farming communities surveyed in the Serranía del Iñao, Chuquisaca (source, p. 191).",
+          "refs": [
+            "churqui-2014"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Ten-year-old Princesa, Gala, Fuji and Sayaca trees were used in a flowering study at La Tamborada, Cochabamba, Bolivia, at 2,596 m (source, p. 75).",
+          "refs": [
+            "mendoza-garcia-2020"
+          ],
+          "checked": true
         }
       ],
       "flags": [],
@@ -12753,6 +16023,14 @@
             "ine-2015-censo"
           ],
           "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Fruit flies damaged peaches and pears in the valleys of Tarija, Bolivia, in 1942 (source, p. 4).",
+          "refs": [
+            "conde-blanco-2018"
+          ],
+          "checked": true
         }
       ],
       "flags": [],
@@ -12865,6 +16143,14 @@
           "text": "Recorded among the medicinal plants used in San Pablo de Huacareta, in the valleys of Chuquisaca, Bolivia.",
           "refs": [
             "quiroga-2012"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Ten-year-old trees of the variety Gumucio Reyes were used in a flowering study at La Tamborada, Cochabamba, Bolivia, at 2,596 m (source, p. 75).",
+          "refs": [
+            "mendoza-garcia-2020"
           ],
           "checked": true
         }
@@ -12980,6 +16266,22 @@
           "text": "Grown under the name albarillo in Camargo, in the southern valleys of Bolivia (source, p. 105).",
           "refs": [
             "agrecol-2018"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Grown under the name damasco in one of six farming communities surveyed in the Serranía del Iñao, Chuquisaca (source, p. 191).",
+          "refs": [
+            "churqui-2014"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Planted with peach, apple and grape in trial agroforestry plots on three small farms in Tarata, Cochabamba, Bolivia, in 2012–2013 (source, pp. 271–272).",
+          "refs": [
+            "coppens-2014"
           ],
           "checked": true
         }
@@ -13098,6 +16400,22 @@
             "hancock-2010"
           ],
           "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Many varieties are grown in the department of La Paz, Bolivia; Oso Grande and Sweet Charlie are reported to yield most (source, p. 70).",
+          "refs": [
+            "mamani-sanchez-2020"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Strawberry is grown under cover in the inter-Andean valleys of Bolivia; a trial at Cota Cota, La Paz, raised young plants of Oso Grande and Sweet Charlie (source, pp. 2119–2120).",
+          "refs": [
+            "sucojayo-2021"
+          ],
+          "checked": true
         }
       ],
       "flags": [],
@@ -13211,6 +16529,22 @@
           "text": "The Chácobo people of Beni, in the Bolivian Amazon, eat the fruit.",
           "refs": [
             "paniagua-zambrana-2017-chacobo"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Used as food and as medicine by the Chiquitano people of Lomerío, Santa Cruz, Bolivia (source, p. 35).",
+          "refs": [
+            "toledo-1996"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Grown for food in Masicurí, Vallegrande, Santa Cruz, Bolivia (source, p. 40).",
+          "refs": [
+            "hurtado-ulloa-2010"
           ],
           "checked": true
         }
@@ -13476,6 +16810,119 @@
       }
     },
     {
+      "id": "java-plum",
+      "names": {
+        "common": "Java plum",
+        "es": "Jambolán",
+        "alternative_en": [
+          "jambolan",
+          "jamun"
+        ],
+        "alternative": [
+          "aceituna"
+        ]
+      },
+      "taxon": {
+        "genus": "Syzygium",
+        "species": "cumini",
+        "authority": "(L.) Skeels",
+        "family": "Myrtaceae",
+        "note": "An Asian crop introduced to South America after 1492; included at the maintainer's request as an important crop of the Bolivian Yungas and inter-Andean valleys (scope decision of version 0.14.0)."
+      },
+      "crop_group": "fruit",
+      "region": "andes",
+      "edible_part": "fruit",
+      "food": {
+        "description": "Fruit, raw",
+        "condition": "fresh",
+        "note": "The source gives no values for fibre and zinc. In Masicurí the fruit is called aceituna, which is also the name of the olive."
+      },
+      "composition": {
+        "source": "usda-sr-legacy-2018",
+        "source_record": "FDC ID 168150 (SR Legacy NDB 09145), 'Java-plum, (jambolan), raw'",
+        "match": "direct",
+        "values": {
+          "energy": {
+            "value": 60,
+            "verification": "verified"
+          },
+          "water": {
+            "value": 83.13,
+            "verification": "verified"
+          },
+          "protein": {
+            "value": 0.72,
+            "verification": "verified"
+          },
+          "fat": {
+            "value": 0.23,
+            "verification": "verified"
+          },
+          "carbohydrate_total": {
+            "value": 15.56,
+            "verification": "verified"
+          },
+          "ash": {
+            "value": 0.36,
+            "verification": "verified"
+          },
+          "calcium": {
+            "value": 19,
+            "verification": "verified"
+          },
+          "iron": {
+            "value": 0.19,
+            "verification": "verified"
+          },
+          "vitamin_a_rae": {
+            "value": 0,
+            "verification": "verified",
+            "note": "Reported as zero by the source: not present, or below the detection limit."
+          },
+          "thiamine": {
+            "value": 0.006,
+            "verification": "verified"
+          },
+          "riboflavin": {
+            "value": 0.012,
+            "verification": "verified"
+          },
+          "niacin": {
+            "value": 0.26,
+            "verification": "verified"
+          },
+          "vitamin_c": {
+            "value": 14.3,
+            "verification": "verified"
+          }
+        }
+      },
+      "notes": [
+        {
+          "kind": "context",
+          "text": "Among the ten cultivated plants with the highest use value in Masicurí, Vallegrande, Santa Cruz, Bolivia, where the fruit is eaten (source, pp. 26 and 47).",
+          "refs": [
+            "hurtado-ulloa-2010"
+          ],
+          "checked": true
+        }
+      ],
+      "flags": [],
+      "image": {
+        "file": "assets/img/crops/java-plum.webp",
+        "alt": "Heap of ripe, dark purple Java plums with green leaves",
+        "width": 720,
+        "height": 540,
+        "credit": {
+          "title": "File:Ripe jamun fruits.jpg",
+          "author": "Rajesh dangi at English Wikipedia",
+          "licence": "CC BY 2.5",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Ripe_jamun_fruits.jpg",
+          "licence_url": "https://creativecommons.org/licenses/by/2.5/"
+        }
+      }
+    },
+    {
       "id": "tamarind",
       "names": {
         "common": "Tamarind",
@@ -13682,6 +17129,14 @@
             "cocarico-2026"
           ],
           "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Bolivia is a primary centre of diversity of the cultivated form of this species (Capsicum baccatum var. pendulum), and a national collection conserves much of it.",
+          "refs": [
+            "van-zonneveld-2015"
+          ],
+          "checked": true
         }
       ],
       "flags": [],
@@ -13797,6 +17252,14 @@
           "text": "Grown on 1,514.3 ha in Bolivia in 2012–2013, according to the agricultural census (p. 49).",
           "refs": [
             "ine-2015-censo"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "A genetic study places the likely origin of the crop in the highlands of central-western Bolivia; its authors call for wider sampling to test this.",
+          "refs": [
+            "palombo-2024"
           ],
           "checked": true
         }
@@ -14054,6 +17517,14 @@
             "ine-2015-censo"
           ],
           "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Three varieties, California Wonder, Yolo Wonder and Mercury, were grown in a trial at Cota Cota, La Paz, Bolivia, at 3,445 m (source, pp. 2152–2153).",
+          "refs": [
+            "mendoza-2021"
+          ],
+          "checked": true
         }
       ],
       "flags": [],
@@ -14172,6 +17643,14 @@
           "text": "Grown on 506.8 ha in Bolivia in 2012–2013, according to the agricultural census (p. 50).",
           "refs": [
             "ine-2015-censo"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Grown as food and medicine in Masicurí, Vallegrande, Santa Cruz, Bolivia, where it is among the ten cultivated plants with the highest use value (source, pp. 26 and 41).",
+          "refs": [
+            "hurtado-ulloa-2010"
           ],
           "checked": true
         }
@@ -14300,6 +17779,14 @@
             "agrecol-2018"
           ],
           "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Listed among the cultivated species of Hampaturi, a rural area next to the city of La Paz (source, p. 208).",
+          "refs": [
+            "becerra-cardona-2021"
+          ],
+          "checked": true
         }
       ],
       "flags": [],
@@ -14416,6 +17903,14 @@
           "text": "Grown for the market in Bolivia; two varieties were compared in Chañurani, municipality of Palca, La Paz.",
           "refs": [
             "mamani-alvarez-2020"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Harvested in a trial under cover at the Patacamaya experimental station, in the Altiplano of La Paz, Bolivia (source, p. 2661).",
+          "refs": [
+            "blanco-villacorta-2024"
           ],
           "checked": true
         }
@@ -14538,6 +18033,22 @@
           "text": "The Chácobo of Beni, in the Bolivian lowlands, eat the fruit of this species; the source does not say that it is the loche type.",
           "refs": [
             "paniagua-zambrana-2017-chacobo"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "The species, called joco, is eaten by the Chiquitano people of Lomerío, Santa Cruz, Bolivia (source, p. 36).",
+          "refs": [
+            "toledo-1996"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "The species, called joco, is grown for food, animal feed and medicine in Masicurí, Vallegrande, Santa Cruz, Bolivia (source, p. 41).",
+          "refs": [
+            "hurtado-ulloa-2010"
           ],
           "checked": true
         }
@@ -14786,6 +18297,14 @@
             "espejo-quispe-2023"
           ],
           "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Listed among the cultivated species of Hampaturi, a rural area next to the city of La Paz (source, p. 208).",
+          "refs": [
+            "becerra-cardona-2021"
+          ],
+          "checked": true
         }
       ],
       "flags": [],
@@ -15032,6 +18551,14 @@
             "paniagua-zambrana-2017-chacobo"
           ],
           "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Nine varieties were found among 45 trees in farming settlements near Caranavi, in the Yungas of La Paz, Bolivia; their seeds held 0.85 to 4.01 % pigment, expressed as bixin (source, pp. 45–46 and 48).",
+          "refs": [
+            "taboada-1997"
+          ],
+          "checked": true
         }
       ],
       "flags": [],
@@ -15146,6 +18673,22 @@
           "text": "Many traits typical of cultivated tomatoes arose in partially domesticated South American forms (var. cerasiforme), which later spread northwards.",
           "refs": [
             "razifard-2020"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Grown in all six farming communities surveyed in the Serranía del Iñao, Chuquisaca (source, p. 193).",
+          "refs": [
+            "churqui-2014"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Six varieties were grown in a greenhouse without soil in El Alto, La Paz, Bolivia, at 3,870 m (source, p. 2237).",
+          "refs": [
+            "aguilar-paredes-2021"
           ],
           "checked": true
         }
@@ -15274,6 +18817,14 @@
             "churqui-2014"
           ],
           "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Harvested in a trial under cover at the Patacamaya experimental station, in the Altiplano of La Paz, Bolivia (source, p. 2661).",
+          "refs": [
+            "blanco-villacorta-2024"
+          ],
+          "checked": true
         }
       ],
       "flags": [],
@@ -15392,6 +18943,14 @@
           "text": "The Chácobo people of Beni, in the Bolivian Amazon, also eat it.",
           "refs": [
             "paniagua-zambrana-2017-chacobo"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Four onion cultivars were compared at five sites in La Paz, Oruro and Cochabamba, Bolivia, in 2017–2018; the two best yielded about 35 t/ha (source, p. 102 and abstract).",
+          "refs": [
+            "quispe-choque-2024"
           ],
           "checked": true
         }
@@ -15750,6 +19309,14 @@
             "paniagua-zambrana-2017-chacobo"
           ],
           "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Carrots were grown in a greenhouse at Pampahasi, La Paz city, Bolivia, at 3,838 m, in 2014 (source, p. 77).",
+          "refs": [
+            "barrientos-llanos-2015"
+          ],
+          "checked": true
         }
       ],
       "flags": [],
@@ -15872,6 +19439,14 @@
           "text": "Grown on 149.2 ha in Bolivia in 2012–2013, according to the agricultural census (p. 50).",
           "refs": [
             "ine-2015-censo"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Radish was one of six vegetables in a field trial of the Technical University of Oruro, in the Bolivian Altiplano, in 2017–2018 (source, p. 58).",
+          "refs": [
+            "gonzales-torrico-2022"
           ],
           "checked": true
         }
@@ -15999,6 +19574,14 @@
             "ine-2015-censo"
           ],
           "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Turnip was one of six vegetables in a field trial of the Technical University of Oruro, in the Bolivian Altiplano, in 2017–2018 (source, p. 58).",
+          "refs": [
+            "gonzales-torrico-2022"
+          ],
+          "checked": true
         }
       ],
       "flags": [],
@@ -16121,6 +19704,14 @@
           "text": "Grown on 3,099.9 ha in Bolivia in 2012–2013, according to the agricultural census (p. 49).",
           "refs": [
             "ine-2015-censo"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Lettuce was grown in a greenhouse at Pampahasi, La Paz city, Bolivia, at 3,838 m, in 2014 (source, p. 77).",
+          "refs": [
+            "barrientos-llanos-2015"
           ],
           "checked": true
         }
@@ -16250,6 +19841,14 @@
             "ine-2015-censo"
           ],
           "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "The variety Fordhook Giant was grown in vertical containers in a greenhouse in El Alto, La Paz, Bolivia, at 3,850 m (source, p. 102).",
+          "refs": [
+            "candia-2018"
+          ],
+          "checked": true
         }
       ],
       "flags": [],
@@ -16373,6 +19972,14 @@
             "ine-2015-censo"
           ],
           "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "The variety Viroflay was grown with a liquid organic fertiliser in a greenhouse at Cota Cota, La Paz, Bolivia, at 3,293 m (source, p. 80).",
+          "refs": [
+            "carrasco-nina-2018"
+          ],
+          "checked": true
         }
       ],
       "flags": [],
@@ -16488,6 +20095,14 @@
           "text": "Grown in five of six farming communities surveyed in the Serranía del Iñao, Chuquisaca (source, p. 187).",
           "refs": [
             "churqui-2014"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Listed among the cultivated species observed in Hampaturi, a rural area next to the city of La Paz, Bolivia (source, p. 208).",
+          "refs": [
+            "becerra-cardona-2021"
           ],
           "checked": true
         }
@@ -16612,6 +20227,22 @@
           "text": "Grown on 160.9 ha in Bolivia in 2012–2013, according to the agricultural census (p. 50).",
           "refs": [
             "ine-2015-censo"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Grown in one of six farming communities surveyed in the Serranía del Iñao, Chuquisaca (source, p. 187).",
+          "refs": [
+            "churqui-2014"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "The variety Di Cicco was grown under cover at the Patacamaya experimental station, in the Altiplano of La Paz, Bolivia (source, pp. 66, 68).",
+          "refs": [
+            "blanco-chura-2020"
           ],
           "checked": true
         }
@@ -16985,6 +20616,14 @@
             "ine-2015-censo"
           ],
           "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Grown in Coroico, in the Yungas of La Paz, Bolivia, where family orchards hold both traditional and improved varieties (source, p. 5).",
+          "refs": [
+            "gonzales-2011"
+          ],
+          "checked": true
         }
       ],
       "flags": [
@@ -17223,7 +20862,7 @@
       "notes": [
         {
           "kind": "context",
-          "text": "Grown in a trial under cover at the Patacamaya experimental station, in the Altiplano of La Paz, Bolivia; the source says that rocket is little known there.",
+          "text": "Grown in a trial under cover at the Patacamaya experimental station, in the Altiplano of La Paz, Bolivia; the source says that its nutritional value is not well known in the country.",
           "refs": [
             "blanco-villacorta-2019"
           ],
@@ -17344,6 +20983,14 @@
             "paniagua-zambrana-2017-chacobo"
           ],
           "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Harvested in a trial under cover at the Patacamaya experimental station, in the Altiplano of La Paz, Bolivia (source, p. 2661).",
+          "refs": [
+            "blanco-villacorta-2024"
+          ],
+          "checked": true
         }
       ],
       "flags": [],
@@ -17458,6 +21105,14 @@
             "quiroga-2012"
           ],
           "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Listed among the cultivated species of Hampaturi, a rural area next to the city of La Paz (source, p. 208).",
+          "refs": [
+            "becerra-cardona-2021"
+          ],
+          "checked": true
         }
       ],
       "flags": [],
@@ -17570,6 +21225,14 @@
           "text": "Recorded among the medicinal plants used in San Pablo de Huacareta, in the valleys of Chuquisaca, Bolivia.",
           "refs": [
             "quiroga-2012"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Among the cultivated species observed in Hampaturi, a rural area next to the city of La Paz, Bolivia (source, p. 208).",
+          "refs": [
+            "becerra-cardona-2021"
           ],
           "checked": true
         }
@@ -17690,6 +21353,14 @@
             "ine-2015-censo"
           ],
           "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Named, as cilantro, among the herbs in the diet of households surveyed in Cochabamba and Colomi, Bolivia, in 2013–2014.",
+          "refs": [
+            "keleman-saxena-2023"
+          ],
+          "checked": true
         }
       ],
       "flags": [],
@@ -17805,6 +21476,14 @@
             "quiroga-2012"
           ],
           "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Three varieties, Americana, Sucre and Superbo, were grown in a hydroponic trial at a producers’ association in El Alto, Bolivia, at 3,870 m (source, pp. 2201–2202).",
+          "refs": [
+            "mamani-clemente-2021"
+          ],
+          "checked": true
         }
       ],
       "flags": [],
@@ -17918,6 +21597,14 @@
           "text": "Made up 3.7 % of the organic spice output identified by a study in Cochabamba, Bolivia; the source names the genus only.",
           "refs": [
             "alem-2018"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Listed among the cultivated species of Hampaturi, a rural area next to the city of La Paz (source, p. 208); the source names the genus only.",
+          "refs": [
+            "becerra-cardona-2021"
           ],
           "checked": true
         }
@@ -18279,6 +21966,14 @@
             "alem-2018"
           ],
           "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Recorded among the medicinal plants used in San Pablo de Huacareta, in the valleys of Chuquisaca, Bolivia.",
+          "refs": [
+            "quiroga-2012"
+          ],
+          "checked": true
         }
       ],
       "flags": [],
@@ -18523,6 +22218,14 @@
             "quiroga-2012"
           ],
           "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Grown from cuttings under LED light in a trial in the San Antonio district of the city of La Paz, Bolivia, in 2021 (source, pp. 2478–2479).",
+          "refs": [
+            "ticona-quenta-2023"
+          ],
+          "checked": true
         }
       ],
       "flags": [],
@@ -18761,6 +22464,14 @@
           "text": "Grown on 15.7 ha in Bolivia in 2012–2013, according to the agricultural census (p. 47).",
           "refs": [
             "ine-2015-censo"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "One of the medicinal plants found most often in the home gardens of two Tsimane’ villages on the Maniqui River, Beni, Bolivia, in 2012.",
+          "refs": [
+            "diaz-reviriego-2016"
           ],
           "checked": true
         }
