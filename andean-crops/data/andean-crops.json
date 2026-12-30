@@ -2,7 +2,7 @@
   "$schema": "./andean-crops.schema.json",
   "metadata": {
     "title": "Andean crops nutrient composition dataset",
-    "version": "0.153.0",
+    "version": "0.155.0",
     "date": "2026-12-30",
     "description": "Proximate composition, energy, selected minerals and vitamins (vitamin A, thiamine, riboflavin, niacin and vitamin C) of Andean crops and of Amazonian foods eaten in Bolivia, with per-value provenance and verification status.",
     "basis": "All values are per 100 g edible portion of the food in the state described for each crop (for example dry seed, dried hypocotyl, fresh tuber or fresh fruit). Values are not comparable across these states without conversion.",
@@ -9198,6 +9198,14 @@
             "espinoza-almazan-2023"
           ],
           "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Sown as fodder between young peach trees in farm plots at Sipe Sipe, Cochabamba, Bolivia, after a crop of broad beans (source, p. 207).",
+          "refs": [
+            "agreda-2009"
+          ],
+          "checked": true
         }
       ],
       "flags": [],
@@ -16824,6 +16832,14 @@
             "toledo-1996"
           ],
           "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Grown in demonstration agroforestry plots in Alto Beni, La Paz, Bolivia, where it does well in the first two to four years (source, p. 294).",
+          "refs": [
+            "busch-2009"
+          ],
+          "checked": true
         }
       ],
       "flags": [],
@@ -19167,6 +19183,14 @@
             "paniagua-zambrana-2017-chacobo"
           ],
           "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "One of the trees that cacao growers named most often in interviews with 52 households in Alto Beni, La Paz, Bolivia (source, p. 371).",
+          "refs": [
+            "jacobi-2014"
+          ],
+          "checked": true
         }
       ],
       "flags": [],
@@ -19336,6 +19360,14 @@
           "text": "Among the fruits grown for home use by coca farmers in Sacaya and San Martín, Muñecas, La Paz, Bolivia (source, p. 284).",
           "refs": [
             "llanos-layme-2015"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Grown in the home gardens of the Mosetén community of Muchanes, La Paz, Bolivia, as one of the medicinal plants used most often (source, p. 32).",
+          "refs": [
+            "vargas-1997"
           ],
           "checked": true
         }
@@ -19589,6 +19621,14 @@
             "oliva-oller-2020"
           ],
           "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Planted with apricot, peach and apple in trial agroforestry plots on three small farms in Tarata, Cochabamba, Bolivia, in 2012–2013 (source, pp. 271–272).",
+          "refs": [
+            "coppens-2014"
+          ],
+          "checked": true
         }
       ],
       "flags": [],
@@ -19751,6 +19791,14 @@
           "text": "Among the fruits that coca farmers of Sacaya and San Martín, Muñecas, La Paz, Bolivia, grow for their own use (source, p. 284).",
           "refs": [
             "llanos-layme-2015"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Mango trees do not develop well under shade in agroforestry plots of Alto Beni, La Paz, Bolivia (source, p. 294).",
+          "refs": [
+            "busch-2009"
           ],
           "checked": true
         }
@@ -19918,6 +19966,14 @@
           "text": "Cuttings from a fig tree more than 12 years old, growing near the city of La Paz, Bolivia, on the road to Río Abajo, were rooted in a nursery at Cota Cota, at 3,445 m (source, pp. 48–49).",
           "refs": [
             "tinco-mamani-2024"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Planted in 2001 with citrus, guava, prickly pear and olive in an agroforestry plot on degraded land at Combuyo Alto, in the Cochabamba valley, Bolivia (source, p. 333).",
+          "refs": [
+            "stadler-kaulich-2009"
           ],
           "checked": true
         }
@@ -20471,6 +20527,14 @@
             "ayma-2011"
           ],
           "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Planted with apricot, peach and grape in trial agroforestry plots on three small farms in Tarata, Cochabamba, Bolivia, in 2012–2013 (source, pp. 271–272).",
+          "refs": [
+            "coppens-2014"
+          ],
+          "checked": true
         }
       ],
       "flags": [],
@@ -20762,6 +20826,14 @@
           "text": "Planted near houses or in small orchards in the north of Independencia, Cochabamba, Bolivia, by farmers who value the trees for more than their fruit (source, p. 235).",
           "refs": [
             "ayma-2011"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "One of the fruit trees gaining importance for smallholders in the inter-Andean valleys of Cochabamba, Bolivia (source, p. 430).",
+          "refs": [
+            "middelanis-2019"
           ],
           "checked": true
         }
@@ -27955,6 +28027,14 @@
           "text": "Among the natural products most often used as home remedies during the COVID-19 pandemic in a survey of 1,520 people in the metropolitan area of Cochabamba, Bolivia; the source does not test whether it works (p. 53).",
           "refs": [
             "orellana-aguilar-2021"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Listed among the medicinal plants of the Mosetén community of Muchanes, La Paz, Bolivia (source, p. 44).",
+          "refs": [
+            "vargas-1997"
           ],
           "checked": true
         }
