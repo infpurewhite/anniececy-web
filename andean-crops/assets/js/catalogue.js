@@ -23,6 +23,9 @@ export const CROP_GROUPS = Object.freeze([
 /** Natural regions in display order. Labels are in the i18n catalogue ("region.<code>"). */
 export const REGIONS = Object.freeze(["andes", "amazonia"]);
 
+/** Origin codes in display order. Labels are in the i18n catalogue ("origin.<code>"). */
+export const ORIGINS = Object.freeze(["native", "introduced", "unresolved"]);
+
 /** Food conditions. Labels are in the i18n catalogue ("condition.<code>"). */
 export const CONDITIONS = Object.freeze(["dry", "dried", "fresh", "cooked"]);
 
@@ -48,6 +51,7 @@ export const DEFAULT_STATE = Object.freeze({
   query: "",
   group: "all",
   region: "all",
+  origin: "all",
   basis: BASES.AS_DESCRIBED,
   sort: "name",
   view: "cards",
@@ -122,24 +126,25 @@ export function hasIdentifiedSource(crop) {
 }
 
 /**
- * Filter crops by free-text query, crop group, region and source status.
+ * Filter crops by free-text query, crop group, region, origin and source status.
  * All query terms must match (logical AND).
  *
  * @param {object[]} crops Crop records.
- * @param {{query?: string, group?: string, region?: string, sourcedOnly?: boolean}} criteria Filter criteria.
+ * @param {{query?: string, group?: string, region?: string, origin?: string, sourcedOnly?: boolean}} criteria Filter criteria.
  * @param {{translate?: (text: string) => string}} [options] Translator for dataset text, so
  *   that searches in the interface language match translated notes.
  * @returns {object[]} New array.
  */
 export function filterCrops(
   crops,
-  { query = "", group = "all", region = "all", sourcedOnly = false } = {},
+  { query = "", group = "all", region = "all", origin = "all", sourcedOnly = false } = {},
   { translate } = {},
 ) {
   const terms = normaliseText(query).split(/\s+/).filter(Boolean);
   return crops.filter((crop) => {
     if (group !== "all" && crop.crop_group !== group) return false;
     if (region !== "all" && crop.region !== region) return false;
+    if (origin !== "all" && crop.origin !== origin) return false;
     if (sourcedOnly && !hasIdentifiedSource(crop)) return false;
     if (terms.length === 0) return true;
     const haystack = searchableText(crop, translate);
@@ -206,6 +211,7 @@ export function parseState(params, groups, regions = REGIONS) {
     query: (params.get("q") ?? DEFAULT_STATE.query).slice(0, MAX_QUERY_LENGTH),
     group: pick("group", (v) => v === "all" || groups.includes(v)),
     region: pick("region", (v) => v === "all" || regions.includes(v)),
+    origin: pick("origin", (v) => v === "all" || ORIGINS.includes(v)),
     basis: pick("basis", (v) => Object.values(BASES).includes(v)),
     sort: pick("sort", (v) => Object.hasOwn(SORT_OPTIONS, v)),
     view: pick("view", (v) => VIEWS.has(v)),
@@ -222,7 +228,7 @@ export function parseState(params, groups, regions = REGIONS) {
 export function serialiseState(state) {
   const params = new URLSearchParams();
   if (state.query) params.set("q", state.query);
-  for (const key of ["group", "region", "basis", "sort", "view"]) {
+  for (const key of ["group", "region", "origin", "basis", "sort", "view"]) {
     if (state[key] !== DEFAULT_STATE[key]) params.set(key, state[key]);
   }
   if (state.sourcedOnly) params.set("sourced", "1");

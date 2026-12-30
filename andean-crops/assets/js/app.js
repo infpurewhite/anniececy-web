@@ -21,6 +21,7 @@ import {
 import {
   CROP_GROUPS,
   DEFAULT_STATE,
+  ORIGINS,
   REGIONS,
   SORT_OPTIONS,
   distinctConditions,
@@ -131,6 +132,7 @@ const ELEMENT_IDS = Object.freeze({
   search: "search-input",
   group: "group-select",
   region: "region-select",
+  origin: "origin-select",
   basis: "basis-options",
   sort: "sort-select",
   view: "view-options",
@@ -283,6 +285,10 @@ export class CropExplorer {
       h("option", { value: "all" }, this.t("region.all")),
       ...this.regions.map((region) => h("option", { value: region }, this.t(`region.${region}`))),
     );
+    this.el.origin.replaceChildren(
+      h("option", { value: "all" }, this.t("origin.all")),
+      ...ORIGINS.map((origin) => h("option", { value: origin }, this.t(`origin.${origin}`))),
+    );
     this.el.sort.replaceChildren(
       ...Object.keys(SORT_OPTIONS)
         .filter((key) => {
@@ -300,10 +306,11 @@ export class CropExplorer {
   }
 
   syncControls() {
-    const { search, group, region, sort, form, sourcedOnly } = this.el;
+    const { search, group, region, origin, sort, form, sourcedOnly } = this.el;
     search.value = this.state.query;
     group.value = this.state.group;
     region.value = this.state.region;
+    origin.value = this.state.origin;
     sort.value = this.state.sort;
     sourcedOnly.checked = this.state.sourcedOnly;
     for (const name of ["basis", "view"]) {
@@ -314,11 +321,12 @@ export class CropExplorer {
   }
 
   bindEvents() {
-    const { form, search, group, region, sort, sourcedOnly, reset, languageSwitch } = this.el;
+    const { form, search, group, region, origin, sort, sourcedOnly, reset, languageSwitch } = this.el;
     form.addEventListener("submit", (event) => event.preventDefault());
     search.addEventListener("input", () => this.setState({ query: search.value }));
     group.addEventListener("change", () => this.setState({ group: group.value }));
     region.addEventListener("change", () => this.setState({ region: region.value }));
+    origin.addEventListener("change", () => this.setState({ origin: origin.value }));
     sort.addEventListener("change", () => this.setState({ sort: sort.value }));
     sourcedOnly.addEventListener("change", () => this.setState({ sourcedOnly: sourcedOnly.checked }));
     form.addEventListener("change", (event) => {

@@ -241,7 +241,7 @@ main {
 
 .controls {
   display: grid;
-  grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 2fr) repeat(4, minmax(0, 1fr));
   gap: 1rem 1.25rem;
   align-items: end;
   margin-top: -1.75rem;
