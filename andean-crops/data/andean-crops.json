@@ -2,7 +2,7 @@
   "$schema": "./andean-crops.schema.json",
   "metadata": {
     "title": "Andean crops nutrient composition dataset",
-    "version": "0.150.0",
+    "version": "0.153.0",
     "date": "2026-12-30",
     "description": "Proximate composition, energy, selected minerals and vitamins (vitamin A, thiamine, riboflavin, niacin and vitamin C) of Andean crops and of Amazonian foods eaten in Bolivia, with per-value provenance and verification status.",
     "basis": "All values are per 100 g edible portion of the food in the state described for each crop (for example dry seed, dried hypocotyl, fresh tuber or fresh fruit). Values are not comparable across these states without conversion.",
@@ -8718,6 +8718,14 @@
             "tambo-laime-2016"
           ],
           "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Among the foods recalled by households surveyed in Cochabamba and Colomi, Bolivia, in 2013–2014, although it supplied very few of their calories (source, Table 8).",
+          "refs": [
+            "keleman-saxena-2023"
+          ],
+          "checked": true
         }
       ],
       "flags": [],
@@ -10236,6 +10244,14 @@
           "text": "Farmers in Mocomoco, La Paz, Bolivia, agreed to grow more of it than usual for a conservation project, although in 2015 they sold almost none (source, pp. 182 and 184).",
           "refs": [
             "mygind-2016"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "One of the traditional crops that coca growing is replacing in the Yungas of La Paz, Bolivia, according to a study of coca in agroforestry (source, p. 607).",
+          "refs": [
+            "jacobi-2018"
           ],
           "checked": true
         }
@@ -15124,6 +15140,14 @@
             "simirgiotis-2013"
           ],
           "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Planted with fruit trees and strawberry in small family orchards at Iscaypata, Vinto, Cochabamba, Bolivia (source, p. 232); the source gives only the common name.",
+          "refs": [
+            "saravia-2009"
+          ],
+          "checked": true
         }
       ],
       "flags": [],
@@ -17386,6 +17410,14 @@
           "text": "The Chácobo people of Beni, in the Bolivian Amazon, eat the fruit.",
           "refs": [
             "paniagua-zambrana-2017-chacobo"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Named, under the name cayú, among the crops that complement rice, maize, plantain and cassava in Tacana communities in the north of La Paz, Bolivia (source, p. 26).",
+          "refs": [
+            "lino-2016"
           ],
           "checked": true
         }
@@ -21003,6 +21035,14 @@
             "sucojayo-2021"
           ],
           "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Planted with peach, plum, apricot, apple and tumbo in small family orchards at Iscaypata, Vinto, Cochabamba, Bolivia (source, p. 232).",
+          "refs": [
+            "saravia-2009"
+          ],
+          "checked": true
         }
       ],
       "flags": [],
@@ -21903,6 +21943,14 @@
           "text": "The third most important crop at San Juan de la Miel, Coroico, in the Yungas of La Paz, Bolivia, with 8% of the crops sown (source, p. 161).",
           "refs": [
             "huaycho-2016"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "One of the traditional crops of the Yungas of La Paz, Bolivia, that farmers have been replacing with coca in recent decades (source, p. 607).",
+          "refs": [
+            "jacobi-2018"
           ],
           "checked": true
         }
@@ -22941,6 +22989,14 @@
           "text": "Grown in three of six farming communities surveyed in the Serranía del Iñao, Chuquisaca (source, p. 188).",
           "refs": [
             "churqui-2014"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Among the vegetables that Tacana families in the north of La Paz, Bolivia, may grow in their home gardens (source, p. 28).",
+          "refs": [
+            "lino-2016"
           ],
           "checked": true
         }
@@ -24484,6 +24540,14 @@
             "ticona-pari-2019"
           ],
           "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Named among the introduced crops in a survey of the diets of households in Cochabamba and Colomi, Bolivia, in 2013–2014 (source, Table 2).",
+          "refs": [
+            "keleman-saxena-2023"
+          ],
+          "checked": true
         }
       ],
       "flags": [],
@@ -24964,6 +25028,14 @@
             "churqui-2014"
           ],
           "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Among the vegetables that Tacana families in the north of La Paz, Bolivia, may grow in their home gardens (source, p. 28).",
+          "refs": [
+            "lino-2016"
+          ],
+          "checked": true
         }
       ],
       "flags": [],
@@ -25119,6 +25191,14 @@
             "churqui-2014"
           ],
           "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Named among the introduced crops in a survey of the diets of households in Cochabamba and Colomi, Bolivia, in 2013–2014 (source, Table 2).",
+          "refs": [
+            "keleman-saxena-2023"
+          ],
+          "checked": true
         }
       ],
       "flags": [],
@@ -25258,6 +25338,14 @@
           "text": "Listed under the name repollo among the food plants of the Chiquitano people of Lomerío, Santa Cruz, Bolivia (source, p. 35).",
           "refs": [
             "toledo-1996"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Sown with lettuce, beetroot and radish between the fruit trees of small family orchards at Iscaypata, Vinto, Cochabamba, Bolivia (source, p. 232).",
+          "refs": [
+            "saravia-2009"
           ],
           "checked": true
         }
@@ -25414,6 +25502,14 @@
           "text": "Grown with tomato as a main commercial crop by one of the farmers in a study of markets in Cochabamba, Bolivia.",
           "refs": [
             "omonte-ferrufino-2026"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Named among the introduced crops in a survey of the diets of households in Cochabamba and Colomi, Bolivia, in 2013–2014 (source, Table 2).",
+          "refs": [
+            "keleman-saxena-2023"
           ],
           "checked": true
         }
@@ -25984,6 +26080,14 @@
             "hilaquita-ticona-2017"
           ],
           "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Named, with tomato and lettuce, among the crops that several agroecological farmers who sell at markets in Cochabamba, Bolivia, grow in small plots of a single crop.",
+          "refs": [
+            "omonte-ferrufino-2026"
+          ],
+          "checked": true
         }
       ],
       "flags": [],
@@ -26242,6 +26346,14 @@
             "barrientos-llanos-2015"
           ],
           "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Among the foods recalled by households surveyed in Cochabamba and Colomi, Bolivia, in 2013–2014; it supplied about 0.1% of their calories (source, Table 8).",
+          "refs": [
+            "keleman-saxena-2023"
+          ],
+          "checked": true
         }
       ],
       "flags": [],
@@ -26378,6 +26490,14 @@
           "text": "Grown in Masicurí, Vallegrande, Santa Cruz, Bolivia, where families use the leaf as food and medicine (source, p. 36).",
           "refs": [
             "hurtado-ulloa-2010"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Among the herbs that some farmers who sell at markets in Cochabamba, Bolivia, grow mainly to eat at home, and so do not treat with pesticides.",
+          "refs": [
+            "omonte-ferrufino-2026"
           ],
           "checked": true
         }
