@@ -7,11 +7,12 @@ import { cropSourceIds, inTextCitation, recordIdentifier, referenceSegments, sor
 import { detailComponents } from "../../../andean-crops/assets/js/app.js";
 import { citationAnchor, h, referenceDetails } from "../../../andean-crops/assets/js/dom.js";
 import { DATA_LANGUAGE } from "../../../andean-crops/assets/js/i18n.js";
-import { BASES, expressValue, getValue, qualityChecks, unitLabel } from "../../../andean-crops/assets/js/nutrition.js";
+import { getValue, qualityChecks, unitLabel } from "../../../andean-crops/assets/js/nutrition.js";
 import { scientificName } from "../../../andean-crops/assets/js/catalogue.js";
 import { EXPLORER_URL } from "./data.js";
-import { SCORING } from "./scoring-config.js";
-import { NOTE_KINDS, cardNotes, foodAddress, statesDiffer } from "./state.js";
+import { poolOf } from "./scoring.js";
+import { SCORING, USED_IN_SMALL_AMOUNTS } from "./scoring-config.js";
+import { NOTE_KINDS, cardNotes, foodAddress, groupsDiffer, statesDiffer } from "./state.js";
 
 const SVG = "http://www.w3.org/2000/svg";
 const STAR = "M10 1.5l2.6 5.5 6 .8-4.4 4.2 1.1 6L10 15.1 4.7 18l1.1-6L1.4 7.8l6-.8Z";
@@ -21,7 +22,7 @@ const ICONS = Object.freeze({
   micronutrients: "M10 8a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM19 7a2 2 0 1 1-4 0 2 2 0 0 1 4 0ZM20 16a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM8.500 17a1.500 1.500 0 1 1-3 0 1.500 1.500 0 0 1 3 0Z",
   energy: "M13 3 6 14h5l-1 7 8-12h-6l1-6Z",
 });
-/** Components with stars, and energy, which the stars depend on. */
+/** Components with stars. */
 const SCORED = Object.freeze(Object.values(SCORING.ratings).flatMap((rating) => rating.components));
 
 function svg(className, viewBox, paths) {
@@ -113,7 +114,7 @@ function ratingDetail(crop, score, id, context) {
   }
   const entry = score.nutrients[components[0]];
   if (entry === null) return null;
-  const unit = unitLabel(context.components.get(components[0]).unit, BASES.PER_ENERGY);
+  const unit = unitLabel(context.components.get(components[0]).unit, SCORING.basis);
   return context.t("rating.value", { value: context.number(entry.value, 1), unit });
 }
 
@@ -123,9 +124,8 @@ function ratingValue(stars, context) {
 }
 
 function energyParts(crop, score, context) {
-  const pool = Object.keys(SCORING.energy.pools).find((id) => SCORING.energy.pools[id].includes(crop.food.condition));
   return {
-    pool: context.t(`pool.${pool}`),
+    pool: context.t(`pool.${poolOf(crop)}`),
     label: score.energy === null ? context.t("missing") : context.t(`energy.${score.energy}`),
     value: `${context.number(getValue(crop, "energy"), 0)} kcal/100 g`,
   };
@@ -141,8 +141,10 @@ function row(icon, level, label, detail, value) {
   );
 }
 
-function badgeText({ highlight }, { t }) {
-  return highlight ? t(`badge.${highlight.level}`, { nutrient: t(`nutrient.${highlight.component}`), stars: highlight.stars }) : null;
+const usedInSmallAmounts = (crop) => USED_IN_SMALL_AMOUNTS.includes(crop.id);
+
+function badgeText(crop, { highlight }, { t }) {
+  return highlight ? t(`badge.${highlight.level}`, { nutrient: t(`nutrient.${highlight.component}`), stars: highlight.stars, group: t(`pool.${poolOf(crop)}`) }) : null;
 }
 
 const typeLine = (crop, { t }) => [t(`group.${crop.crop_group}`), t(`region.${crop.region}`), t(`origin.${crop.origin}`)].join(" · ");
@@ -177,7 +179,8 @@ export function foodCard(crop, context, { howUrl, onCompare, onShare }) {
       overallBlock(score, context),
       h("p", { class: "card__measured" }, h("strong", {}, t("card.measured")), ` ${context.text(crop.food.description)}`),
       crop.composition.match === "proxy" ? h("p", { class: "card__proxy" }, h("span", { "aria-hidden": "true" }, "⚠ "), t("card.proxy")) : null,
-      score.highlight ? h("p", { class: `badge badge--${score.highlight.level}` }, badgeText(score, context)) : null,
+      usedInSmallAmounts(crop) ? h("p", { class: "card__small" }, t("card.smallAmounts")) : null,
+      score.highlight ? h("p", { class: `badge badge--${score.highlight.level}` }, badgeText(crop, score, context)) : null,
       h(
         "ul",
         { class: "rows", role: "list" },
@@ -192,7 +195,7 @@ export function foodCard(crop, context, { howUrl, onCompare, onShare }) {
           h("span", { class: "row__score" }, h("strong", {}, energy.label), h("span", { class: "row__number" }, energy.value)),
         ),
       ),
-      h("p", { class: "card__relative" }, t("card.relative"), " ", h("a", { href: howUrl }, t("nav.how"))),
+      h("p", { class: "card__relative" }, t("card.relative", { group: t(`pool.${poolOf(crop)}`) }), " ", h("a", { href: howUrl }, t("nav.how"))),
       h(
         "div",
         { class: "card__actions" },
@@ -215,13 +218,11 @@ function numbersSection(crop, score, context) {
   const { composition, food } = crop;
   const scoredRows = ["energy", ...SCORED].map((id) => {
     const { decimals, unit } = components.get(id);
-    const perEnergy = expressValue(crop, id, BASES.PER_ENERGY);
     return h(
       "tr",
       {},
       h("th", { scope: "row" }, context.label(id)),
       valueCell(getValue(crop, id), decimals, unit, context),
-      id === "energy" ? h("td", {}, "–") : valueCell(perEnergy, Math.max(decimals, 1), unit, context),
       h("td", {}, score.nutrients[id] ? starsText(context, score.nutrients[id].stars) : "–"),
     );
   });
@@ -256,7 +257,7 @@ function numbersSection(crop, score, context) {
       "table",
       { class: "values" },
       h("caption", {}, t("numbers.scored")),
-      h("thead", {}, h("tr", {}, h("th", { scope: "col" }, t("numbers.nutrient")), h("th", { scope: "col" }, "100 g"), h("th", { scope: "col" }, "100 kcal"), h("th", { scope: "col" }, t("numbers.stars")))),
+      h("thead", {}, h("tr", {}, h("th", { scope: "col" }, t("numbers.nutrient")), h("th", { scope: "col" }, "100 g"), h("th", { scope: "col" }, t("numbers.stars")))),
       h("tbody", {}, scoredRows),
     ),
     warnings.length > 0 ? h("div", { class: "warning" }, h("h3", {}, t("numbers.warning")), h("ul", {}, warnings.map((text) => h("li", {}, text)))) : null,
@@ -364,7 +365,7 @@ export function comparison(crops, context, { howUrl }) {
           "div",
           { class: "warning", role: "note" },
           h("h3", {}, h("span", { "aria-hidden": "true" }, "⚠ "), t("compare.warnTitle")),
-          h("p", {}, t("compare.warn", { first: context.name(first), firstState: state(first), second: context.name(second), secondState: state(second) })),
+          h("p", {}, t("compare.warn", { first: context.name(first), firstState: state(first), second: context.name(second), secondState: state(second) }), groupsDiffer(first, second) ? ` ${t("compare.warnGroups")}` : null),
         )
       : null,
     h(
@@ -386,7 +387,7 @@ export function comparison(crops, context, { howUrl }) {
       h(
         "tbody",
         {},
-        line(t("numbers.state"), crops.map((crop) => [h("strong", {}, t(`condition.${crop.food.condition}`)), h("small", {}, context.text(crop.food.description))])),
+        line(t("numbers.state"), crops.map((crop) => [h("strong", {}, t(`condition.${crop.food.condition}`)), h("small", {}, context.text(crop.food.description)), usedInSmallAmounts(crop) ? h("small", { class: "small-amounts" }, t("card.smallAmounts")) : null])),
         line(
           [t("rating.overall"), h("small", {}, t("rating.basis"))],
           scores.map((score) => (score.overall === null ? h("span", { class: "missing" }, t("notEnough")) : ratingValue(score.overall, context))),
@@ -401,11 +402,11 @@ export function comparison(crops, context, { howUrl }) {
             return [h("strong", {}, energy.label), h("small", {}, energy.value), h("small", {}, energy.pool)];
           }),
         ),
-        line(t("compare.best"), scores.map((score) => badgeText(score, context))),
+        line(t("compare.best"), crops.map((crop, index) => badgeText(crop, scores[index], context))),
         line(t("numbers.match"), crops.map((crop) => t(`match.${crop.composition.match}`))),
         line(t("photo.label"), crops.map((crop) => photoCredit(crop, context))),
       ),
     ),
-    h("p", { class: "card__relative" }, t("card.relative"), " ", h("a", { href: howUrl }, t("nav.how"))),
+    h("p", { class: "card__relative" }, t("compare.relative"), " ", h("a", { href: howUrl }, t("nav.how"))),
   ].filter(Boolean);
 }

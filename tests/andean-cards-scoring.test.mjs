@@ -4,7 +4,6 @@ import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { roundToStep, scoreCrops } from '../andean-cards/assets/js/scoring.js';
 
-/** Crop with 100 kcal/100 g, so that values per 100 g and per 100 kcal are equal. */
 const crop = (id, values, { condition = 'fresh', energy = 100 } = {}) => ({
   id,
   food: { condition },
@@ -21,9 +20,22 @@ test('quintiles give two crops in ten to each star level', () => {
   assert.equal(scores.get('c9').overall, 5);
 });
 
-test('ranks use values per 100 kcal, not per 100 g', () => {
-  const light = crop('light', { ...full(5) }, { energy: 10 });
-  assert.equal(scoreCrops([...ladder, light]).get('light').ratings.protein, 5);
+test('ranks use values by weight, whatever the energy', () => {
+  const stars = (energy) => scoreCrops([...ladder, crop('x', full(5), { energy })]).get('x').ratings.protein;
+  assert.equal(stars(10), stars(500));
+});
+
+test('fresh and dry foods are ranked separately', () => {
+  const dry = ladder.map((c, i) => crop(`d${i}`, full((i + 1) * 100), { condition: i % 2 ? 'dry' : 'dried' }));
+  const alone = scoreCrops(ladder);
+  const together = scoreCrops([...ladder, ...dry]);
+  for (const c of ladder) assert.deepEqual(together.get(c.id), alone.get(c.id));
+  assert.equal(together.get('d0').overall, 1);
+  assert.equal(together.get('d9').overall, 5);
+});
+
+test('an unknown food condition is an error, not a silent gap', () => {
+  assert.throws(() => scoreCrops([crop('odd', full(1), { condition: 'frozen' })]), RangeError);
 });
 
 test('tied values get the same stars', () => {
