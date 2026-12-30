@@ -2,7 +2,7 @@
   "$schema": "./andean-crops.schema.json",
   "metadata": {
     "title": "Andean crops nutrient composition dataset",
-    "version": "0.155.0",
+    "version": "0.156.0",
     "date": "2026-12-30",
     "description": "Proximate composition, energy, selected minerals and vitamins (vitamin A, thiamine, riboflavin, niacin and vitamin C) of Andean crops and of Amazonian foods eaten in Bolivia, with per-value provenance and verification status.",
     "basis": "All values are per 100 g edible portion of the food in the state described for each crop (for example dry seed, dried hypocotyl, fresh tuber or fresh fruit). Values are not comparable across these states without conversion.",
@@ -7547,6 +7547,7 @@
       },
       "crop_group": "pseudocereal",
       "region": "andes",
+      "origin": "native",
       "edible_part": "seed",
       "food": {
         "description": "Quinoa, uncooked",
@@ -7739,6 +7740,7 @@
       },
       "crop_group": "pseudocereal",
       "region": "andes",
+      "origin": "native",
       "edible_part": "seed",
       "food": {
         "description": "Amaranth grain, uncooked (species not specified by the source)",
@@ -7912,6 +7914,7 @@
       },
       "crop_group": "pseudocereal",
       "region": "andes",
+      "origin": "native",
       "edible_part": "seed",
       "food": {
         "description": "Seed, dry (yellow variety)",
@@ -8114,6 +8117,7 @@
       },
       "crop_group": "grain_legume",
       "region": "andes",
+      "origin": "native",
       "edible_part": "seed",
       "food": {
         "description": "Seed, cooked with the seed coat",
@@ -8325,6 +8329,7 @@
       },
       "crop_group": "root_tuber",
       "region": "andes",
+      "origin": "native",
       "edible_part": "hypocotyl",
       "food": {
         "description": "Hypocotyl, dried",
@@ -8467,6 +8472,7 @@
       },
       "crop_group": "cereal",
       "region": "andes",
+      "origin": "native",
       "edible_part": "kernel",
       "food": {
         "description": "Flour",
@@ -8596,6 +8602,7 @@
       },
       "crop_group": "cereal",
       "region": "andes",
+      "origin": "introduced",
       "edible_part": "seed",
       "food": {
         "description": "Grain, dry, with husk",
@@ -8761,6 +8768,7 @@
       },
       "crop_group": "cereal",
       "region": "andes",
+      "origin": "introduced",
       "edible_part": "seed",
       "food": {
         "description": "Whole grain, uncooked",
@@ -8894,6 +8902,7 @@
       },
       "crop_group": "cereal",
       "region": "andes",
+      "origin": "introduced",
       "edible_part": "kernel",
       "food": {
         "description": "Whole kernels, hard red winter class, uncooked",
@@ -9059,6 +9068,7 @@
       },
       "crop_group": "cereal",
       "region": "andes",
+      "origin": "introduced",
       "edible_part": "seed",
       "food": {
         "description": "Rolled oats, raw",
@@ -9241,6 +9251,7 @@
       },
       "crop_group": "cereal",
       "region": "andes",
+      "origin": "introduced",
       "edible_part": "kernel",
       "food": {
         "description": "White rice, raw",
@@ -9411,6 +9422,7 @@
       },
       "crop_group": "root_tuber",
       "region": "andes",
+      "origin": "native",
       "edible_part": "tuber",
       "food": {
         "description": "Tuber, fresh",
@@ -9594,6 +9606,7 @@
       },
       "crop_group": "root_tuber",
       "region": "andes",
+      "origin": "native",
       "edible_part": "tuber",
       "food": {
         "description": "Tuber, peeled, fresh",
@@ -9770,6 +9783,7 @@
       },
       "crop_group": "root_tuber",
       "region": "andes",
+      "origin": "native",
       "edible_part": "tuber",
       "food": {
         "description": "Potatoes, flesh and skin, raw",
@@ -9979,6 +9993,7 @@
       },
       "crop_group": "root_tuber",
       "region": "andes",
+      "origin": "native",
       "edible_part": "tuber",
       "food": {
         "description": "Tuber, peeled, fresh",
@@ -10134,6 +10149,7 @@
       },
       "crop_group": "root_tuber",
       "region": "andes",
+      "origin": "native",
       "edible_part": "root",
       "food": {
         "description": "Storage root, fresh",
@@ -10300,6 +10316,7 @@
       },
       "crop_group": "root_tuber",
       "region": "andes",
+      "origin": "native",
       "edible_part": "root",
       "food": {
         "description": "Storage root, fresh",
@@ -10457,6 +10474,7 @@
       },
       "crop_group": "root_tuber",
       "region": "andes",
+      "origin": "native",
       "edible_part": "rhizome",
       "food": {
         "description": "Rhizome, fresh (white achira)",
@@ -10587,6 +10605,7 @@
       },
       "crop_group": "root_tuber",
       "region": "andes",
+      "origin": "native",
       "edible_part": "tuber",
       "food": {
         "description": "Black chuño (freeze-dried potato)",
@@ -10716,6 +10735,7 @@
       },
       "crop_group": "root_tuber",
       "region": "amazonia",
+      "origin": "native",
       "edible_part": "root",
       "food": {
         "description": "Storage root, white-fleshed, fresh, peeled",
@@ -10888,6 +10908,7 @@
       },
       "crop_group": "root_tuber",
       "region": "andes",
+      "origin": "native",
       "edible_part": "root",
       "food": {
         "description": "Storage root, yellow-fleshed, without skin, fresh",
@@ -11050,6 +11071,7 @@
       },
       "crop_group": "root_tuber",
       "region": "andes",
+      "origin": "introduced",
       "edible_part": "tuber",
       "food": {
         "description": "Corm, fresh",
@@ -11180,6 +11202,7 @@
       },
       "crop_group": "root_tuber",
       "region": "andes",
+      "origin": "native",
       "edible_part": "tuber",
       "food": {
         "description": "Yautia (tannier), peeled, raw",
@@ -11347,6 +11370,7 @@
       },
       "crop_group": "root_tuber",
       "region": "andes",
+      "origin": "introduced",
       "edible_part": "root",
       "food": {
         "description": "Root, raw",
@@ -11493,6 +11517,7 @@
       },
       "crop_group": "grain_legume",
       "region": "andes",
+      "origin": "native",
       "edible_part": "seed",
       "food": {
         "description": "Lima beans, large, mature seeds, raw",
@@ -11626,6 +11651,7 @@
       },
       "crop_group": "grain_legume",
       "region": "andes",
+      "origin": "native",
       "edible_part": "seed",
       "food": {
         "description": "Beans, cranberry (roman), mature seeds, raw",
@@ -11795,6 +11821,7 @@
       },
       "crop_group": "grain_legume",
       "region": "andes",
+      "origin": "native",
       "edible_part": "seed",
       "food": {
         "description": "Seed, dry",
@@ -11915,6 +11942,7 @@
       },
       "crop_group": "grain_legume",
       "region": "andes",
+      "origin": "native",
       "edible_part": "seed",
       "food": {
         "description": "Peanuts, all types, raw",
@@ -12091,6 +12119,7 @@
       },
       "crop_group": "grain_legume",
       "region": "andes",
+      "origin": "introduced",
       "edible_part": "seed",
       "food": {
         "description": "Seed, dry, without seed coat",
@@ -12290,6 +12319,7 @@
       },
       "crop_group": "grain_legume",
       "region": "andes",
+      "origin": "introduced",
       "edible_part": "seed",
       "food": {
         "description": "Seed, fresh, without pod",
@@ -12449,6 +12479,7 @@
       },
       "crop_group": "grain_legume",
       "region": "andes",
+      "origin": "introduced",
       "edible_part": "seed",
       "food": {
         "description": "Seed, dry, raw",
@@ -12574,6 +12605,7 @@
       },
       "crop_group": "grain_legume",
       "region": "andes",
+      "origin": "introduced",
       "edible_part": "seed",
       "food": {
         "description": "Seed, dry, raw",
@@ -12702,6 +12734,7 @@
       },
       "crop_group": "grain_legume",
       "region": "andes",
+      "origin": "introduced",
       "edible_part": "seed",
       "food": {
         "description": "Seed, dry, raw",
@@ -12830,6 +12863,7 @@
       },
       "crop_group": "grain_legume",
       "region": "andes",
+      "origin": "introduced",
       "edible_part": "seed",
       "food": {
         "description": "Seed, dry, raw",
@@ -12976,6 +13010,7 @@
       },
       "crop_group": "grain_legume",
       "region": "andes",
+      "origin": "introduced",
       "edible_part": "seed",
       "food": {
         "description": "Seed, dry, raw",
@@ -13128,6 +13163,7 @@
       },
       "crop_group": "oilseed",
       "region": "amazonia",
+      "origin": "native",
       "edible_part": "seed",
       "food": {
         "description": "Seed, roasted",
@@ -13235,6 +13271,7 @@
       },
       "crop_group": "oilseed",
       "region": "andes",
+      "origin": "introduced",
       "edible_part": "seed",
       "food": {
         "description": "Seed, dried",
@@ -13378,6 +13415,7 @@
       },
       "crop_group": "oilseed",
       "region": "andes",
+      "origin": "introduced",
       "edible_part": "seed",
       "food": {
         "description": "Whole seed, dried",
@@ -13505,6 +13543,7 @@
       },
       "crop_group": "oilseed",
       "region": "andes",
+      "origin": "introduced",
       "edible_part": "seed",
       "food": {
         "description": "Seed, dry",
@@ -13657,6 +13696,7 @@
       },
       "crop_group": "oilseed",
       "region": "amazonia",
+      "origin": "native",
       "edible_part": "seed",
       "food": {
         "description": "Seed (shelled nut)",
@@ -13805,6 +13845,7 @@
       },
       "crop_group": "oilseed",
       "region": "amazonia",
+      "origin": "native",
       "edible_part": "seed",
       "food": {
         "description": "Seed, dried",
@@ -13970,6 +14011,7 @@
       },
       "crop_group": "oilseed",
       "region": "andes",
+      "origin": "introduced",
       "edible_part": "seed",
       "food": {
         "description": "Flesh (kernel), raw",
@@ -14114,6 +14156,7 @@
       },
       "crop_group": "fruit",
       "region": "andes",
+      "origin": "native",
       "edible_part": "fruit",
       "food": {
         "description": "Groundcherries (cape-gooseberries or poha), raw",
@@ -14233,6 +14276,7 @@
       },
       "crop_group": "fruit",
       "region": "andes",
+      "origin": "native",
       "edible_part": "fruit",
       "food": {
         "description": "Cherimoya, raw",
@@ -14404,6 +14448,7 @@
       },
       "crop_group": "fruit",
       "region": "amazonia",
+      "origin": "native",
       "edible_part": "fruit",
       "food": {
         "description": "Fruit, fresh",
@@ -14559,6 +14604,7 @@
       },
       "crop_group": "fruit",
       "region": "andes",
+      "origin": "native",
       "edible_part": "fruit",
       "food": {
         "description": "Fruit pulp, fresh",
@@ -14688,6 +14734,7 @@
       },
       "crop_group": "fruit",
       "region": "andes",
+      "origin": "native",
       "edible_part": "fruit",
       "food": {
         "description": "Fruit, fresh",
@@ -14813,6 +14860,7 @@
       },
       "crop_group": "fruit",
       "region": "andes",
+      "origin": "native",
       "edible_part": "fruit",
       "food": {
         "description": "Fruit, fresh",
@@ -14911,6 +14959,7 @@
       },
       "crop_group": "fruit",
       "region": "andes",
+      "origin": "native",
       "edible_part": "fruit",
       "food": {
         "description": "Fruit pulp with seeds, fresh",
@@ -15040,6 +15089,7 @@
       },
       "crop_group": "fruit",
       "region": "andes",
+      "origin": "native",
       "edible_part": "fruit",
       "food": {
         "description": "Fruit without the rind, fresh",
@@ -15196,6 +15246,7 @@
       },
       "crop_group": "fruit",
       "region": "andes",
+      "origin": "unresolved",
       "edible_part": "fruit",
       "food": {
         "description": "Fruit, fresh",
@@ -15295,6 +15346,7 @@
       },
       "crop_group": "fruit",
       "region": "andes",
+      "origin": "native",
       "edible_part": "fruit",
       "food": {
         "description": "Naranjilla (lulo) pulp, frozen, unsweetened",
@@ -15399,6 +15451,7 @@
       },
       "crop_group": "fruit",
       "region": "amazonia",
+      "origin": "native",
       "edible_part": "fruit",
       "food": {
         "description": "Fruit pulp, fresh",
@@ -15528,6 +15581,7 @@
       },
       "crop_group": "fruit",
       "region": "amazonia",
+      "origin": "native",
       "edible_part": "fruit",
       "food": {
         "description": "Fruit pulp, fresh",
@@ -15657,6 +15711,7 @@
       },
       "crop_group": "fruit",
       "region": "amazonia",
+      "origin": "native",
       "edible_part": "fruit",
       "food": {
         "description": "Fruit pulp, fresh",
@@ -15790,6 +15845,7 @@
       },
       "crop_group": "fruit",
       "region": "amazonia",
+      "origin": "native",
       "edible_part": "fruit",
       "food": {
         "description": "Fruit, boiled, without skin or seed",
@@ -15949,6 +16005,7 @@
       },
       "crop_group": "fruit",
       "region": "amazonia",
+      "origin": "native",
       "edible_part": "fruit",
       "food": {
         "description": "Juice of the fruit pulp, with water added",
@@ -16106,6 +16163,7 @@
       },
       "crop_group": "fruit",
       "region": "amazonia",
+      "origin": "native",
       "edible_part": "fruit",
       "food": {
         "description": "Fruit pulp, fresh",
@@ -16209,6 +16267,7 @@
       },
       "crop_group": "fruit",
       "region": "amazonia",
+      "origin": "native",
       "edible_part": "fruit",
       "food": {
         "description": "Fruit, fresh",
@@ -16317,6 +16376,7 @@
       },
       "crop_group": "fruit",
       "region": "amazonia",
+      "origin": "native",
       "edible_part": "fruit",
       "food": {
         "description": "Fruit, fresh",
@@ -16424,6 +16484,7 @@
       },
       "crop_group": "fruit",
       "region": "amazonia",
+      "origin": "native",
       "edible_part": "fruit",
       "food": {
         "description": "Fruit, fresh",
@@ -16563,6 +16624,7 @@
       },
       "crop_group": "fruit",
       "region": "amazonia",
+      "origin": "native",
       "edible_part": "fruit",
       "food": {
         "description": "Purple passion fruit, raw",
@@ -16703,6 +16765,7 @@
       },
       "crop_group": "fruit",
       "region": "amazonia",
+      "origin": "native",
       "edible_part": "fruit",
       "food": {
         "description": "Fruit, fresh",
@@ -16875,6 +16938,7 @@
       },
       "crop_group": "fruit",
       "region": "andes",
+      "origin": "introduced",
       "edible_part": "fruit",
       "food": {
         "description": "Fruit, fresh",
@@ -17030,6 +17094,7 @@
       },
       "crop_group": "fruit",
       "region": "andes",
+      "origin": "introduced",
       "edible_part": "fruit",
       "food": {
         "description": "Green (unripe) fruit, raw",
@@ -17180,6 +17245,7 @@
       },
       "crop_group": "fruit",
       "region": "amazonia",
+      "origin": "native",
       "edible_part": "fruit",
       "food": {
         "description": "Fruit, fresh",
@@ -17351,6 +17417,7 @@
       },
       "crop_group": "fruit",
       "region": "amazonia",
+      "origin": "native",
       "edible_part": "fruit",
       "food": {
         "description": "Cashew apple, fresh",
@@ -17473,6 +17540,7 @@
       },
       "crop_group": "fruit",
       "region": "andes",
+      "origin": "introduced",
       "edible_part": "fruit",
       "food": {
         "description": "Fruit pulp, fresh",
@@ -17645,6 +17713,7 @@
       },
       "crop_group": "fruit",
       "region": "andes",
+      "origin": "native",
       "edible_part": "fruit",
       "food": {
         "description": "Fruit, fresh",
@@ -17743,6 +17812,7 @@
       },
       "crop_group": "fruit",
       "region": "andes",
+      "origin": "native",
       "edible_part": "fruit",
       "food": {
         "description": "Sweet pulp around the seeds, fresh",
@@ -17866,6 +17936,7 @@
       },
       "crop_group": "fruit",
       "region": "andes",
+      "origin": "native",
       "edible_part": "fruit",
       "food": {
         "description": "Fruit, fresh",
@@ -17986,6 +18057,7 @@
       },
       "crop_group": "fruit",
       "region": "andes",
+      "origin": "native",
       "edible_part": "fruit",
       "food": {
         "description": "Elderberries, raw",
@@ -18122,6 +18194,7 @@
       },
       "crop_group": "fruit",
       "region": "andes",
+      "origin": "introduced",
       "edible_part": "fruit",
       "food": {
         "description": "Fruit, fresh",
@@ -18280,6 +18353,7 @@
       },
       "crop_group": "fruit",
       "region": "andes",
+      "origin": "introduced",
       "edible_part": "fruit",
       "food": {
         "description": "Fruit, fresh",
@@ -18459,6 +18533,7 @@
       },
       "crop_group": "fruit",
       "region": "andes",
+      "origin": "introduced",
       "edible_part": "fruit",
       "food": {
         "description": "Flesh without peel, raw",
@@ -18634,6 +18709,7 @@
       },
       "crop_group": "fruit",
       "region": "andes",
+      "origin": "introduced",
       "edible_part": "fruit",
       "food": {
         "description": "Fruit, fresh",
@@ -18758,6 +18834,7 @@
       },
       "crop_group": "fruit",
       "region": "andes",
+      "origin": "introduced",
       "edible_part": "fruit",
       "food": {
         "description": "Flesh of pink and red varieties, raw",
@@ -18925,6 +19002,7 @@
       },
       "crop_group": "fruit",
       "region": "andes",
+      "origin": "introduced",
       "edible_part": "fruit",
       "food": {
         "description": "Fruit, fresh",
@@ -19042,6 +19120,7 @@
       },
       "crop_group": "fruit",
       "region": "andes",
+      "origin": "introduced",
       "edible_part": "fruit",
       "food": {
         "description": "Fruit, fresh",
@@ -19226,6 +19305,7 @@
       },
       "crop_group": "fruit",
       "region": "andes",
+      "origin": "introduced",
       "edible_part": "fruit",
       "food": {
         "description": "Fruit, fresh",
@@ -19409,6 +19489,7 @@
       },
       "crop_group": "fruit",
       "region": "andes",
+      "origin": "native",
       "edible_part": "fruit",
       "food": {
         "description": "Fruit, fresh",
@@ -19508,6 +19589,7 @@
       },
       "crop_group": "fruit",
       "region": "andes",
+      "origin": "introduced",
       "edible_part": "fruit",
       "food": {
         "description": "Black grapes, fresh",
@@ -19664,6 +19746,7 @@
       },
       "crop_group": "fruit",
       "region": "andes",
+      "origin": "introduced",
       "edible_part": "fruit",
       "food": {
         "description": "Fruit, fresh",
@@ -19839,6 +19922,7 @@
       },
       "crop_group": "fruit",
       "region": "andes",
+      "origin": "introduced",
       "edible_part": "fruit",
       "food": {
         "description": "Black figs, fresh",
@@ -20011,6 +20095,7 @@
       },
       "crop_group": "fruit",
       "region": "andes",
+      "origin": "introduced",
       "edible_part": "fruit",
       "food": {
         "description": "Fruit, fresh",
@@ -20142,6 +20227,7 @@
       },
       "crop_group": "fruit",
       "region": "andes",
+      "origin": "introduced",
       "edible_part": "fruit",
       "food": {
         "description": "Fruit, raw",
@@ -20274,6 +20360,7 @@
       },
       "crop_group": "fruit",
       "region": "andes",
+      "origin": "introduced",
       "edible_part": "fruit",
       "food": {
         "description": "Fleshy seeds (arils), raw",
@@ -20399,6 +20486,7 @@
       },
       "crop_group": "fruit",
       "region": "andes",
+      "origin": "introduced",
       "edible_part": "fruit",
       "food": {
         "description": "Fruit with skin, raw",
@@ -20570,6 +20658,7 @@
       },
       "crop_group": "fruit",
       "region": "andes",
+      "origin": "introduced",
       "edible_part": "fruit",
       "food": {
         "description": "Fruit, raw",
@@ -20700,6 +20789,7 @@
       },
       "crop_group": "fruit",
       "region": "andes",
+      "origin": "introduced",
       "edible_part": "fruit",
       "food": {
         "description": "Yellow-fleshed fruit, raw",
@@ -20871,6 +20961,7 @@
       },
       "crop_group": "fruit",
       "region": "andes",
+      "origin": "introduced",
       "edible_part": "fruit",
       "food": {
         "description": "Fruit, raw",
@@ -21011,6 +21102,7 @@
       },
       "crop_group": "fruit",
       "region": "andes",
+      "origin": "introduced",
       "edible_part": "fruit",
       "food": {
         "description": "Fruit, fresh",
@@ -21150,6 +21242,7 @@
       },
       "crop_group": "fruit",
       "region": "andes",
+      "origin": "introduced",
       "edible_part": "fruit",
       "food": {
         "description": "Fruit, fresh",
@@ -21289,6 +21382,7 @@
       },
       "crop_group": "fruit",
       "region": "andes",
+      "origin": "introduced",
       "edible_part": "fruit",
       "food": {
         "description": "Fruit, fresh",
@@ -21415,6 +21509,7 @@
       },
       "crop_group": "fruit",
       "region": "andes",
+      "origin": "introduced",
       "edible_part": "fruit",
       "food": {
         "description": "Fruit, fresh",
@@ -21546,6 +21641,7 @@
       },
       "crop_group": "fruit",
       "region": "andes",
+      "origin": "introduced",
       "edible_part": "fruit",
       "food": {
         "description": "Fruit, raw",
@@ -21655,6 +21751,7 @@
       },
       "crop_group": "fruit",
       "region": "andes",
+      "origin": "introduced",
       "edible_part": "fruit",
       "food": {
         "description": "Pulp of the ripe pod",
@@ -21780,6 +21877,7 @@
       },
       "crop_group": "vegetable",
       "region": "andes",
+      "origin": "native",
       "edible_part": "fruit",
       "food": {
         "description": "Fruit (pod), fresh",
@@ -21905,6 +22003,7 @@
       },
       "crop_group": "vegetable",
       "region": "andes",
+      "origin": "native",
       "edible_part": "fruit",
       "food": {
         "description": "Fruit (pod), fresh",
@@ -22063,6 +22162,7 @@
       },
       "crop_group": "vegetable",
       "region": "andes",
+      "origin": "native",
       "edible_part": "fruit",
       "food": {
         "description": "Green chilli pods, raw",
@@ -22199,6 +22299,7 @@
       },
       "crop_group": "vegetable",
       "region": "andes",
+      "origin": "introduced",
       "edible_part": "fruit",
       "food": {
         "description": "Green sweet pepper, raw",
@@ -22360,6 +22461,7 @@
       },
       "crop_group": "vegetable",
       "region": "andes",
+      "origin": "native",
       "edible_part": "fruit",
       "food": {
         "description": "Fruit, fresh",
@@ -22509,6 +22611,7 @@
       },
       "crop_group": "vegetable",
       "region": "andes",
+      "origin": "native",
       "edible_part": "fruit",
       "food": {
         "description": "Hubbard squash, flesh, raw",
@@ -22676,6 +22779,7 @@
       },
       "crop_group": "vegetable",
       "region": "andes",
+      "origin": "introduced",
       "edible_part": "fruit",
       "food": {
         "description": "Fruit with skin, raw",
@@ -22805,6 +22909,7 @@
       },
       "crop_group": "vegetable",
       "region": "andes",
+      "origin": "native",
       "edible_part": "fruit",
       "food": {
         "description": "Fruit, fresh",
@@ -22959,6 +23064,7 @@
       },
       "crop_group": "vegetable",
       "region": "andes",
+      "origin": "introduced",
       "edible_part": "fruit",
       "food": {
         "description": "Fruit, fresh",
@@ -23108,6 +23214,7 @@
       },
       "crop_group": "vegetable",
       "region": "andes",
+      "origin": "native",
       "edible_part": "leaf",
       "food": {
         "description": "Leaves, fresh, without stems",
@@ -23251,6 +23358,7 @@
       },
       "crop_group": "vegetable",
       "region": "andes",
+      "origin": "native",
       "edible_part": "leaf",
       "food": {
         "description": "Herb, fresh",
@@ -23408,6 +23516,7 @@
       },
       "crop_group": "vegetable",
       "region": "amazonia",
+      "origin": "native",
       "edible_part": "seed",
       "food": {
         "description": "Seed, dried",
@@ -23557,6 +23666,7 @@
       },
       "crop_group": "vegetable",
       "region": "andes",
+      "origin": "introduced",
       "edible_part": "fruit",
       "food": {
         "description": "Fruit, fresh",
@@ -23748,6 +23858,7 @@
       },
       "crop_group": "vegetable",
       "region": "andes",
+      "origin": "introduced",
       "edible_part": "fruit",
       "food": {
         "description": "Fruit, raw",
@@ -23882,6 +23993,7 @@
       },
       "crop_group": "vegetable",
       "region": "andes",
+      "origin": "introduced",
       "edible_part": "bulb",
       "food": {
         "description": "Bulb, fresh",
@@ -24055,6 +24167,7 @@
       },
       "crop_group": "vegetable",
       "region": "andes",
+      "origin": "introduced",
       "edible_part": "bulb",
       "food": {
         "description": "Cloves, fresh, peeled",
@@ -24204,6 +24317,7 @@
       },
       "crop_group": "vegetable",
       "region": "andes",
+      "origin": "introduced",
       "edible_part": "bulb",
       "food": {
         "description": "Bulb and lower leaves, raw",
@@ -24319,6 +24433,7 @@
       },
       "crop_group": "vegetable",
       "region": "andes",
+      "origin": "introduced",
       "edible_part": "root",
       "food": {
         "description": "Root, fresh",
@@ -24491,6 +24606,7 @@
       },
       "crop_group": "vegetable",
       "region": "andes",
+      "origin": "introduced",
       "edible_part": "root",
       "food": {
         "description": "Root, raw",
@@ -24655,6 +24771,7 @@
       },
       "crop_group": "vegetable",
       "region": "andes",
+      "origin": "introduced",
       "edible_part": "root",
       "food": {
         "description": "Root, raw",
@@ -24796,6 +24913,7 @@
       },
       "crop_group": "vegetable",
       "region": "andes",
+      "origin": "introduced",
       "edible_part": "leaf",
       "food": {
         "description": "Round lettuce, leaves, fresh",
@@ -24987,6 +25105,7 @@
       },
       "crop_group": "vegetable",
       "region": "andes",
+      "origin": "introduced",
       "edible_part": "leaf",
       "food": {
         "description": "Leaves, raw",
@@ -25143,6 +25262,7 @@
       },
       "crop_group": "vegetable",
       "region": "andes",
+      "origin": "introduced",
       "edible_part": "leaf",
       "food": {
         "description": "Leaves, raw",
@@ -25307,6 +25427,7 @@
       },
       "crop_group": "vegetable",
       "region": "andes",
+      "origin": "introduced",
       "edible_part": "leaf",
       "food": {
         "description": "Head, raw",
@@ -25455,6 +25576,7 @@
       },
       "crop_group": "vegetable",
       "region": "andes",
+      "origin": "introduced",
       "edible_part": "flower",
       "food": {
         "description": "Flower head and stalk, raw",
@@ -25620,6 +25742,7 @@
       },
       "crop_group": "vegetable",
       "region": "andes",
+      "origin": "introduced",
       "edible_part": "flower",
       "food": {
         "description": "Flower head, raw",
@@ -25757,6 +25880,7 @@
       },
       "crop_group": "vegetable",
       "region": "andes",
+      "origin": "introduced",
       "edible_part": "flower",
       "food": {
         "description": "Flower head, raw",
@@ -25893,6 +26017,7 @@
       },
       "crop_group": "vegetable",
       "region": "andes",
+      "origin": "introduced",
       "edible_part": "seed",
       "food": {
         "description": "Coffee beans, unroasted",
@@ -26071,6 +26196,7 @@
       },
       "crop_group": "vegetable",
       "region": "andes",
+      "origin": "introduced",
       "edible_part": "leaf",
       "food": {
         "description": "Leaves, raw",
@@ -26198,6 +26324,7 @@
       },
       "crop_group": "vegetable",
       "region": "andes",
+      "origin": "introduced",
       "edible_part": "leaf",
       "food": {
         "description": "Leaves, raw",
@@ -26313,6 +26440,7 @@
       },
       "crop_group": "vegetable",
       "region": "andes",
+      "origin": "introduced",
       "edible_part": "fruit",
       "food": {
         "description": "Fruit, peeled, fresh",
@@ -26460,6 +26588,7 @@
       },
       "crop_group": "vegetable",
       "region": "andes",
+      "origin": "introduced",
       "edible_part": "leaf",
       "food": {
         "description": "Leaf stalks without blades, fresh",
@@ -26606,6 +26735,7 @@
       },
       "crop_group": "vegetable",
       "region": "andes",
+      "origin": "introduced",
       "edible_part": "leaf",
       "food": {
         "description": "Leaves without stalks, fresh",
@@ -26756,6 +26886,7 @@
       },
       "crop_group": "vegetable",
       "region": "andes",
+      "origin": "introduced",
       "edible_part": "leaf",
       "food": {
         "description": "Leaves without stalks, fresh",
@@ -26879,6 +27010,7 @@
       },
       "crop_group": "vegetable",
       "region": "andes",
+      "origin": "introduced",
       "edible_part": "leaf",
       "food": {
         "description": "Leaves without stalks, fresh",
@@ -27026,6 +27158,7 @@
       },
       "crop_group": "vegetable",
       "region": "andes",
+      "origin": "introduced",
       "edible_part": "leaf",
       "food": {
         "description": "Leaves without stalks, fresh",
@@ -27149,6 +27282,7 @@
       },
       "crop_group": "vegetable",
       "region": "andes",
+      "origin": "introduced",
       "edible_part": "leaf",
       "food": {
         "description": "Leaves, dried",
@@ -27281,6 +27415,7 @@
       },
       "crop_group": "vegetable",
       "region": "andes",
+      "origin": "introduced",
       "edible_part": "leaf",
       "food": {
         "description": "Leaves, raw",
@@ -27408,6 +27543,7 @@
       },
       "crop_group": "vegetable",
       "region": "andes",
+      "origin": "introduced",
       "edible_part": "seed",
       "food": {
         "description": "Seed, dried",
@@ -27532,6 +27668,7 @@
       },
       "crop_group": "vegetable",
       "region": "andes",
+      "origin": "introduced",
       "edible_part": "seed",
       "food": {
         "description": "Seed, dried",
@@ -27669,6 +27806,7 @@
       },
       "crop_group": "vegetable",
       "region": "andes",
+      "origin": "introduced",
       "edible_part": "leaf",
       "food": {
         "description": "Leaves, raw",
@@ -27800,6 +27938,7 @@
       },
       "crop_group": "vegetable",
       "region": "andes",
+      "origin": "introduced",
       "edible_part": "leaf",
       "food": {
         "description": "Leaves, raw",
@@ -27924,6 +28063,7 @@
       },
       "crop_group": "vegetable",
       "region": "andes",
+      "origin": "introduced",
       "edible_part": "rhizome",
       "food": {
         "description": "Rhizome, peeled, fresh",
@@ -28073,6 +28213,7 @@
       },
       "crop_group": "vegetable",
       "region": "andes",
+      "origin": "introduced",
       "edible_part": "rhizome",
       "food": {
         "description": "Rhizome, peeled, fresh",
@@ -28199,6 +28340,7 @@
       },
       "crop_group": "cyanobacterium",
       "region": "andes",
+      "origin": "native",
       "edible_part": "colony",
       "food": {
         "description": "Colonies, dried",
