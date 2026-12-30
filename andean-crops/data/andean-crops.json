@@ -2,7 +2,7 @@
   "$schema": "./andean-crops.schema.json",
   "metadata": {
     "title": "Andean crops nutrient composition dataset",
-    "version": "0.156.0",
+    "version": "0.157.0",
     "date": "2026-12-30",
     "description": "Proximate composition, energy, selected minerals and vitamins (vitamin A, thiamine, riboflavin, niacin and vitamin C) of Andean crops and of Amazonian foods eaten in Bolivia, with per-value provenance and verification status.",
     "basis": "All values are per 100 g edible portion of the food in the state described for each crop (for example dry seed, dried hypocotyl, fresh tuber or fresh fruit). Values are not comparable across these states without conversion.",
@@ -7527,6 +7527,117 @@
       "pages": "16–28",
       "url": "https://riiarn.umsa.bo/index.php/RIIARn/article/view/111",
       "record_check": "indexed-record"
+    },
+    {
+      "id": "anibarro-ortega-2025",
+      "type": "article",
+      "authors": [
+        {
+          "family": "Añibarro-Ortega",
+          "given": "M."
+        },
+        {
+          "family": "Dias",
+          "given": "M.I."
+        },
+        {
+          "family": "Petrović",
+          "given": "J."
+        },
+        {
+          "family": "Mandim",
+          "given": "F."
+        },
+        {
+          "family": "Núñez",
+          "given": "S."
+        },
+        {
+          "family": "Soković",
+          "given": "M."
+        },
+        {
+          "family": "López",
+          "given": "V."
+        },
+        {
+          "family": "Barros",
+          "given": "L."
+        },
+        {
+          "family": "Pinela",
+          "given": "J."
+        }
+      ],
+      "year": 2025,
+      "title": "Nutrients, Phytochemicals, and In Vitro Biological Activities of Goldenberry (Physalis peruviana L.) Fruit and Calyx",
+      "container": "Plants",
+      "volume": "14",
+      "issue": "3",
+      "pages": "327",
+      "doi": "10.3390/plants14030327",
+      "record_check": "crossref"
+    },
+    {
+      "id": "icbf-2015",
+      "type": "book",
+      "authors": [
+        {
+          "literal": "Instituto Colombiano de Bienestar Familiar and Universidad Nacional de Colombia"
+        }
+      ],
+      "year": 2015,
+      "title": "Tabla de composición de alimentos colombianos (TCAC)",
+      "edition": "2nd edn",
+      "place": "Bogotá",
+      "publisher": "Instituto Colombiano de Bienestar Familiar",
+      "url": "https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/INEC/IETS/tabla-de-composicion-alimentos-colombianos-2015.pdf",
+      "record_check": "indexed-record",
+      "language": "es"
+    },
+    {
+      "id": "lister-2005",
+      "type": "report",
+      "authors": [
+        {
+          "family": "Lister",
+          "given": "C.E."
+        },
+        {
+          "family": "Morrison",
+          "given": "S.C."
+        },
+        {
+          "family": "Kerkhofs",
+          "given": "N.S."
+        },
+        {
+          "family": "Wright",
+          "given": "K.M."
+        }
+      ],
+      "year": 2005,
+      "title": "The nutritional composition and health benefits of New Zealand tamarillos",
+      "container": "Crop & Food Research Confidential Report No. 1281",
+      "publisher": "New Zealand Institute for Crop & Food Research",
+      "place": "Christchurch",
+      "url": "https://www.tamarillo.com/_files/ugd/9dd923_24bdb621cab74cd38ccdc086fa70fb5e.pdf",
+      "record_check": "indexed-record"
+    },
+    {
+      "id": "usda-foundation-2023",
+      "type": "database",
+      "authors": [
+        {
+          "literal": "U.S. Department of Agriculture, Agricultural Research Service"
+        }
+      ],
+      "year": 2023,
+      "title": "FoodData Central: Foundation Foods, release of April 2023",
+      "publisher": "Beltsville Human Nutrition Research Center",
+      "place": "Beltsville, MD",
+      "url": "https://fdc.nal.usda.gov/",
+      "record_check": "indexed-record"
     }
   ],
   "crops": [
@@ -9281,6 +9392,13 @@
           "carbohydrate_total": {
             "value": 77.6,
             "verification": "verified"
+          },
+          "fibre": {
+            "value": 0.1488,
+            "verification": "verified",
+            "source": "usda-foundation-2023",
+            "source_record": "FDC ID 2512381, 'Rice, white, long grain, unenriched, raw'",
+            "note": "Total dietary fibre, mean of eight samples of long-grain white rice from the United States (range 0 to 1.19 g). A newer method that counts more kinds of fibre gives 2.8 g in the same record."
           },
           "ash": {
             "value": 0.5,
@@ -14187,6 +14305,13 @@
             "value": 11.2,
             "verification": "verified"
           },
+          "fibre": {
+            "value": 5.2,
+            "verification": "verified",
+            "source": "anibarro-ortega-2025",
+            "source_record": "Fruit without calyx, fresh weight",
+            "note": "Total dietary fibre of other samples of the fruit, which held less water (79 %) than the main record (85.4 %)."
+          },
           "ash": {
             "value": 0.8,
             "verification": "verified"
@@ -14764,6 +14889,13 @@
           "carbohydrate_total": {
             "value": 9.8,
             "verification": "verified"
+          },
+          "fibre": {
+            "value": 3.6,
+            "verification": "verified",
+            "source": "lister-2005",
+            "source_record": "Table 2, red tamarillo",
+            "note": "Total dietary fibre of peeled red fruit from New Zealand; golden fruit in the same report has 3.1 g."
           },
           "ash": {
             "value": 1.1,
@@ -16297,6 +16429,13 @@
           "carbohydrate_total": {
             "value": 9.2,
             "verification": "verified"
+          },
+          "fibre": {
+            "value": 1.5,
+            "verification": "verified",
+            "source": "icbf-2015",
+            "source_record": "Table C6, food 789, 'Cocona, fruta, pulpa'",
+            "note": "Total dietary fibre of the pulp without skin or seeds, from two samples. The main table of the same book gives 1.6 g."
           },
           "ash": {
             "value": 0.7,
@@ -19125,67 +19264,71 @@
       "food": {
         "description": "Fruit, fresh",
         "condition": "fresh",
-        "note": "The same tables also list the Fuerte (C 131), Hass (C 161) and cocktail (C 160, 'Palta dedo o cocktail') avocados."
+        "note": "Average of the commercial varieties sold in the United States, flesh only."
       },
       "composition": {
-        "source": "ins-2023-tpca",
-        "source_record": "C 55, 'Palta'",
+        "source": "usda-sr-legacy-2018",
+        "source_record": "FDC ID 171705 (SR Legacy NDB 09037), 'Avocados, raw, all commercial varieties'",
         "match": "direct",
         "values": {
           "energy": {
-            "value": 130,
+            "value": 160,
             "verification": "verified"
           },
           "water": {
-            "value": 79.2,
+            "value": 73.23,
             "verification": "verified"
           },
           "protein": {
-            "value": 1.7,
+            "value": 2,
             "verification": "verified"
           },
           "fat": {
-            "value": 12.5,
+            "value": 14.66,
             "verification": "verified"
           },
           "carbohydrate_total": {
-            "value": 5.6,
+            "value": 8.53,
+            "verification": "verified"
+          },
+          "fibre": {
+            "value": 6.7,
             "verification": "verified"
           },
           "ash": {
-            "value": 1,
+            "value": 1.58,
             "verification": "verified"
           },
           "calcium": {
-            "value": 30,
+            "value": 12,
             "verification": "verified"
           },
           "iron": {
-            "value": 0.6,
+            "value": 0.55,
             "verification": "verified"
           },
           "zinc": {
             "value": 0.64,
             "verification": "verified"
           },
-          "vitamin_a_re": {
+          "vitamin_a_rae": {
             "value": 7,
             "verification": "verified"
           },
           "thiamine": {
-            "value": 0.03,
+            "value": 0.067,
             "verification": "verified"
           },
           "riboflavin": {
-            "value": 0.1,
+            "value": 0.13,
             "verification": "verified"
           },
           "niacin": {
-            "value": 1.82,
+            "value": 1.738,
             "verification": "verified"
           },
           "vitamin_c": {
-            "value": 6.8,
+            "value": 10,
             "verification": "verified"
           }
         }

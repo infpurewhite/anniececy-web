@@ -5,8 +5,6 @@
  * @module state
  */
 import { CROP_GROUPS, ORIGINS, REGIONS, filterCrops } from "../../../andean-crops/assets/js/catalogue.js";
-import { getValue } from "../../../andean-crops/assets/js/nutrition.js";
-import { poolOf } from "./scoring.js";
 
 /** The page opens on native fruits. */
 export const DEFAULT_BROWSE = Object.freeze({ query: "", group: "fruit", region: "all", origin: "native", sort: "name" });
@@ -64,11 +62,8 @@ export function selectCrops(crops, browse, { scores, name, locale, translate }) 
   const found = filterCrops(crops, browse, { translate });
   if (browse.sort === "name") return found.sort(byName);
   const key = (crop) => {
-    if (browse.sort === "energy") {
-      const energy = getValue(crop, "energy");
-      return energy === null ? null : -energy;
-    }
     const score = scores.get(crop.id);
+    if (browse.sort === "energy") return score.energy && -score.energy.amount;
     return browse.sort === "overall" ? score.overall : score.shown[browse.sort];
   };
   return found.sort((a, b) => {
@@ -80,9 +75,6 @@ export function selectCrops(crops, browse, { scores, name, locale, translate }) 
 
 /** Whether two foods were measured in different states (dry, dried, fresh or cooked). */
 export const statesDiffer = (a, b) => a.food.condition !== b.food.condition;
-
-/** Whether two foods were ranked in different groups, so that their stars mean different things. */
-export const groupsDiffer = (a, b) => poolOf(a) !== poolOf(b);
 
 /** Note kinds that cards show, in order: where it grows, use and origin, then processing and safety. */
 export const NOTE_KINDS = Object.freeze(["context", "processing", "antinutrient"]);

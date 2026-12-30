@@ -14,6 +14,7 @@ import {
   formatNumber,
   getValue,
   isPending,
+  isSupplementary,
   qualityChecks,
   unitLabel,
   verificationSummary,
@@ -468,6 +469,7 @@ export class CropExplorer {
   missingReason(crop, componentId, basis) {
     if (isPending(crop)) return this.t("missing.pending");
     if (getValue(crop, componentId) === null) return this.t("missing.notReported");
+    if (isSupplementary(crop, componentId)) return this.t("missing.otherSource");
     if (basis === BASES.DRY_MATTER && componentId === "water") return this.t("missing.waterDryMatter");
     if (basis === BASES.DRY_MATTER) return this.t("missing.noWater");
     return this.t("missing.notAvailable");
@@ -497,6 +499,9 @@ export class CropExplorer {
       },
       h("data", { value: String(value) }, this.formatNumber(value, decimals)),
       withUnit ? [" ", h("span", { class: "unit" }, unit)] : null,
+      isSupplementary(crop, componentId)
+        ? [h("sup", { "aria-hidden": "true" }, "†"), h("span", { class: "visually-hidden" }, ` (${this.t("value.otherSource")})`)]
+        : null,
     );
   }
 
@@ -680,6 +685,19 @@ export class CropExplorer {
     return h("div", {}, h("dt", {}, term), h("dd", {}, description));
   }
 
+  /** One row per value taken from a second source: component, citation, record and how it was measured. */
+  supplementaryRows(crop) {
+    return Object.entries(crop.composition.values)
+      .filter(([id]) => isSupplementary(crop, id))
+      .map(([id, entry]) =>
+        this.provenanceRow(this.t("provenance.otherSource", { component: this.componentLabel(id) }), [
+          this.citationLink(entry.source, crop.id),
+          `, ${this.sourceRecord(entry.source_record, this.sources.get(entry.source))}. `,
+          this.text(entry.note),
+        ]),
+      );
+  }
+
   provenance(crop, summary) {
     const taxonomyRow = crop.taxon.note
       ? this.provenanceRow(this.t("provenance.taxonomy"), this.text(crop.taxon.note))
@@ -712,6 +730,7 @@ export class CropExplorer {
     const identified = summary.verified + summary.corroborated;
     const rows = [
       this.provenanceRow(this.t("provenance.source"), sourceNode),
+      ...this.supplementaryRows(crop),
       this.provenanceRow(this.t("provenance.match"), this.t(`match.${crop.composition.match}`)),
       this.provenanceRow(
         this.t("provenance.verification"),

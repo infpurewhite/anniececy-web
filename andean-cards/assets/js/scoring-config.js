@@ -1,21 +1,96 @@
 /**
  * Every rule behind the stars, in one place. Change a rule here, not in scoring.js.
  *
+ * Portions, daily amounts and the 10 % and 20 % marks come from the United States food labelling rules,
+ * 21 CFR 101.9, 101.12 and 101.54, read at ecfr.gov as in force on 28 December 2026.
+ *
  * @module scoring-config
  */
-import { BASES } from "../../../andean-crops/assets/js/nutrition.js";
+export const RULES_URL = "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-101";
+
+/** Grams of the food as described that people usually eat at one time, by type of food (21 CFR 101.12(b)). */
+export const PORTIONS = Object.freeze({
+  grain: 45,
+  oats: 40,
+  flour: 30,
+  beansDry: 35,
+  beansCooked: 90,
+  nuts: 30,
+  roots: 110,
+  fruit: 140,
+  ingredientFruit: 50,
+  watermelon: 280,
+  juice: 240,
+  vegetable: 85,
+  driedVegetable: 5,
+  flavouring: 4,
+  spice: 0.5,
+});
+
+/** Type of food by crop group. */
+const GROUP_TYPES = Object.freeze({
+  pseudocereal: "grain",
+  cereal: "grain",
+  grain_legume: "beansDry",
+  oilseed: "nuts",
+  root_tuber: "roots",
+  fruit: "fruit",
+  vegetable: "vegetable",
+  cyanobacterium: "driedVegetable",
+});
+
+/** Crops whose type is not that of their group. Null: the food is not eaten as described, so it has no portion. */
+const CROP_TYPES = Object.freeze({
+  oats: "oats",
+  "purple-corn": "flour",
+  tarwi: "beansCooked",
+  peanut: "nuts",
+  pea: "vegetable",
+  beetroot: "vegetable",
+  maca: "flour",
+  chuno: "flour",
+  avocado: "ingredientFruit",
+  lemon: "ingredientFruit",
+  lime: "ingredientFruit",
+  tamarind: "ingredientFruit",
+  watermelon: "watermelon",
+  asai: "juice",
+  coffee: null,
+  "aji-amarillo": "flavouring",
+  rocoto: "flavouring",
+  cumbaro: "flavouring",
+  basil: "flavouring",
+  coriander: "flavouring",
+  garlic: "flavouring",
+  ginger: "flavouring",
+  huacatay: "flavouring",
+  paico: "flavouring",
+  parsley: "flavouring",
+  peppermint: "flavouring",
+  rosemary: "flavouring",
+  spearmint: "flavouring",
+  thyme: "flavouring",
+  turmeric: "flavouring",
+  achiote: "spice",
+  anise: "spice",
+  cumin: "spice",
+  oregano: "spice",
+});
+
+/** Types eaten in small amounts; their cards say so. */
+export const SMALL_TYPES = Object.freeze(["flavouring", "spice", "driedVegetable"]);
+
+/** Type of food of a crop, or null when it has no portion. */
+export const portionType = (crop) => (Object.hasOwn(CROP_TYPES, crop.id) ? CROP_TYPES[crop.id] : GROUP_TYPES[crop.crop_group]);
 
 export const SCORING = Object.freeze({
+  /** Daily amounts for people aged 4 and over (21 CFR 101.9(c)), in the unit of each component. */
+  daily: Object.freeze({ energy: 2000, protein: 50, fibre: 28, iron: 18, calcium: 1300, zinc: 11, vitamin_c: 90 }),
   /**
-   * Foods are ranked by weight (values per 100 g) and only against foods of the same group, because
-   * drying removes water and makes every value per 100 g look higher.
+   * Percent of the daily amount in one portion needed for 2, 3, 4 and 5 stars. The rules call 10 % a
+   * "good source" and 20 % "high" (21 CFR 101.54); the steps at 5 % and 15 % are ours.
    */
-  basis: BASES.AS_DESCRIBED,
-  pools: Object.freeze({
-    moist: Object.freeze(["fresh", "cooked"]),
-    dry: Object.freeze(["dry", "dried"]),
-  }),
-  /** Stars are quintiles within the group: 1 (lowest fifth) to 5 (highest fifth). */
+  steps: Object.freeze([5, 10, 15, 20]),
   maxStars: 5,
   /** Ratings that make up the overall score, in display order; unweighted. */
   ratings: Object.freeze({
@@ -29,17 +104,8 @@ export const SCORING = Object.freeze({
   }),
   /** The overall score is rounded to this step; exact midpoints round up. */
   overallStep: 0.5,
-  /** Energy label: thirds of kcal per 100 g within the same group. */
-  energy: Object.freeze({ labels: Object.freeze(["low", "medium", "high"]) }),
-  /** Highlight badge: "high" and "very high" need these stars; below that the wording is neutral. */
-  highlight: Object.freeze({ veryHigh: 5, high: 4 }),
+  /** Energy label, in percent of the daily amount in one portion: below the first is low, from the second is high. */
+  energySteps: Object.freeze([5, 20]),
+  /** Highlight badge, in percent of the daily amount in one portion. */
+  highlight: Object.freeze({ high: 20, good: 10 }),
 });
-
-/**
- * Herbs, spices and seasonings, by crop id. Their stars are for 100 g, far more than people eat, so
- * their cards say so. It does not change the score. The dataset has no field for this.
- */
-export const USED_IN_SMALL_AMOUNTS = Object.freeze([
-  "achiote", "anise", "basil", "coriander", "cumin", "garlic", "ginger", "huacatay", "oregano",
-  "paico", "parsley", "peppermint", "rosemary", "spearmint", "thyme", "turmeric",
-]);

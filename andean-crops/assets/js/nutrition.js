@@ -58,6 +58,18 @@ export function getValue(crop, componentId) {
 }
 
 /**
+ * Whether a value comes from another source than the rest of the record, and so
+ * from another sample. It must not be combined with values of the record.
+ *
+ * @param {object} crop Crop record.
+ * @param {string} componentId Component identifier.
+ * @returns {boolean}
+ */
+export function isSupplementary(crop, componentId) {
+  return Boolean(crop?.composition?.values?.[componentId]?.source);
+}
+
+/**
  * Convert a value per 100 g of food to a value per 100 g of dry matter.
  *
  * @param {number|null} value Value per 100 g edible portion.
@@ -93,7 +105,8 @@ export function perEnergy(value, energyKcal) {
  * Express a component of a crop record on the requested basis.
  *
  * Returns null where the conversion is undefined: water on a dry-matter
- * basis, energy on a per-energy basis, or a missing input.
+ * basis, energy on a per-energy basis, a missing input, or a value from
+ * another sample, whose water and energy the record does not hold.
  *
  * @param {object} crop Crop record.
  * @param {string} componentId Component identifier.
@@ -103,6 +116,7 @@ export function perEnergy(value, energyKcal) {
  */
 export function expressValue(crop, componentId, basis) {
   const value = getValue(crop, componentId);
+  if ([BASES.DRY_MATTER, BASES.PER_ENERGY].includes(basis) && isSupplementary(crop, componentId)) return null;
   switch (basis) {
     case BASES.AS_DESCRIBED:
       return value;
@@ -153,7 +167,7 @@ export function unitLabel(unit, basis, dryMatter = "DM") {
  *
  * @param {object} crop Crop record.
  * @param {typeof ENERGY_FACTORS} [factors] Conversion factors, kcal/g.
- * @returns {number|null} kcal/100 g, or null if any input is missing.
+ * @returns {number|null} kcal/100 g, or null if any input is missing or comes from another sample.
  */
 export function calculateEnergyKcal(crop, factors = ENERGY_FACTORS) {
   const protein = getValue(crop, "protein");
@@ -161,6 +175,7 @@ export function calculateEnergyKcal(crop, factors = ENERGY_FACTORS) {
   const carbohydrate = getValue(crop, "carbohydrate_total");
   const fibre = getValue(crop, "fibre");
   if ([protein, fat, carbohydrate, fibre].includes(null)) return null;
+  if (["protein", "fat", "carbohydrate_total", "fibre"].some((id) => isSupplementary(crop, id))) return null;
   const available = Math.max(carbohydrate - fibre, 0);
   return (
     protein * factors.protein +
@@ -215,7 +230,7 @@ function checkEnergy(crop, tolerance) {
     return {
       id: "energy",
       status: "not-applicable",
-      message: "Energy check needs reported energy, protein, fat, total carbohydrate and fibre.",
+      message: "Energy check needs reported energy, protein, fat, total carbohydrate and fibre from one source.",
     };
   }
   const relativeDifference = (calculated - reported) / reported;
