@@ -19264,67 +19264,71 @@
       "food": {
         "description": "Fruit, fresh",
         "condition": "fresh",
-        "note": "The same tables also list the Fuerte (C 131), Hass (C 161) and cocktail (C 160, 'Palta dedo o cocktail') avocados."
+        "note": "Average of the commercial varieties sold in the United States, flesh only."
       },
       "composition": {
-        "source": "ins-2023-tpca",
-        "source_record": "C 55, 'Palta'",
+        "source": "usda-sr-legacy-2018",
+        "source_record": "FDC ID 171705 (SR Legacy NDB 09037), 'Avocados, raw, all commercial varieties'",
         "match": "direct",
         "values": {
           "energy": {
-            "value": 130,
+            "value": 160,
             "verification": "verified"
           },
           "water": {
-            "value": 79.2,
+            "value": 73.23,
             "verification": "verified"
           },
           "protein": {
-            "value": 1.7,
+            "value": 2,
             "verification": "verified"
           },
           "fat": {
-            "value": 12.5,
+            "value": 14.66,
             "verification": "verified"
           },
           "carbohydrate_total": {
-            "value": 5.6,
+            "value": 8.53,
+            "verification": "verified"
+          },
+          "fibre": {
+            "value": 6.7,
             "verification": "verified"
           },
           "ash": {
-            "value": 1,
+            "value": 1.58,
             "verification": "verified"
           },
           "calcium": {
-            "value": 30,
+            "value": 12,
             "verification": "verified"
           },
           "iron": {
-            "value": 0.6,
+            "value": 0.55,
             "verification": "verified"
           },
           "zinc": {
             "value": 0.64,
             "verification": "verified"
           },
-          "vitamin_a_re": {
+          "vitamin_a_rae": {
             "value": 7,
             "verification": "verified"
           },
           "thiamine": {
-            "value": 0.03,
+            "value": 0.067,
             "verification": "verified"
           },
           "riboflavin": {
-            "value": 0.1,
+            "value": 0.13,
             "verification": "verified"
           },
           "niacin": {
-            "value": 1.82,
+            "value": 1.738,
             "verification": "verified"
           },
           "vitamin_c": {
-            "value": 6.8,
+            "value": 10,
             "verification": "verified"
           }
         }
