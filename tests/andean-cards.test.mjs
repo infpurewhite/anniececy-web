@@ -5,7 +5,7 @@ import { test } from 'node:test';
 import { hasMessage } from '../andean-crops/assets/js/i18n.js';
 import { CARD_MESSAGES, createCardTranslator } from '../andean-cards/assets/js/messages.js';
 import { scoreCrops } from '../andean-cards/assets/js/scoring.js';
-import { SCORING } from '../andean-cards/assets/js/scoring-config.js';
+import { SCORING, USED_IN_SMALL_AMOUNTS } from '../andean-cards/assets/js/scoring-config.js';
 import { ALL_FOODS, DEFAULT_BROWSE, SORTS, browseAddress, cardNotes, compareAddress, foodAddress, groupsDiffer, parseAddress, selectCrops, statesDiffer } from '../andean-cards/assets/js/state.js';
 
 const root = new URL('../', import.meta.url);
@@ -105,4 +105,11 @@ test('local files linked from the card pages exist, and nothing loads from anoth
       assert.ok(existsSync(new URL(target, new URL(path, root))), `${path}: ${target}`);
     }
   }
+});
+
+test('the small-amounts list holds known crops, and every crop the dataset describes that way', () => {
+  for (const id of USED_IN_SMALL_AMOUNTS) assert.ok(byId(id), id);
+  const described = crops.filter((crop) => /small amounts/i.test(crop.food.note ?? '')).map((crop) => crop.id);
+  assert.ok(described.length > 0);
+  for (const id of described) assert.ok(USED_IN_SMALL_AMOUNTS.includes(id), id);
 });

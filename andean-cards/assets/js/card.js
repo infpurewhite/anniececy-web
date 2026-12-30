@@ -11,7 +11,7 @@ import { getValue, qualityChecks, unitLabel } from "../../../andean-crops/assets
 import { scientificName } from "../../../andean-crops/assets/js/catalogue.js";
 import { EXPLORER_URL } from "./data.js";
 import { poolOf } from "./scoring.js";
-import { SCORING } from "./scoring-config.js";
+import { SCORING, USED_IN_SMALL_AMOUNTS } from "./scoring-config.js";
 import { NOTE_KINDS, cardNotes, foodAddress, groupsDiffer, statesDiffer } from "./state.js";
 
 const SVG = "http://www.w3.org/2000/svg";
@@ -141,6 +141,8 @@ function row(icon, level, label, detail, value) {
   );
 }
 
+const usedInSmallAmounts = (crop) => USED_IN_SMALL_AMOUNTS.includes(crop.id);
+
 function badgeText(crop, { highlight }, { t }) {
   return highlight ? t(`badge.${highlight.level}`, { nutrient: t(`nutrient.${highlight.component}`), stars: highlight.stars, group: t(`pool.${poolOf(crop)}`) }) : null;
 }
@@ -177,6 +179,7 @@ export function foodCard(crop, context, { howUrl, onCompare, onShare }) {
       overallBlock(score, context),
       h("p", { class: "card__measured" }, h("strong", {}, t("card.measured")), ` ${context.text(crop.food.description)}`),
       crop.composition.match === "proxy" ? h("p", { class: "card__proxy" }, h("span", { "aria-hidden": "true" }, "⚠ "), t("card.proxy")) : null,
+      usedInSmallAmounts(crop) ? h("p", { class: "card__small" }, t("card.smallAmounts")) : null,
       score.highlight ? h("p", { class: `badge badge--${score.highlight.level}` }, badgeText(crop, score, context)) : null,
       h(
         "ul",
@@ -384,7 +387,7 @@ export function comparison(crops, context, { howUrl }) {
       h(
         "tbody",
         {},
-        line(t("numbers.state"), crops.map((crop) => [h("strong", {}, t(`condition.${crop.food.condition}`)), h("small", {}, context.text(crop.food.description))])),
+        line(t("numbers.state"), crops.map((crop) => [h("strong", {}, t(`condition.${crop.food.condition}`)), h("small", {}, context.text(crop.food.description)), usedInSmallAmounts(crop) ? h("small", { class: "small-amounts" }, t("card.smallAmounts")) : null])),
         line(
           [t("rating.overall"), h("small", {}, t("rating.basis"))],
           scores.map((score) => (score.overall === null ? h("span", { class: "missing" }, t("notEnough")) : ratingValue(score.overall, context))),

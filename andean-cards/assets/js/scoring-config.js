@@ -34,3 +34,12 @@ export const SCORING = Object.freeze({
   /** Highlight badge: "high" and "very high" need these stars; below that the wording is neutral. */
   highlight: Object.freeze({ veryHigh: 5, high: 4 }),
 });
+
+/**
+ * Herbs, spices and seasonings, by crop id. Their stars are for 100 g, far more than people eat, so
+ * their cards say so. It does not change the score. The dataset has no field for this.
+ */
+export const USED_IN_SMALL_AMOUNTS = Object.freeze([
+  "achiote", "anise", "basil", "coriander", "cumin", "garlic", "ginger", "huacatay", "oregano",
+  "paico", "parsley", "peppermint", "rosemary", "spearmint", "thyme", "turmeric",
+]);

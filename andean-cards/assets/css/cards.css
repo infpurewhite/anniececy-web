@@ -83,7 +83,8 @@ h1 { font-size: clamp(2rem, 1.5rem + 2.4vw, 3.25rem); font-weight: 900; line-hei
 .card__type, .credit { font-kerning: none; }
 .card__type { margin-top: 0.3rem; font-size: 0.9rem; }
 .card__measured { font-size: 0.9rem; padding-bottom: 0.7rem; }
-.card__proxy { margin-bottom: 0.7rem; padding: 0.5rem 0.75rem; border: 1px dashed var(--ink); border-radius: 0.6rem; font-size: 0.9rem; font-weight: 600; }
+.compare .small-amounts { margin-top: 0.3rem; font-weight: 700; }
+.card__proxy, .card__small { margin-bottom: 0.7rem; padding: 0.5rem 0.75rem; border: 1px dashed var(--ink); border-radius: 0.6rem; font-size: 0.9rem; font-weight: 600; }
 
 .card__face > .ticket { grid-column: 2; margin: -2.9rem 1.1rem 0.6rem 0; }
 .ticket { position: relative; align-self: start; display: grid; justify-items: center; gap: 0.35rem; width: 7.75rem; padding: 0.7rem 0.6rem 0.6rem; border-radius: 0.75rem; background: var(--ink); color: #fff; text-align: center; }
