@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="description" content="Quick-read cards for Andean and Amazonian foods: photo, star ratings, where the numbers come from and references.">
+  <title>Andean Food Cards</title>
+  <link rel="alternate" hreflang="en" href="./?lang=en">
+  <link rel="alternate" hreflang="es" href="./?lang=es">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=2">
+  <link rel="preload" href="../assets/fonts/overpass-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/cards.css">
+  <script type="module" src="assets/js/main.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main" data-t="skip">Skip to the cards</a>
+  <header class="top">
+    <div class="top__bar">
+      <nav class="top__links">
+        <a href="how-we-score.html" data-keep-lang data-t="nav.how">How we score</a>
+        <a href="../andean-crops/" data-keep-lang data-t="nav.explorer">Full data explorer</a>
+      </nav>
+      <div class="language" role="group" aria-label="Language" data-t-label="lang.label">
+        <button type="button" data-lang="en" lang="en" aria-label="EN, English" aria-pressed="true">EN</button>
+        <button type="button" data-lang="es" lang="es" aria-label="ES, Español" aria-pressed="false">ES</button>
+      </div>
+    </div>
+    <h1 id="page-title" tabindex="-1" data-t="title">Andean Food Cards</h1>
+    <p class="lede" data-t="lede">Foods of the Andes and the Amazon at a glance. Pick a card, then open it up to see where the numbers come from.</p>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <noscript><p>This page needs JavaScript to read the dataset. / Esta página necesita JavaScript para leer los datos.</p></noscript>
+    <section id="browse">
+      <form id="controls" class="controls" role="search" aria-label="Find foods" data-t-label="controls.label">
+        <div class="field field--search">
+          <label for="search" data-t="controls.search">Search</label>
+          <input id="search" type="search" maxlength="100" autocomplete="off" spellcheck="false" placeholder="Name, place or family" data-t-placeholder="controls.placeholder">
+        </div>
+        <div class="field"><label for="group" data-t="controls.group">Food group</label><select id="group"></select></div>
+        <div class="field"><label for="region" data-t="controls.region">Region</label><select id="region"></select></div>
+        <div class="field"><label for="origin" data-t="controls.origin">Origin</label><select id="origin"></select></div>
+        <div class="field"><label for="sort" data-t="controls.sort">Sort by</label><select id="sort"></select></div>
+      </form>
+      <div class="results-head">
+        <p id="status" role="status" data-t="status.loading">Loading the cards…</p>
+        <div class="presets">
+          <span id="search-all"></span>
+          <button type="button" class="button button--strong" id="preset-all" hidden></button>
+          <button type="button" class="button" id="preset-native" data-t="preset.native" hidden>Show native fruits</button>
+        </div>
+      </div>
+      <div id="cards" class="cards"></div>
+    </section>
+    <section id="detail" hidden></section>
+  </main>
+
+  <footer class="footer">
+    <p id="footer-data"></p>
+    <p data-t="footer.photos">Each photo's author and licence are shown on its card. Photos are cropped to fit.</p>
+  </footer>
+
+  <aside id="compare-bar" class="compare-bar" aria-label="Foods to compare" data-t-label="compare.bar" hidden>
+    <ul id="compare-picks" role="list"></ul>
+    <div id="compare-next"></div>
+  </aside>
+  <p id="toast" class="toast" role="status"></p>
+</body>
+</html>

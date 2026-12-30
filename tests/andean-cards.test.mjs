@@ -1,0 +1,107 @@
+// Run with: node --test "tests/*.test.mjs"
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { test } from 'node:test';
+import { hasMessage } from '../andean-crops/assets/js/i18n.js';
+import { CARD_MESSAGES, createCardTranslator } from '../andean-cards/assets/js/messages.js';
+import { scoreCrops } from '../andean-cards/assets/js/scoring.js';
+import { SCORING } from '../andean-cards/assets/js/scoring-config.js';
+import { ALL_FOODS, DEFAULT_BROWSE, SORTS, browseAddress, cardNotes, compareAddress, foodAddress, parseAddress, selectCrops, statesDiffer } from '../andean-cards/assets/js/state.js';
+
+const root = new URL('../', import.meta.url);
+const read = (path) => readFileSync(new URL(path, root), 'utf8');
+const { crops } = JSON.parse(read('andean-crops/data/andean-crops.json'));
+const scores = scoreCrops(crops);
+const byId = (id) => crops.find((crop) => crop.id === id);
+const context = { scores, name: (crop) => crop.names.common, locale: 'en-GB', translate: (text) => text };
+const pages = ['andean-cards/index.html', 'andean-cards/how-we-score.html'];
+const scripts = readdirSync(new URL('andean-cards/assets/js/', root)).map((name) => `andean-cards/assets/js/${name}`);
+
+test('both languages have the same messages and placeholders', () => {
+  const placeholders = (text) => [...text.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort();
+  assert.deepEqual(Object.keys(CARD_MESSAGES.es).sort(), Object.keys(CARD_MESSAGES.en).sort());
+  for (const [key, text] of Object.entries(CARD_MESSAGES.en)) {
+    assert.deepEqual(placeholders(CARD_MESSAGES.es[key]), placeholders(text), key);
+  }
+});
+
+test('every literal message key exists in both languages', () => {
+  const keys = [
+    ...scripts.flatMap((path) => [...read(path).matchAll(/\b(?:t|paragraph|item|heading|term)\("([a-z][\w.-]+)"/gi)].map((m) => m[1])),
+    ...pages.flatMap((path) => [...read(path).matchAll(/data-t(?:-label|-placeholder)?="([^"]+)"/g)].map((m) => m[1])),
+    ...SORTS.map((sort) => `sort.${sort}`),
+  ];
+  assert.ok(keys.length > 50);
+  for (const language of ['en', 'es']) {
+    for (const key of keys) assert.ok(key in CARD_MESSAGES[language] || hasMessage(language, key), `${language}: ${key}`);
+  }
+  assert.equal(createCardTranslator('es')('group.fruit'), 'Fruta');
+});
+
+test('the page opens on native fruits, and defaults stay out of the address', () => {
+  const { view, browse } = parseAddress(new URLSearchParams(''));
+  assert.equal(view, 'browse');
+  const found = selectCrops(crops, browse, context);
+  assert.ok(found.length > 0 && found.every((crop) => crop.crop_group === 'fruit' && crop.origin === 'native'));
+  assert.equal(browseAddress(DEFAULT_BROWSE, 'en'), '?lang=en');
+  assert.equal(selectCrops(crops, { ...DEFAULT_BROWSE, ...ALL_FOODS }, context).length, crops.length);
+});
+
+test('addresses survive a round trip and ignore invalid values', () => {
+  const browse = { query: 'papa', group: 'all', region: 'andes', origin: 'unresolved', sort: 'energy' };
+  assert.deepEqual(parseAddress(new URLSearchParams(browseAddress(browse, 'es'))).browse, browse);
+  assert.equal(parseAddress(new URLSearchParams(foodAddress('camu-camu', 'es'))).food, 'camu-camu');
+  assert.deepEqual(parseAddress(new URLSearchParams(compareAddress(['quinoa', 'tarwi'], 'en'))).compare, ['quinoa', 'tarwi']);
+  assert.deepEqual(parseAddress(new URLSearchParams('group=x&sort=y')).browse, DEFAULT_BROWSE);
+});
+
+test('foods without the chosen rating come last in every order', () => {
+  for (const sort of ['overall', 'protein', 'fibre', 'micronutrients']) {
+    const values = selectCrops(crops, { ...DEFAULT_BROWSE, ...ALL_FOODS, sort }, context).map((crop) =>
+      sort === 'overall' ? scores.get(crop.id).overall : scores.get(crop.id).shown[sort]);
+    const gap = values.indexOf(null);
+    assert.ok(gap === -1 || values.slice(gap).every((value) => value === null), sort);
+    const reported = values.filter((value) => value !== null);
+    assert.deepEqual(reported, [...reported].sort((a, b) => b - a), sort);
+  }
+});
+
+test('comparing foods in different states is detected', () => {
+  assert.equal(statesDiffer(byId('quinoa'), byId('tarwi')), true);
+  assert.equal(statesDiffer(byId('lucuma'), byId('aguaje')), false);
+});
+
+test('cards show no notes about medicine or health, and count what they leave out', () => {
+  for (const crop of crops) {
+    const { shown, hidden } = cardNotes(crop);
+    assert.equal(shown.length + hidden, crop.notes.length);
+    for (const { text } of shown) assert.doesNotMatch(text, /medic|remed|health|cure|disease of people|therap|fever|pain\b/i, crop.id);
+  }
+});
+
+test('the badge says "high" only when the nutrient also ranks high per 100 g', () => {
+  const plain = scoreCrops(crops, { basis: 'as-described' });
+  for (const [id, { highlight }] of scores) {
+    if (highlight.level === 'best') continue;
+    assert.ok(highlight.stars >= SCORING.highlight.high, id);
+    assert.ok(plain.get(id).nutrients[highlight.component].stars >= SCORING.highlight.guard, id);
+  }
+});
+
+test('every food condition belongs to one energy pool, and every photo has a credit and a file', () => {
+  const pooled = Object.values(SCORING.energy.pools).flat();
+  for (const crop of crops) {
+    assert.equal(pooled.filter((condition) => condition === crop.food.condition).length, 1, crop.id);
+    assert.ok(crop.image.credit.author && crop.image.credit.licence, crop.id);
+    assert.ok(existsSync(new URL(`andean-crops/${crop.image.file}`, root)), crop.id);
+  }
+});
+
+test('local files linked from the card pages exist, and nothing loads from another host', () => {
+  for (const path of pages) {
+    for (const [, target] of read(path).matchAll(/(?:href|src)="([^"#?]+)[^"]*"/g)) {
+      assert.doesNotMatch(target, /^https?:/);
+      assert.ok(existsSync(new URL(target, new URL(path, root))), `${path}: ${target}`);
+    }
+  }
+});

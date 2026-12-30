@@ -30,6 +30,7 @@ export function roundToStep(value, step) {
  * @property {Record<string, {value: number, stars: number, share: number, tied: number}|null>} nutrients
  *   Per component: value on the basis, stars, share of crops ranked below, and crops with the same value. Null if not reported.
  * @property {Record<string, number|null>} ratings Protein, fibre and micronutrients; null if there is not enough data.
+ * @property {Record<string, number|null>} shown The ratings as displayed, to the nearest half star.
  * @property {number|null} overall Overall stars; null if any rating is missing.
  * @property {"low"|"medium"|"high"|null} energy Energy label within the food-condition pool.
  * @property {{component: string, level: "veryHigh"|"high"|"best", stars: number, share: number}|null} highlight
@@ -46,9 +47,11 @@ export function roundToStep(value, step) {
 export function scoreCrops(crops, { basis = BASES.PER_ENERGY, config = SCORING } = {}) {
   const components = Object.values(config.ratings).flatMap((rating) => rating.components);
   const reported = (read) => crops.map(read).filter((value) => value !== null);
-  const populations = Object.fromEntries(
-    components.map((id) => [id, reported((crop) => expressValue(crop, id, basis))]),
-  );
+  const populationsOn = (on) =>
+    Object.fromEntries(components.map((id) => [id, reported((crop) => expressValue(crop, id, on))]));
+  const populations = populationsOn(basis);
+  const per100g = populationsOn(BASES.AS_DESCRIBED);
+  const starsPer100g = (crop, id) => band(getValue(crop, id), per100g[id], config.maxStars) + 1;
   const poolOf = (crop) =>
     Object.keys(config.energy.pools).find((id) => config.energy.pools[id].includes(crop.food.condition));
   const energyPools = Object.fromEntries(
@@ -90,24 +93,34 @@ export function scoreCrops(crops, { basis = BASES.PER_ENERGY, config = SCORING }
         {
           nutrients,
           ratings,
+          shown: Object.fromEntries(
+            Object.entries(ratings).map(([id, stars]) => [
+              id,
+              stars === null ? null : roundToStep(stars, config.overallStep),
+            ]),
+          ),
           overall: parts.includes(null) ? null : roundToStep(mean(parts), config.overallStep),
           energy:
             energy === null || !pool ? null : config.energy.labels[band(energy, pool, config.energy.labels.length)],
-          highlight: highlight(nutrients, config),
+          highlight: highlight(nutrients, (id) => starsPer100g(crop, id), config),
         },
       ];
     }),
   );
 }
 
-/** Best-ranked nutrient above zero; an exact tie goes to the one listed first in the config. */
-function highlight(nutrients, config) {
-  let best = null;
-  for (const [component, entry] of Object.entries(nutrients)) {
-    if (entry === null || entry.value === 0) continue;
-    if (best === null || entry.share > best.share) best = { component, stars: entry.stars, share: entry.share };
-  }
-  if (best === null) return null;
-  const { veryHigh, high } = config.highlight;
-  return { ...best, level: best.stars >= veryHigh ? "veryHigh" : best.stars >= high ? "high" : "best" };
+/**
+ * Best-ranked nutrient: the best of those that rank high both per 100 kcal and per 100 g, or else
+ * the best per 100 kcal with neutral wording. Zeros are skipped; an exact tie goes to the nutrient
+ * listed first in the config.
+ */
+function highlight(nutrients, starsPer100g, config) {
+  const { veryHigh, high, guard } = config.highlight;
+  const ranked = Object.entries(nutrients)
+    .filter(([, entry]) => entry !== null && entry.value > 0)
+    .map(([component, { stars, share }]) => ({ component, stars, share }))
+    .sort((a, b) => b.share - a.share);
+  const strong = ranked.find(({ component, stars }) => stars >= high && starsPer100g(component) >= guard);
+  if (strong) return { ...strong, level: strong.stars >= veryHigh ? "veryHigh" : "high" };
+  return ranked.length > 0 ? { ...ranked[0], level: "best" } : null;
 }

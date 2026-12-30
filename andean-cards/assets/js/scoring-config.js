@@ -26,6 +26,10 @@ export const SCORING = Object.freeze({
       dry: Object.freeze(["dry", "dried"]),
     }),
   }),
-  /** Highlight badge: wording level by the stars of the best-ranked nutrient. */
-  highlight: Object.freeze({ veryHigh: 5, high: 4 }),
+  /**
+   * Highlight badge. "High" (4 stars) and "very high" (5) are said only of a nutrient that also
+   * reaches `guard` stars per 100 g, so that watery foods are not praised for tiny amounts.
+   * Other foods get the neutral "best-ranked" wording.
+   */
+  highlight: Object.freeze({ veryHigh: 5, high: 4, guard: 4 }),
 });
