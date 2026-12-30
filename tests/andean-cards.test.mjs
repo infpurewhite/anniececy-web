@@ -2,7 +2,9 @@
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { test } from 'node:test';
+import { cropSourceIds } from '../andean-crops/assets/js/citations.js';
 import { hasMessage } from '../andean-crops/assets/js/i18n.js';
+import { isSupplementary } from '../andean-crops/assets/js/nutrition.js';
 import { CARD_MESSAGES, createCardTranslator } from '../andean-cards/assets/js/messages.js';
 import { scoreCrops } from '../andean-cards/assets/js/scoring.js';
 import { SCORING, USED_IN_SMALL_AMOUNTS } from '../andean-cards/assets/js/scoring-config.js';
@@ -112,4 +114,14 @@ test('the small-amounts list holds known crops, and every crop the dataset descr
   const described = crops.filter((crop) => /small amounts/i.test(crop.food.note ?? '')).map((crop) => crop.id);
   assert.ok(described.length > 0);
   for (const id of described) assert.ok(USED_IN_SMALL_AMOUNTS.includes(id), id);
+});
+
+test('a value from a second source counts for the stars and has its own citation on the card', () => {
+  const crop = byId('tree-tomato');
+  const { source, source_record: record, note } = crop.composition.values.fibre;
+  assert.ok(source && source !== crop.composition.source && record && note);
+  assert.ok(isSupplementary(crop, 'fibre'));
+  assert.ok(cropSourceIds(crop).includes(source));
+  assert.notEqual(scores.get('tree-tomato').ratings.fibre, null);
+  assert.equal(isSupplementary(crop, 'protein'), false);
 });

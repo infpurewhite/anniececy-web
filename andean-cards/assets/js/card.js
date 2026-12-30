@@ -7,7 +7,7 @@ import { cropSourceIds, inTextCitation, recordIdentifier, referenceSegments, sor
 import { detailComponents } from "../../../andean-crops/assets/js/app.js";
 import { citationAnchor, h, referenceDetails } from "../../../andean-crops/assets/js/dom.js";
 import { DATA_LANGUAGE } from "../../../andean-crops/assets/js/i18n.js";
-import { getValue, qualityChecks, unitLabel } from "../../../andean-crops/assets/js/nutrition.js";
+import { getValue, isSupplementary, qualityChecks, unitLabel } from "../../../andean-crops/assets/js/nutrition.js";
 import { scientificName } from "../../../andean-crops/assets/js/catalogue.js";
 import { EXPLORER_URL } from "./data.js";
 import { poolOf } from "./scoring.js";
@@ -115,7 +115,8 @@ function ratingDetail(crop, score, id, context) {
   const entry = score.nutrients[components[0]];
   if (entry === null) return null;
   const unit = unitLabel(context.components.get(components[0]).unit, SCORING.basis);
-  return context.t("rating.value", { value: context.number(entry.value, 1), unit });
+  const value = context.t("rating.value", { value: context.number(entry.value, 1), unit });
+  return isSupplementary(crop, components[0]) ? `${value} · ${context.t("value.otherSource")}` : value;
 }
 
 function ratingValue(stars, context) {
@@ -212,24 +213,35 @@ function valueCell(value, decimals, unit, context) {
   return value === null ? h("td", { class: "missing" }, context.t("missing")) : h("td", {}, `${context.number(value, decimals)} ${unit}`);
 }
 
+/** Table cell of a component; says so when the value comes from a second source. */
+function componentCell(crop, id, context) {
+  const { decimals, unit } = context.components.get(id);
+  const cell = valueCell(getValue(crop, id), decimals, unit, context);
+  if (isSupplementary(crop, id)) cell.append(" ", h("small", {}, context.t("value.otherSource")));
+  return cell;
+}
+
+/** Citation and record of a source, with the record name in the page language where possible. */
+function sourceLine(sourceId, record, crop, context) {
+  const source = context.sources.get(sourceId);
+  const sameLanguage = (source.language ?? DATA_LANGUAGE) === context.language;
+  return [citation(source.id, crop.id, context), `, ${sameLanguage ? record : recordIdentifier(record)}`];
+}
+
 /** Step 2: values, food state, source record, verification and warnings. */
 function numbersSection(crop, score, context) {
   const { t, components } = context;
   const { composition, food } = crop;
   const scoredRows = ["energy", ...SCORED].map((id) => {
-    const { decimals, unit } = components.get(id);
     return h(
       "tr",
       {},
       h("th", { scope: "row" }, context.label(id)),
-      valueCell(getValue(crop, id), decimals, unit, context),
+      componentCell(crop, id, context),
       h("td", {}, score.nutrients[id] ? starsText(context, score.nutrients[id].stars) : "–"),
     );
   });
   const others = detailComponents([...components.keys()].filter((id) => id !== "energy" && !SCORED.includes(id)), crop);
-  const source = context.sources.get(composition.source);
-  const record = (source.language ?? DATA_LANGUAGE) === context.language ? composition.source_record : recordIdentifier(composition.source_record);
-
   const entries = Object.entries(composition.values);
   const byLevel = Object.entries(context.dataset.metadata.verification_levels)
     .map(([level, text]) => ({ text: context.text(text), count: entries.filter(([, entry]) => entry.verification === level).length }))
@@ -267,7 +279,13 @@ function numbersSection(crop, score, context) {
       term("numbers.state", t(`condition.${food.condition}`)),
       term("numbers.food", context.text(food.description)),
       food.note ? term("numbers.good", context.text(food.note)) : null,
-      term("numbers.source", [citation(source.id, crop.id, context), `, ${record}`]),
+      term("numbers.source", sourceLine(composition.source, composition.source_record, crop, context)),
+      entries
+        .filter(([id]) => isSupplementary(crop, id))
+        .map(([id, entry]) => [
+          h("dt", {}, t("numbers.otherSource", { component: context.label(id) })),
+          h("dd", {}, sourceLine(entry.source, entry.source_record, crop, context)),
+        ]),
       term("numbers.match", t(`match.${composition.match}`)),
       term("numbers.checked", byLevel.map(({ text, count }) => h("p", {}, t("numbers.checkedCount", { count, total: entries.length, text })))),
     ),
@@ -278,7 +296,7 @@ function numbersSection(crop, score, context) {
       h(
         "tbody",
         {},
-        others.map((id) => h("tr", {}, h("th", { scope: "row" }, context.label(id)), valueCell(getValue(crop, id), components.get(id).decimals, components.get(id).unit, context))),
+        others.map((id) => h("tr", {}, h("th", { scope: "row" }, context.label(id)), componentCell(crop, id, context))),
       ),
     ),
   );
