@@ -2,75 +2,73 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { roundToStep, scoreCrops } from '../andean-cards/assets/js/scoring.js';
+import { portionGrams, roundToStep, scoreCrop, scoreCrops } from '../andean-cards/assets/js/scoring.js';
+import { SCORING } from '../andean-cards/assets/js/scoring-config.js';
 
-const crop = (id, values, { condition = 'fresh', energy = 100 } = {}) => ({
+const { daily } = SCORING;
+const crop = (values, { id = 'x', group = 'fruit' } = {}) => ({
   id,
-  food: { condition },
-  composition: {
-    values: Object.fromEntries(Object.entries({ energy, ...values }).map(([key, value]) => [key, { value }])),
-  },
+  crop_group: group,
+  food: { condition: 'fresh' },
+  composition: { values: Object.fromEntries(Object.entries(values).map(([key, value]) => [key, { value }])) },
 });
-const full = (n) => ({ protein: n, fibre: n, iron: n, calcium: n, zinc: n, vitamin_c: n });
-const ladder = Array.from({ length: 10 }, (_, i) => crop(`c${i}`, full(i + 1)));
+/** Values per 100 g that give `percent` of every daily amount in one portion of fruit (140 g). */
+const share = (percent) => Object.fromEntries(Object.entries(daily).map(([id, amount]) => [id, (amount * percent) / 140]));
 
-test('quintiles give two crops in ten to each star level', () => {
-  const scores = scoreCrops(ladder);
-  assert.deepEqual(ladder.map((c) => scores.get(c.id).ratings.protein), [1, 1, 2, 2, 3, 3, 4, 4, 5, 5]);
-  assert.equal(scores.get('c9').overall, 5);
+test('stars change at 5, 10, 15 and 20 percent of the daily amount in one portion', () => {
+  const stars = (percent) => scoreCrop(crop(share(percent))).nutrients.fibre.stars;
+  assert.deepEqual([0, 4.9, 5, 9.9, 10, 14.9, 15, 19.9, 20, 300].map(stars), [1, 1, 2, 2, 3, 3, 4, 4, 5, 5]);
 });
 
-test('ranks use values by weight, whatever the energy', () => {
-  const stars = (energy) => scoreCrops([...ladder, crop('x', full(5), { energy })]).get('x').ratings.protein;
-  assert.equal(stars(10), stars(500));
+test('quinoa worked by hand: 45 g dry, 14.12 g protein and 7 g fibre per 100 g', () => {
+  const { nutrients, ratings, overall } = scoreCrop(crop({ energy: 368, protein: 14.12, fibre: 7, iron: 4.57, calcium: 47, zinc: 3.1 }, { group: 'pseudocereal' }));
+  assert.equal(nutrients.protein.amount.toFixed(2), '6.35');
+  assert.equal(nutrients.protein.percent.toFixed(1), '12.7');
+  assert.deepEqual([ratings.protein, ratings.fibre], [3, 3]);
+  assert.deepEqual([nutrients.iron.stars, nutrients.calcium.stars, nutrients.zinc.stars], [3, 1, 3]);
+  assert.equal(overall, 3);
 });
 
-test('fresh and dry foods are ranked separately', () => {
-  const dry = ladder.map((c, i) => crop(`d${i}`, full((i + 1) * 100), { condition: i % 2 ? 'dry' : 'dried' }));
-  const alone = scoreCrops(ladder);
-  const together = scoreCrops([...ladder, ...dry]);
-  for (const c of ladder) assert.deepEqual(together.get(c.id), alone.get(c.id));
-  assert.equal(together.get('d0').overall, 1);
-  assert.equal(together.get('d9').overall, 5);
-});
-
-test('an unknown food condition is an error, not a silent gap', () => {
-  assert.throws(() => scoreCrops([crop('odd', full(1), { condition: 'frozen' })]), RangeError);
-});
-
-test('tied values get the same stars', () => {
-  const scores = scoreCrops([1, 1, 1, 1, 2].map((n, i) => crop(`t${i}`, full(n))));
-  assert.deepEqual([0, 1, 2, 3].map((i) => scores.get(`t${i}`).ratings.fibre), [1, 1, 1, 1]);
+test('a food keeps its stars whatever other foods are in the dataset', () => {
+  const food = crop(share(12));
+  assert.deepEqual(scoreCrops([food, crop(share(90), { id: 'y' })]).get('x'), scoreCrops([food]).get('x'));
 });
 
 test('a missing value is null, never zero or one star, and removes the overall score', () => {
-  const { fibre, ...rest } = full(9);
-  const score = scoreCrops([...ladder, crop('gap', rest)]).get('gap');
+  const { fibre, ...rest } = share(30);
+  const score = scoreCrop(crop(rest));
   assert.equal(score.nutrients.fibre, null);
   assert.equal(score.ratings.fibre, null);
   assert.equal(score.overall, null);
   assert.ok(score.highlight, 'the highlight does not need an overall score');
 });
 
-test('a reported zero is ranked but is never the highlight', () => {
-  const score = scoreCrops([...ladder, crop('zero', { ...full(1), vitamin_c: 0 })]).get('zero');
+test('a reported zero gets one star but is never the highlight', () => {
+  const score = scoreCrop(crop({ ...share(1), vitamin_c: 0 }));
   assert.equal(score.nutrients.vitamin_c.stars, 1);
   assert.notEqual(score.highlight.component, 'vitamin_c');
 });
 
 test('micronutrients need three of the four components', () => {
-  const { zinc, ...three } = full(9);
+  const { zinc, ...three } = share(30);
   const { iron, ...two } = three;
-  const scores = scoreCrops([...ladder, crop('three', three), crop('two', two)]);
-  assert.notEqual(scores.get('three').ratings.micronutrients, null);
-  assert.equal(scores.get('two').ratings.micronutrients, null);
+  assert.equal(scoreCrop(crop(three)).ratings.micronutrients, 5);
+  assert.equal(scoreCrop(crop(two)).ratings.micronutrients, null);
 });
 
-test('energy thirds are taken within each pool of food conditions', () => {
-  const make = (condition, energies) =>
-    energies.map((energy) => crop(`${condition}${energy}`, full(1), { condition, energy }));
-  const scores = scoreCrops([...make('fresh', [10, 50, 90]), ...make('dry', [300, 350, 600])]);
-  assert.deepEqual([...scores.values()].map((s) => s.energy), ['low', 'medium', 'high', 'low', 'medium', 'high']);
+test('energy is labelled by its share of the daily amount', () => {
+  assert.deepEqual([4, 5, 19, 20].map((percent) => scoreCrop(crop(share(percent))).energy.label), ['low', 'medium', 'medium', 'high']);
+});
+
+test('a food that is not eaten as described gets no stars at all', () => {
+  const score = scoreCrop(crop(share(50), { id: 'coffee', group: 'vegetable' }));
+  assert.equal(score.portion, null);
+  assert.deepEqual(Object.values(score.ratings), [null, null, null]);
+  assert.deepEqual([score.overall, score.energy, score.highlight], [null, null, null]);
+});
+
+test('an unknown food group is an error, not a silent gap', () => {
+  assert.throws(() => portionGrams(crop({}, { group: 'meat' })), RangeError);
 });
 
 test('rounding goes to the nearest half, midpoints up', () => {

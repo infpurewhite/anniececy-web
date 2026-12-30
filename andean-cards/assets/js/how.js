@@ -8,15 +8,12 @@ import { localeFor } from "../../../andean-crops/assets/js/i18n.js";
 import { QC_LIMITS, qualityChecks } from "../../../andean-crops/assets/js/nutrition.js";
 import { createContext, initialLanguage, loadData, storeLanguage, translatePage } from "./data.js";
 import { createCardTranslator } from "./messages.js";
-import { poolOf } from "./scoring.js";
-import { SCORING } from "./scoring-config.js";
+import { PORTIONS, RULES_URL, SCORING, portionType } from "./scoring-config.js";
 
 function content(context) {
   const { t, scores, number, dataset } = context;
   const { crops } = dataset;
   const unscored = crops.filter((crop) => scores.get(crop.id).overall === null);
-  const pools = Object.keys(SCORING.pools);
-  const members = Object.fromEntries(pools.map((pool) => [pool, crops.filter((crop) => poolOf(crop) === pool)]));
   const energyWarnings = crops.filter((crop) => qualityChecks(crop).some((check) => check.id === "energy" && check.status === "warn"));
   const micro = SCORING.ratings.micronutrients;
   const levels = [];
@@ -25,13 +22,36 @@ function content(context) {
   const item = (key, vars) => h("li", {}, t(key, vars));
   const heading = (key) => h("h2", {}, t(key));
   const line = (label, overall) =>
-    h("tr", {}, h("th", { scope: "row" }, label), pools.map((pool) => h("td", {}, members[pool].filter((crop) => scores.get(crop.id).overall === overall).length)));
+    h("tr", {}, h("th", { scope: "row" }, label), h("td", {}, crops.filter((crop) => scores.get(crop.id).overall === overall).length));
+  const marks = SCORING.highlight;
+  const table = (heads, rows, caption = null) =>
+    h(
+      "table",
+      { class: "values distribution" },
+      caption ? h("caption", {}, caption) : null,
+      h("thead", {}, h("tr", {}, heads.map((text) => h("th", { scope: "col" }, text)))),
+      h("tbody", {}, rows.map(([first, ...rest]) => h("tr", {}, h("th", { scope: "row" }, first), rest.map((cell) => h("td", {}, cell))))),
+    );
   return [
-    h("p", { class: "lede" }, t("how.intro", { total: crops.length })),
+    h("p", { class: "lede" }, t("how.intro")),
     heading("how.stars.title"),
     paragraph("how.stars.text"),
-    heading("how.groups.title"),
-    paragraph("how.groups.text", Object.fromEntries(pools.map((pool) => [pool, members[pool].length]))),
+    table([t("how.stars.percent"), t("numbers.stars")], [0, ...SCORING.steps].map((from, index) => {
+      const to = SCORING.steps[index];
+      const key = from === 0 ? "how.stars.low" : to === undefined ? "how.stars.top" : "how.stars.range";
+      return [t(key, { from, to: to ?? "" }), t("rating.of", { stars: index + 1 })];
+    })),
+    h("p", {}, t("how.stars.source", marks), " ", h("a", { href: RULES_URL, rel: "noopener" }, t("how.stars.link")), "."),
+    heading("how.daily.title"),
+    table([t("numbers.nutrient"), t("how.daily.title")], Object.entries(SCORING.daily).map(([id, amount]) => [context.label(id), `${number(amount, 0)} ${context.components.get(id).unit}`])),
+    heading("how.portions.title"),
+    paragraph("how.portions.text"),
+    table(
+      [t("how.portions.type"), t("numbers.portion"), t("how.portions.foods")],
+      Object.entries(PORTIONS).map(([type, grams]) => [t(`portion.${type}`), `${number(grams, grams % 1 ? 1 : 0)} g`, crops.filter((crop) => portionType(crop) === type).length]),
+      t("how.portions.caption"),
+    ),
+    paragraph("how.portions.close"),
     heading("how.ratings.title"),
     h(
       "ul",
@@ -47,7 +67,7 @@ function content(context) {
       "table",
       { class: "values distribution" },
       h("caption", {}, t("how.distribution")),
-      h("thead", {}, h("tr", {}, h("th", { scope: "col" }, t("how.distribution.stars")), pools.map((pool) => h("th", { scope: "col" }, t(`how.distribution.${pool}`))))),
+      h("thead", {}, h("tr", {}, h("th", { scope: "col" }, t("how.distribution.stars")), h("th", { scope: "col" }, t("how.distribution.foods")))),
       h(
         "tbody",
         {},
@@ -56,9 +76,9 @@ function content(context) {
       ),
     ),
     heading("how.energy.title"),
-    paragraph("how.energy.text"),
+    paragraph("how.energy.text", { low: SCORING.energySteps[0], high: SCORING.energySteps[1], daily: number(SCORING.daily.energy, 0) }),
     heading("how.badge.title"),
-    paragraph("how.badge.text"),
+    paragraph("how.badge.text", marks),
     heading("how.limits.title"),
     h(
       "ul",
@@ -67,6 +87,7 @@ function content(context) {
       item("how.limits.missing"),
       item("how.limits.energy", { count: energyWarnings.length, tolerance: QC_LIMITS.energyRelativeTolerance * 100 }),
       item("how.limits.scope"),
+      item("how.limits.rules"),
       item("how.limits.one"),
     ),
   ];

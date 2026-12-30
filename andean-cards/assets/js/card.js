@@ -7,12 +7,11 @@ import { cropSourceIds, inTextCitation, recordIdentifier, referenceSegments, sor
 import { detailComponents } from "../../../andean-crops/assets/js/app.js";
 import { citationAnchor, h, referenceDetails } from "../../../andean-crops/assets/js/dom.js";
 import { DATA_LANGUAGE } from "../../../andean-crops/assets/js/i18n.js";
-import { getValue, isSupplementary, qualityChecks, unitLabel } from "../../../andean-crops/assets/js/nutrition.js";
+import { getValue, isSupplementary, qualityChecks } from "../../../andean-crops/assets/js/nutrition.js";
 import { scientificName } from "../../../andean-crops/assets/js/catalogue.js";
 import { EXPLORER_URL } from "./data.js";
-import { poolOf } from "./scoring.js";
-import { SCORING, USED_IN_SMALL_AMOUNTS } from "./scoring-config.js";
-import { NOTE_KINDS, cardNotes, foodAddress, groupsDiffer, statesDiffer } from "./state.js";
+import { SCORING, SMALL_TYPES, portionType } from "./scoring-config.js";
+import { NOTE_KINDS, cardNotes, foodAddress, statesDiffer } from "./state.js";
 
 const SVG = "http://www.w3.org/2000/svg";
 const STAR = "M10 1.5l2.6 5.5 6 .8-4.4 4.2 1.1 6L10 15.1 4.7 18l1.1-6L1.4 7.8l6-.8Z";
@@ -38,6 +37,13 @@ function svg(className, viewBox, paths) {
   }
   return element;
 }
+
+/** Decimals that keep small amounts readable: 0.04, 6.4, 120. */
+const decimalsFor = (amount) => (amount >= 100 ? 0 : amount >= 1 || amount === 0 ? 1 : 2);
+
+const grams = (score, context) => context.number(score.portion, score.portion % 1 ? 1 : 0);
+
+const percentText = (percent, context) => context.t("rating.percent", { percent: context.number(percent, percent > 0 && percent < 1 ? 1 : 0) });
 
 const starsText = (context, stars) => context.t("rating.of", { stars: context.number(stars, stars % 1 ? 1 : 0) });
 
@@ -92,7 +98,7 @@ function overallBlock(score, context) {
       "div",
       { class: "ticket ticket--none" },
       h("strong", {}, t("notEnough")),
-      h("span", { class: "ticket__why" }, t("notEnough.why", { list: context.list(missing.map((id) => t(`rating.${id}`).toLocaleLowerCase(context.locale))) })),
+      score.portion === null ? h("span", { class: "ticket__why" }, t("notEnough.portion")) : h("span", { class: "ticket__why" }, t("notEnough.why", { list: context.list(missing.map((id) => t(`rating.${id}`).toLocaleLowerCase(context.locale))) })),
     );
   }
   const [number, ...rest] = starsText(context, score.overall).split(" ");
@@ -102,34 +108,33 @@ function overallBlock(score, context) {
     h("span", { class: "visually-hidden" }, `${t("rating.overall")}: `),
     h("span", { class: "ticket__score" }, h("strong", {}, number), ` ${rest.join(" ")}`, starsWord(context)),
     starRow(score.overall),
-    h("span", { class: "ticket__basis" }, t("rating.basis")),
+    h("span", { class: "ticket__basis" }, t("rating.basis", { grams: grams(score, context) })),
   );
 }
 
 /** Value under a rating: the amount behind the stars, or how many micronutrients are reported. */
 function ratingDetail(crop, score, id, context) {
+  if (score.portion === null) return null;
   const { components } = SCORING.ratings[id];
   if (components.length > 1) {
     return context.t("rating.micro", { count: components.filter((component) => score.nutrients[component]).length });
   }
   const entry = score.nutrients[components[0]];
   if (entry === null) return null;
-  const unit = unitLabel(context.components.get(components[0]).unit, SCORING.basis);
-  const value = context.t("rating.value", { value: context.number(entry.value, 1), unit });
+  const { unit } = context.components.get(components[0]);
+  const value = `${context.number(entry.amount, decimalsFor(entry.amount))} ${unit} · ${percentText(entry.percent, context)}`;
   return isSupplementary(crop, components[0]) ? `${value} · ${context.t("value.otherSource")}` : value;
 }
 
-function ratingValue(stars, context) {
-  if (stars === null) return h("span", { class: "missing" }, context.t("missing"));
+function ratingValue(stars, score, context) {
+  if (stars === null) return h("span", { class: "missing" }, context.t(score.portion === null ? "notRated" : "missing"));
   return h("span", { class: "row__score" }, starRow(stars), h("span", { class: "row__number" }, starsText(context, stars), starsWord(context)));
 }
 
+/** Energy in one portion with its label; per 100 g when the food has no portion. */
 function energyParts(crop, score, context) {
-  return {
-    pool: context.t(`pool.${poolOf(crop)}`),
-    label: score.energy === null ? context.t("missing") : context.t(`energy.${score.energy}`),
-    value: `${context.number(getValue(crop, "energy"), 0)} kcal/100 g`,
-  };
+  if (score.energy === null) return { label: context.t("notRated"), value: `${context.number(getValue(crop, "energy"), 0)} kcal/100 g` };
+  return { label: context.t(`energy.${score.energy.label}`), value: `${context.number(score.energy.amount, 0)} kcal` };
 }
 
 function row(icon, level, label, detail, value) {
@@ -142,10 +147,18 @@ function row(icon, level, label, detail, value) {
   );
 }
 
-const usedInSmallAmounts = (crop) => USED_IN_SMALL_AMOUNTS.includes(crop.id);
+const usedInSmallAmounts = (crop) => SMALL_TYPES.includes(portionType(crop));
 
-function badgeText(crop, { highlight }, { t }) {
-  return highlight ? t(`badge.${highlight.level}`, { nutrient: t(`nutrient.${highlight.component}`), stars: highlight.stars, group: t(`pool.${poolOf(crop)}`) }) : null;
+function badgeText({ highlight }, context) {
+  if (!highlight) return null;
+  const { level, component, percent } = highlight;
+  return context.t(`badge.${level}`, { nutrient: context.t(`nutrient.${component}`), percent: percentText(percent, context) });
+}
+
+/** "45 g, dry grains": the portion and the type of food it is set for. */
+function portionText(crop, score, context) {
+  if (score.portion === null) return context.t("notEnough.portion");
+  return context.t("portion.text", { grams: grams(score, context), type: context.t(`portion.${portionType(crop)}`) });
 }
 
 const typeLine = (crop, { t }) => [t(`group.${crop.crop_group}`), t(`region.${crop.region}`), t(`origin.${crop.origin}`)].join(" · ");
@@ -179,24 +192,25 @@ export function foodCard(crop, context, { howUrl, onCompare, onShare }) {
       ),
       overallBlock(score, context),
       h("p", { class: "card__measured" }, h("strong", {}, t("card.measured")), ` ${context.text(crop.food.description)}`),
+      h("p", { class: "card__measured" }, h("strong", {}, t("card.portion")), ` ${portionText(crop, score, context)}`),
       crop.composition.match === "proxy" ? h("p", { class: "card__proxy" }, h("span", { "aria-hidden": "true" }, "⚠ "), t("card.proxy")) : null,
       usedInSmallAmounts(crop) ? h("p", { class: "card__small" }, t("card.smallAmounts")) : null,
-      score.highlight ? h("p", { class: `badge badge--${score.highlight.level}` }, badgeText(crop, score, context)) : null,
+      score.highlight ? h("p", { class: `badge badge--${score.highlight.level}` }, badgeText(score, context)) : null,
       h(
         "ul",
         { class: "rows", role: "list" },
         Object.keys(SCORING.ratings).map((id) =>
-          row(id, Math.floor(score.shown[id] ?? 0), t(`rating.${id}`), ratingDetail(crop, score, id, context), ratingValue(score.shown[id], context)),
+          row(id, Math.floor(score.shown[id] ?? 0), t(`rating.${id}`), ratingDetail(crop, score, id, context), ratingValue(score.shown[id], score, context)),
         ),
         row(
           "energy",
           "energy",
           t("energy"),
-          energy.pool,
+          null,
           h("span", { class: "row__score" }, h("strong", {}, energy.label), h("span", { class: "row__number" }, energy.value)),
         ),
       ),
-      h("p", { class: "card__relative" }, t("card.relative", { group: t(`pool.${poolOf(crop)}`) }), " ", h("a", { href: howUrl }, t("nav.how"))),
+      h("p", { class: "card__relative" }, t("card.relative"), " ", h("a", { href: howUrl }, t("nav.how"))),
       h(
         "div",
         { class: "card__actions" },
@@ -221,6 +235,14 @@ function componentCell(crop, id, context) {
   return cell;
 }
 
+/** Table cell of the amount in one portion, with its share of the daily amount. */
+function portionCell(id, score, context) {
+  const entry = id === "energy" ? score.energy : score.nutrients[id];
+  if (!entry) return h("td", {}, "–");
+  const amount = `${context.number(entry.amount, id === "energy" ? 0 : decimalsFor(entry.amount))} ${context.components.get(id).unit}`;
+  return h("td", {}, amount, entry.percent === undefined ? null : [" ", h("small", {}, percentText(entry.percent, context))]);
+}
+
 /** Citation and record of a source, with the record name in the page language where possible. */
 function sourceLine(sourceId, record, crop, context) {
   const source = context.sources.get(sourceId);
@@ -238,7 +260,8 @@ function numbersSection(crop, score, context) {
       {},
       h("th", { scope: "row" }, context.label(id)),
       componentCell(crop, id, context),
-      h("td", {}, score.nutrients[id] ? starsText(context, score.nutrients[id].stars) : "–"),
+      portionCell(id, score, context),
+      h("td", { class: "values__stars" }, score.nutrients[id] ? starsText(context, score.nutrients[id].stars) : "–"),
     );
   });
   const others = detailComponents([...components.keys()].filter((id) => id !== "energy" && !SCORED.includes(id)), crop);
@@ -269,7 +292,7 @@ function numbersSection(crop, score, context) {
       "table",
       { class: "values" },
       h("caption", {}, t("numbers.scored")),
-      h("thead", {}, h("tr", {}, h("th", { scope: "col" }, t("numbers.nutrient")), h("th", { scope: "col" }, "100 g"), h("th", { scope: "col" }, t("numbers.stars")))),
+      h("thead", {}, h("tr", {}, h("th", { scope: "col" }, t("numbers.nutrient")), h("th", { scope: "col" }, "100 g"), h("th", { scope: "col" }, score.portion === null ? t("numbers.portion") : `${grams(score, context)} g`), h("th", { scope: "col" }, t("numbers.stars")))),
       h("tbody", {}, scoredRows),
     ),
     warnings.length > 0 ? h("div", { class: "warning" }, h("h3", {}, t("numbers.warning")), h("ul", {}, warnings.map((text) => h("li", {}, text)))) : null,
@@ -383,7 +406,7 @@ export function comparison(crops, context, { howUrl }) {
           "div",
           { class: "warning", role: "note" },
           h("h3", {}, h("span", { "aria-hidden": "true" }, "⚠ "), t("compare.warnTitle")),
-          h("p", {}, t("compare.warn", { first: context.name(first), firstState: state(first), second: context.name(second), secondState: state(second) }), groupsDiffer(first, second) ? ` ${t("compare.warnGroups")}` : null),
+          h("p", {}, t("compare.warn", { first: context.name(first), firstState: state(first), second: context.name(second), secondState: state(second) })),
         )
       : null,
     h(
@@ -406,21 +429,22 @@ export function comparison(crops, context, { howUrl }) {
         "tbody",
         {},
         line(t("numbers.state"), crops.map((crop) => [h("strong", {}, t(`condition.${crop.food.condition}`)), h("small", {}, context.text(crop.food.description)), usedInSmallAmounts(crop) ? h("small", { class: "small-amounts" }, t("card.smallAmounts")) : null])),
+        line(t("numbers.portion"), crops.map((crop, index) => portionText(crop, scores[index], context))),
         line(
-          [t("rating.overall"), h("small", {}, t("rating.basis"))],
-          scores.map((score) => (score.overall === null ? h("span", { class: "missing" }, t("notEnough")) : ratingValue(score.overall, context))),
+          t("rating.overall"),
+          scores.map((score) => (score.overall === null ? h("span", { class: "missing" }, t("notEnough")) : ratingValue(score.overall, score, context))),
         ),
         Object.keys(SCORING.ratings).map((id) =>
-          line(t(`rating.${id}`), crops.map((crop, index) => [ratingValue(scores[index].shown[id], context), h("small", {}, ratingDetail(crop, scores[index], id, context))])),
+          line(t(`rating.${id}`), crops.map((crop, index) => [ratingValue(scores[index].shown[id], scores[index], context), h("small", {}, ratingDetail(crop, scores[index], id, context))])),
         ),
         line(
           t("energy"),
           crops.map((crop, index) => {
             const energy = energyParts(crop, scores[index], context);
-            return [h("strong", {}, energy.label), h("small", {}, energy.value), h("small", {}, energy.pool)];
+            return [h("strong", {}, energy.label), h("small", {}, energy.value)];
           }),
         ),
-        line(t("compare.best"), crops.map((crop, index) => badgeText(crop, scores[index], context))),
+        line(t("compare.best"), crops.map((crop, index) => badgeText(scores[index], context))),
         line(t("numbers.match"), crops.map((crop) => t(`match.${crop.composition.match}`))),
         line(t("photo.label"), crops.map((crop) => photoCredit(crop, context))),
       ),

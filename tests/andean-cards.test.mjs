@@ -6,9 +6,9 @@ import { cropSourceIds } from '../andean-crops/assets/js/citations.js';
 import { hasMessage } from '../andean-crops/assets/js/i18n.js';
 import { isSupplementary } from '../andean-crops/assets/js/nutrition.js';
 import { CARD_MESSAGES, createCardTranslator } from '../andean-cards/assets/js/messages.js';
-import { scoreCrops } from '../andean-cards/assets/js/scoring.js';
-import { SCORING, USED_IN_SMALL_AMOUNTS } from '../andean-cards/assets/js/scoring-config.js';
-import { ALL_FOODS, DEFAULT_BROWSE, SORTS, browseAddress, cardNotes, compareAddress, foodAddress, groupsDiffer, parseAddress, selectCrops, statesDiffer } from '../andean-cards/assets/js/state.js';
+import { portionGrams, scoreCrops } from '../andean-cards/assets/js/scoring.js';
+import { PORTIONS, SCORING, SMALL_TYPES, portionType } from '../andean-cards/assets/js/scoring-config.js';
+import { ALL_FOODS, DEFAULT_BROWSE, SORTS, browseAddress, cardNotes, compareAddress, foodAddress, parseAddress, selectCrops, statesDiffer } from '../andean-cards/assets/js/state.js';
 
 const root = new URL('../', import.meta.url);
 const read = (path) => readFileSync(new URL(path, root), 'utf8');
@@ -71,8 +71,6 @@ test('foods without the chosen rating come last in every order', () => {
 test('comparing foods in different states is detected', () => {
   assert.equal(statesDiffer(byId('quinoa'), byId('tarwi')), true);
   assert.equal(statesDiffer(byId('lucuma'), byId('aguaje')), false);
-  assert.equal(groupsDiffer(byId('quinoa'), byId('tarwi')), true);
-  assert.equal(groupsDiffer(byId('lucuma'), byId('tarwi')), false);
 });
 
 test('cards show no notes about medicine or health, and count what they leave out', () => {
@@ -83,21 +81,29 @@ test('cards show no notes about medicine or health, and count what they leave ou
   }
 });
 
-test('the badge names the best-ranked nutrient and says "high" only from four stars', () => {
+test('the badge names the nutrient with the highest share of its daily amount', () => {
   for (const [id, { highlight, nutrients }] of scores) {
-    const best = Math.max(...Object.values(nutrients).filter((n) => n && n.value > 0).map((n) => n.share));
-    assert.equal(highlight.share, best, id);
-    assert.equal(highlight.level !== 'best', highlight.stars >= SCORING.highlight.high, id);
+    const percents = Object.values(nutrients).filter(Boolean).map((n) => n.percent);
+    if (percents.length === 0) {
+      assert.equal(highlight, null, id);
+      continue;
+    }
+    assert.equal(highlight.percent, Math.max(...percents), id);
+    assert.equal(highlight.level === 'high', highlight.percent >= SCORING.highlight.high, id);
+    assert.equal(highlight.level === 'best', highlight.percent < SCORING.highlight.good, id);
   }
 });
 
-test('every food condition belongs to one group, and every photo has a credit and a file', () => {
-  const pooled = Object.values(SCORING.pools).flat();
+test('every food has a portion with a name in both languages, except raw coffee beans', () => {
   for (const crop of crops) {
-    assert.equal(pooled.filter((condition) => condition === crop.food.condition).length, 1, crop.id);
+    const type = portionType(crop);
+    if (crop.id === 'coffee') assert.equal(portionGrams(crop), null);
+    else assert.ok(portionGrams(crop) > 0 && `portion.${type}` in CARD_MESSAGES.en && `portion.${type}` in CARD_MESSAGES.es, crop.id);
     assert.ok(crop.image.credit.author && crop.image.credit.licence, crop.id);
     assert.ok(existsSync(new URL(`andean-crops/${crop.image.file}`, root)), crop.id);
   }
+  const used = new Set(crops.map(portionType));
+  for (const type of Object.keys(PORTIONS)) assert.ok(used.has(type), `unused portion: ${type}`);
 });
 
 test('local files linked from the card pages exist, and nothing loads from another host', () => {
@@ -109,11 +115,10 @@ test('local files linked from the card pages exist, and nothing loads from anoth
   }
 });
 
-test('the small-amounts list holds known crops, and every crop the dataset describes that way', () => {
-  for (const id of USED_IN_SMALL_AMOUNTS) assert.ok(byId(id), id);
-  const described = crops.filter((crop) => /small amounts/i.test(crop.food.note ?? '')).map((crop) => crop.id);
+test('every crop the dataset describes as used in small amounts has a small portion', () => {
+  const described = crops.filter((crop) => /small amounts/i.test(crop.food.note ?? ''));
   assert.ok(described.length > 0);
-  for (const id of described) assert.ok(USED_IN_SMALL_AMOUNTS.includes(id), id);
+  for (const crop of described) assert.ok(SMALL_TYPES.includes(portionType(crop)), crop.id);
 });
 
 test('a value from a second source counts for the stars and has its own citation on the card', () => {

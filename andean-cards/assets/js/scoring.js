@@ -1,112 +1,99 @@
 /**
- * Star ratings, relative to the crops in the dataset. Pure functions; no DOM.
- * The rules are in scoring-config.js. These are not health ratings.
+ * Star ratings against fixed daily amounts, for one usual portion. Pure functions; no DOM.
+ * No food's stars depend on another food. The rules are in scoring-config.js. These are not health ratings.
  *
  * @module scoring
  */
-import { expressValue, getValue } from "../../../andean-crops/assets/js/nutrition.js";
-import { SCORING } from "./scoring-config.js";
+import { getValue } from "../../../andean-crops/assets/js/nutrition.js";
+import { PORTIONS, SCORING, portionType } from "./scoring-config.js";
 
-/** Share of the values strictly below `value`, so tied values always get the same share. */
-function shareBelow(value, values) {
-  return values.filter((other) => other < value).length / values.length;
-}
-
-/** One of `count` equal-sized bands, 0-based; ties share the lower band. */
-function band(value, values, count) {
-  const below = values.filter((other) => other < value).length;
-  return Math.min(count - 1, Math.floor((below * count) / values.length));
-}
+/** Absorbs floating-point error at the edge of a step. */
+const EPSILON = 1e-9;
 
 const mean = (numbers) => numbers.reduce((sum, n) => sum + n, 0) / numbers.length;
 
-/** Round to the nearest step; midpoints round up. The epsilon absorbs floating-point error. */
+/** How many of the ascending `steps` a value reaches. */
+const stepsReached = (value, steps) => steps.filter((step) => value + EPSILON >= step).length;
+
+/** Round to the nearest step; midpoints round up. */
 export function roundToStep(value, step) {
-  return Math.floor(value / step + 0.5 + 1e-9) * step;
+  return Math.floor(value / step + 0.5 + EPSILON) * step;
+}
+
+/** Grams in one portion, or null when the food is not eaten as described. */
+export function portionGrams(crop) {
+  const type = portionType(crop);
+  if (type === null) return null;
+  const grams = PORTIONS[type];
+  if (grams === undefined) throw new RangeError(`No portion for "${crop.id}" (${crop.crop_group}).`);
+  return grams;
 }
 
 /**
  * @typedef {object} CropScore
- * @property {Record<string, {value: number, stars: number, share: number}|null>} nutrients
- *   Per component: value on the basis, stars, and share of the group ranked below. Null if not reported.
+ * @property {number|null} portion Grams in one portion; null if the food is not eaten as described.
+ * @property {Record<string, {amount: number, percent: number, stars: number}|null>} nutrients
+ *   Per component: amount in one portion, percent of the daily amount, and stars. Null if not reported or no portion.
  * @property {Record<string, number|null>} ratings Protein, fibre and micronutrients; null if there is not enough data.
  * @property {Record<string, number|null>} shown The ratings as displayed, to the nearest half star.
  * @property {number|null} overall Overall stars; null if any rating is missing.
- * @property {"low"|"medium"|"high"|null} energy Energy label within the food-condition pool.
- * @property {{component: string, level: "veryHigh"|"high"|"best", stars: number, share: number}|null} highlight
- *   Best-ranked nutrient; shown even when there is no overall score.
+ * @property {{amount: number, label: "low"|"medium"|"high"}|null} energy Energy in one portion.
+ * @property {{component: string, level: "high"|"good"|"best", percent: number}|null} highlight
+ *   Nutrient with the highest percent; shown even when there is no overall score.
  */
-
-/** Group of foods that a crop is ranked with ("moist" or "dry"), or undefined for an unknown condition. */
-export const poolOf = (crop, config = SCORING) =>
-  Object.keys(config.pools).find((id) => config.pools[id].includes(crop.food.condition));
 
 /**
- * Score every crop against the others in its group.
+ * Score every crop.
  *
- * @param {object[]} crops All crop records (never a filtered list: scores are relative to the whole dataset).
- * @param {{config?: typeof SCORING}} [options] Scoring rules.
+ * @param {object[]} crops Crop records.
  * @returns {Map<string, CropScore>} By crop id.
  */
-export function scoreCrops(crops, { config = SCORING } = {}) {
-  const components = Object.values(config.ratings).flatMap((rating) => rating.components);
-  const populations = Object.fromEntries(
-    Object.keys(config.pools).map((pool) => {
-      const members = crops.filter((crop) => poolOf(crop, config) === pool);
-      const reported = (read) => members.map(read).filter((value) => value !== null);
-      return [
-        pool,
-        {
-          energy: reported((crop) => getValue(crop, "energy")),
-          nutrients: Object.fromEntries(
-            components.map((id) => [id, reported((crop) => expressValue(crop, id, config.basis))]),
-          ),
-        },
-      ];
-    }),
-  );
-  return new Map(crops.map((crop) => [crop.id, scoreCrop(crop, populations[poolOf(crop, config)], components, config)]));
-}
+export const scoreCrops = (crops) => new Map(crops.map((crop) => [crop.id, scoreCrop(crop)]));
 
-/** Score one crop against the values of its group. */
-function scoreCrop(crop, population, components, config) {
-  if (!population) throw new RangeError(`No group for food condition "${crop.food.condition}" (${crop.id}).`);
+/** Score one crop. */
+export function scoreCrop(crop) {
+  const portion = portionGrams(crop);
+  const measure = (id) => {
+    const value = getValue(crop, id);
+    if (value === null || portion === null) return null;
+    const amount = (value * portion) / 100;
+    return { amount, percent: (amount / SCORING.daily[id]) * 100 };
+  };
+  const components = Object.values(SCORING.ratings).flatMap((rating) => rating.components);
   const nutrients = Object.fromEntries(
     components.map((id) => {
-      const value = expressValue(crop, id, config.basis);
-      if (value === null) return [id, null];
-      const values = population.nutrients[id];
-      return [id, { value, stars: band(value, values, config.maxStars) + 1, share: shareBelow(value, values) }];
+      const entry = measure(id);
+      return [id, entry && { ...entry, stars: stepsReached(entry.percent, SCORING.steps) + 1 }];
     }),
   );
   const ratings = Object.fromEntries(
-    Object.entries(config.ratings).map(([id, rule]) => {
+    Object.entries(SCORING.ratings).map(([id, rule]) => {
       const stars = rule.components.map((component) => nutrients[component]?.stars).filter((n) => n !== undefined);
       return [id, stars.length >= rule.minimum ? mean(stars) : null];
     }),
   );
   const parts = Object.values(ratings);
-  const energy = getValue(crop, "energy");
-  const { labels } = config.energy;
+  const energy = measure("energy");
   return {
+    portion,
     nutrients,
     ratings,
     shown: Object.fromEntries(
-      Object.entries(ratings).map(([id, stars]) => [id, stars === null ? null : roundToStep(stars, config.overallStep)]),
+      Object.entries(ratings).map(([id, stars]) => [id, stars === null ? null : roundToStep(stars, SCORING.overallStep)]),
     ),
-    overall: parts.includes(null) ? null : roundToStep(mean(parts), config.overallStep),
-    energy: energy === null ? null : labels[band(energy, population.energy, labels.length)],
-    highlight: highlight(nutrients, config),
+    overall: parts.includes(null) ? null : roundToStep(mean(parts), SCORING.overallStep),
+    energy: energy && { amount: energy.amount, label: ["low", "medium", "high"][stepsReached(energy.percent, SCORING.energySteps)] },
+    highlight: highlight(nutrients),
   };
 }
 
-/** Best-ranked nutrient above zero; an exact tie goes to the one listed first in the config. */
-function highlight(nutrients, config) {
+/** Nutrient with the highest percent above zero; an exact tie goes to the one listed first in the config. */
+function highlight(nutrients) {
   const [best] = Object.entries(nutrients)
-    .filter(([, entry]) => entry !== null && entry.value > 0)
-    .map(([component, { stars, share }]) => ({ component, stars, share }))
-    .sort((a, b) => b.share - a.share);
+    .filter(([, entry]) => entry !== null && entry.percent > 0)
+    .map(([component, { percent }]) => ({ component, percent }))
+    .sort((a, b) => b.percent - a.percent);
   if (!best) return null;
-  const { veryHigh, high } = config.highlight;
-  return { ...best, level: best.stars >= veryHigh ? "veryHigh" : best.stars >= high ? "high" : "best" };
+  const reached = (percent) => best.percent + EPSILON >= percent;
+  return { ...best, level: reached(SCORING.highlight.high) ? "high" : reached(SCORING.highlight.good) ? "good" : "best" };
 }
