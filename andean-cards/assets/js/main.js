@@ -9,7 +9,7 @@ import { comparison, foodCard } from "./card.js";
 import { createContext, initialLanguage, loadData, storeLanguage, translatePage } from "./data.js";
 import { createCardTranslator } from "./messages.js";
 import { localeFor } from "../../../andean-crops/assets/js/i18n.js";
-import { ALL_FOODS, DEFAULT_BROWSE, SORTS, browseAddress, compareAddress, foodAddress, parseAddress, selectCrops } from "./state.js";
+import { ALL_FOODS, DEFAULT_BROWSE, SORTS, browseAddress, compareAddress, foodAddress, groupsDiffer, parseAddress, selectCrops } from "./state.js";
 
 const $ = (id) => document.getElementById(id);
 const FILTERS = Object.freeze({
@@ -143,6 +143,9 @@ class CardPage {
     const unscored = found.filter((crop) => scores.get(crop.id).overall === null).length;
     const key = found.length === 0 ? "status.none" : isPreset(DEFAULT_BROWSE) ? "status.native" : "status.some";
     $("status").textContent = t(key, { count: found.length, total: all.length, unscored });
+
+    const byStars = !["name", "energy"].includes(this.browse.sort);
+    $("group-note").hidden = !(byStars && found.some((crop) => groupsDiffer(crop, found[0])));
 
     // The page opens filtered, so a search says when other foods match too.
     const everywhere = this.browse.query ? filterCrops(all, { query: this.browse.query }, { translate: text }).length : 0;

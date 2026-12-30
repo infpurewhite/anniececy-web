@@ -3,8 +3,19 @@
  *
  * @module scoring-config
  */
+import { BASES } from "../../../andean-crops/assets/js/nutrition.js";
+
 export const SCORING = Object.freeze({
-  /** Stars are quintiles of the values per 100 kcal: 1 (lowest fifth) to 5 (highest fifth). */
+  /**
+   * Foods are ranked by weight (values per 100 g) and only against foods of the same group, because
+   * drying removes water and makes every value per 100 g look higher.
+   */
+  basis: BASES.AS_DESCRIBED,
+  pools: Object.freeze({
+    moist: Object.freeze(["fresh", "cooked"]),
+    dry: Object.freeze(["dry", "dried"]),
+  }),
+  /** Stars are quintiles within the group: 1 (lowest fifth) to 5 (highest fifth). */
   maxStars: 5,
   /** Ratings that make up the overall score, in display order; unweighted. */
   ratings: Object.freeze({
@@ -18,18 +29,8 @@ export const SCORING = Object.freeze({
   }),
   /** The overall score is rounded to this step; exact midpoints round up. */
   overallStep: 0.5,
-  /** Energy label: thirds of kcal per 100 g within each pool of food conditions. */
-  energy: Object.freeze({
-    labels: Object.freeze(["low", "medium", "high"]),
-    pools: Object.freeze({
-      moist: Object.freeze(["fresh", "cooked"]),
-      dry: Object.freeze(["dry", "dried"]),
-    }),
-  }),
-  /**
-   * Highlight badge. "High" (4 stars) and "very high" (5) are said only of a nutrient that also
-   * reaches `guard` stars per 100 g, so that watery foods are not praised for tiny amounts.
-   * Other foods get the neutral "best-ranked" wording.
-   */
-  highlight: Object.freeze({ veryHigh: 5, high: 4, guard: 4 }),
+  /** Energy label: thirds of kcal per 100 g within the same group. */
+  energy: Object.freeze({ labels: Object.freeze(["low", "medium", "high"]) }),
+  /** Highlight badge: "high" and "very high" need these stars; below that the wording is neutral. */
+  highlight: Object.freeze({ veryHigh: 5, high: 4 }),
 });

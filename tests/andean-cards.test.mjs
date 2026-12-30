@@ -6,7 +6,7 @@ import { hasMessage } from '../andean-crops/assets/js/i18n.js';
 import { CARD_MESSAGES, createCardTranslator } from '../andean-cards/assets/js/messages.js';
 import { scoreCrops } from '../andean-cards/assets/js/scoring.js';
 import { SCORING } from '../andean-cards/assets/js/scoring-config.js';
-import { ALL_FOODS, DEFAULT_BROWSE, SORTS, browseAddress, cardNotes, compareAddress, foodAddress, parseAddress, selectCrops, statesDiffer } from '../andean-cards/assets/js/state.js';
+import { ALL_FOODS, DEFAULT_BROWSE, SORTS, browseAddress, cardNotes, compareAddress, foodAddress, groupsDiffer, parseAddress, selectCrops, statesDiffer } from '../andean-cards/assets/js/state.js';
 
 const root = new URL('../', import.meta.url);
 const read = (path) => readFileSync(new URL(path, root), 'utf8');
@@ -69,6 +69,8 @@ test('foods without the chosen rating come last in every order', () => {
 test('comparing foods in different states is detected', () => {
   assert.equal(statesDiffer(byId('quinoa'), byId('tarwi')), true);
   assert.equal(statesDiffer(byId('lucuma'), byId('aguaje')), false);
+  assert.equal(groupsDiffer(byId('quinoa'), byId('tarwi')), true);
+  assert.equal(groupsDiffer(byId('lucuma'), byId('tarwi')), false);
 });
 
 test('cards show no notes about medicine or health, and count what they leave out', () => {
@@ -79,17 +81,16 @@ test('cards show no notes about medicine or health, and count what they leave ou
   }
 });
 
-test('the badge says "high" only when the nutrient also ranks high per 100 g', () => {
-  const plain = scoreCrops(crops, { basis: 'as-described' });
-  for (const [id, { highlight }] of scores) {
-    if (highlight.level === 'best') continue;
-    assert.ok(highlight.stars >= SCORING.highlight.high, id);
-    assert.ok(plain.get(id).nutrients[highlight.component].stars >= SCORING.highlight.guard, id);
+test('the badge names the best-ranked nutrient and says "high" only from four stars', () => {
+  for (const [id, { highlight, nutrients }] of scores) {
+    const best = Math.max(...Object.values(nutrients).filter((n) => n && n.value > 0).map((n) => n.share));
+    assert.equal(highlight.share, best, id);
+    assert.equal(highlight.level !== 'best', highlight.stars >= SCORING.highlight.high, id);
   }
 });
 
-test('every food condition belongs to one energy pool, and every photo has a credit and a file', () => {
-  const pooled = Object.values(SCORING.energy.pools).flat();
+test('every food condition belongs to one group, and every photo has a credit and a file', () => {
+  const pooled = Object.values(SCORING.pools).flat();
   for (const crop of crops) {
     assert.equal(pooled.filter((condition) => condition === crop.food.condition).length, 1, crop.id);
     assert.ok(crop.image.credit.author && crop.image.credit.licence, crop.id);

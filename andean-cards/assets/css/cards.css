@@ -60,6 +60,7 @@ h1 { font-size: clamp(2rem, 1.5rem + 2.4vw, 3.25rem); font-weight: 900; line-hei
 .field input, .field select { width: 100%; min-height: 2.75rem; padding: 0.4rem 0.6rem; border: 1px solid var(--edge); border-radius: 0.6rem; background: var(--paper); }
 .field input::placeholder { color: var(--muted); opacity: 1; }
 .results-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem 1.5rem; margin-block: 1.1rem; }
+.group-note { margin-bottom: 1.1rem; font-size: 0.95rem; }
 .presets { display: flex; flex-wrap: wrap; gap: 0.6rem; }
 #search-all:empty { display: none; }
 .button { display: inline-block; min-height: 2.75rem; padding: 0.55rem 1rem; border: 2px solid var(--ink); border-radius: 0.6rem; background: transparent; font-weight: 700; text-decoration: none; cursor: pointer; }
