@@ -2,7 +2,7 @@
   "$schema": "./andean-crops.schema.json",
   "metadata": {
     "title": "Andean crops nutrient composition dataset",
-    "version": "0.149.0",
+    "version": "0.150.0",
     "date": "2026-12-30",
     "description": "Proximate composition, energy, selected minerals and vitamins (vitamin A, thiamine, riboflavin, niacin and vitamin C) of Andean crops and of Amazonian foods eaten in Bolivia, with per-value provenance and verification status.",
     "basis": "All values are per 100 g edible portion of the food in the state described for each crop (for example dry seed, dried hypocotyl, fresh tuber or fresh fruit). Values are not comparable across these states without conversion.",
@@ -11277,6 +11277,14 @@
             "huaycho-2016"
           ],
           "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "One of the crops grown for home use beside coca in Sacaya and San Martín, Muñecas, La Paz, Bolivia (source, p. 284); the source gives only the common name.",
+          "refs": [
+            "llanos-layme-2015"
+          ],
+          "checked": true
         }
       ],
       "flags": [],
@@ -16784,6 +16792,14 @@
             "paniagua-zambrana-2017-chacobo"
           ],
           "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Listed among the food plants of the Chiquitano people of Lomerío, Santa Cruz, Bolivia (source, p. 34).",
+          "refs": [
+            "toledo-1996"
+          ],
+          "checked": true
         }
       ],
       "flags": [],
@@ -17251,6 +17267,14 @@
           "text": "Guava is among the fruits of growers in Porongo and La Guardia, Santa Cruz, Bolivia, where it is harvested twice a year: from December to February, and in June and July (source, Table 1).",
           "refs": [
             "ledezma-2013"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Listed as food and medicine among the plants used by the Chiquitano people of Lomerío, Santa Cruz, Bolivia (source, p. 38).",
+          "refs": [
+            "toledo-1996"
           ],
           "checked": true
         }
@@ -23213,6 +23237,14 @@
             "quiroga-2012"
           ],
           "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Listed under the name caré among the medicinal plants of the Chiquitano people of Lomerío, Santa Cruz, Bolivia; the source does not list it as food (p. 35).",
+          "refs": [
+            "toledo-1996"
+          ],
+          "checked": true
         }
       ],
       "flags": [],
@@ -25817,6 +25849,14 @@
           "text": "In 2019 Bolivia harvested almost 25,000 tonnes of coffee from 25,500 ha, about 96% of it in La Paz, mainly in the Yungas, according to trade figures cited in the source (p. 2146).",
           "refs": [
             "cadena-miranda-2021-cafe"
+          ],
+          "checked": true
+        },
+        {
+          "kind": "context",
+          "text": "Grown for home use beside coca, the main cash crop, in Sacaya and San Martín, Muñecas, La Paz, Bolivia (source, p. 284).",
+          "refs": [
+            "llanos-layme-2015"
           ],
           "checked": true
         }
