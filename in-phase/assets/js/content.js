@@ -1288,17 +1288,17 @@
   var basics = [
     {
       icon: 'exercise',
-      title: t('Move most days', 'Muévete casi todos los días'),
+      title: t('Move at your own pace, on your period too', 'Muévete a tu ritmo, también con el periodo'),
       gist: t(
-        'Ages 5 to 17: about 1 hour a day. Adults: 150 to 300 minutes a week.',
-        'De 5 a 17 años: alrededor de 1 hora al día. Personas adultas: de 150 a 300 minutos a la semana.'
+        'Teens up to 17: about 1 hour a day. Adults: 150 to 300 minutes a week.',
+        'Adolescentes (hasta 17 años): 1 hora al día en promedio. Desde los 18: de 150 a 300 minutos a la semana.'
       ),
       text: t(
-        'Adults: aim for 150 to 300 minutes of moderate activity a week, or 75 to 150 minutes of vigorous activity, plus regular muscle-strengthening work. Children and teens aged 5 to 17: an average of 60 minutes a day of moderate to vigorous activity, across the week.',
-        'Personas adultas: busca hacer de 150 a 300 minutos de actividad moderada a la semana, o de 75 a 150 minutos de actividad intensa, además de ejercicios de fuerza con regularidad. Niñas, niños y adolescentes de 5 a 17 años: un promedio de 60 minutos al día de actividad moderada a intensa, a lo largo de la semana.'
+        'You can exercise during your period if you feel like it. Walking, dancing, swimming, cycling and yoga all count. Up to age 17, aim for an average of 60 minutes a day. From 18, aim for 150 to 300 minutes a week: for example, 30 minutes, 5 days a week. Choose activities that make you breathe a little faster but still let you talk, and split the time into short bursts if that is easier. Add strength exercises: 3 days a week if you are a teen, 2 if you are an adult. Moving regularly all month may also ease period pain, although the evidence for that is more limited. In pain or tired today? Do something gentle, or rest. See a doctor if the pain is very strong, gets worse or stops you from doing your usual activities.',
+        'Puedes hacer ejercicio durante el periodo si te apetece. Caminar, bailar, nadar, andar en bicicleta o hacer yoga: todo cuenta. Hasta los 17 años, busca un promedio de 60 minutos al día. Desde los 18, de 150 a 300 minutos a la semana: por ejemplo, 30 minutos, 5 días a la semana. Elige actividades que te aceleren un poco la respiración, pero que te permitan hablar, y reparte los minutos en ratos cortos si te resulta más fácil. Incluye ejercicios de fuerza: 3 días a la semana si eres adolescente y 2 si eres adulta. Moverte con regularidad durante todo el mes también puede aliviar el dolor del periodo, aunque la evidencia sobre eso es más limitada. ¿Hoy te duele o estás cansada? Haz algo suave o descansa. Consulta a un médico si el dolor es muy fuerte, empeora o te impide hacer tu vida normal.'
       ),
       evidence: 'strong',
-      sources: ['who2020']
+      sources: ['who2020', 'tsai2024']
     },
     {
       icon: 'nutrition',

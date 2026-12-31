@@ -1,6 +1,6 @@
 In Phase · En fase (bilingual menstrual cycle guide)
-Copied from https://github.com/infpurewhite/Pomodoro at commit 5a028a2
-(branch atlas/plain-names, pull request #5) on 2026-12-23.
+Copied from https://github.com/infpurewhite/Pomodoro at commit 6438da0
+(branch content/move-at-your-pace) on 2026-12-31.
 
 cycle-atlas/
   Built from https://github.com/infpurewhite/cycle-atlas at commit fe7dd84
