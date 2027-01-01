@@ -1,24 +1,24 @@
 Pachamama Explorers / Exploradores de la Pachamama
 
 Built from https://github.com/infpurewhite/pachamama-bros
-at commit bd486ce50c8766ff3aca649b71fb49797058a545 (pull request 25)
-on 2026-12-25 with Node 22.24.0 and:
+at commit 3c07c41502de704bed15712c00dca16f01649fbf (pull request 28)
+on 2027-01-01 with Node 22.24.0 and:
   npm ci && npm run check
 then dist/ copied into pachamama-bros/. It uses relative asset paths (./),
 so it needs no base path configuration. The folder keeps its old name so
 existing links still work. Fonts (Nunito, Baloo 2) are bundled in
 assets/, with their licences in licenses/; nothing loads from another host.
 The food-card photos in crops/ and the nutrient values come from the
-andean-crops dataset (v0.48.0, commit 60f2d4564bbc6189d814910e6f58ba3e02afa63f);
+andean-crops dataset (v0.158.0, commit a99bbe72a0800f96eee4e714184f5b116fc3e57c);
 each card, and the Field Guide's "Sources and data" section, credits the
 photographer, licence and data source.
 
 Result of npm run check: passed (exit 0).
   typecheck: passed
-  tests:     282 passed, 0 failed, 0 skipped, with ANDEAN_CROPS_DIR set to a
+  tests:     329 passed, 0 failed, 0 skipped, with ANDEAN_CROPS_DIR set to a
              checkout of the dataset version named above
   verify:    all checks passed, no warnings (20 of 21 foods mapped to
-             andean-crops records; asaí has no values in the dataset yet)
+             andean-crops records; asaí is not mapped yet)
   build:     passed
 
 sw.js keeps the game on players' devices for offline play. Never delete it on
